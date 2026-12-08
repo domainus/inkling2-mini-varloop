@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Inkling-2-Mini Variable-Depth Loop Extrapolation (L = 1..8)</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: var(--font-sans, -apple-system, BlinkMacSystemFont, sans-serif);
+    color: var(--foreground, #e5e7eb);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+  @media (max-width: 600px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+  .kpis {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  @media (max-width: 600px) {
+    .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .kpi {
+    background: var(--card, rgba(255,255,255,0.04));
+    border: 1px solid var(--border, rgba(255,255,255,0.1));
+    border-radius: var(--radius, 8px);
+    padding: 12px 14px;
+  }
+  .kpi-label {
+    font-size: 11px;
+    color: var(--muted-foreground, #9ca3af);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .kpi-val {
+    font-size: 20px;
+    font-weight: 700;
+    margin-top: 2px;
+    font-family: var(--font-mono, ui-monospace, monospace);
+  }
+  .kpi-sub {
+    font-size: 11px;
+    color: var(--success, #22c55e);
+    margin-top: 2px;
+  }
+  .panel {
+    background: var(--card, rgba(255,255,255,0.04));
+    border: 1px solid var(--border, rgba(255,255,255,0.1));
+    border-radius: var(--radius, 8px);
+    padding: 16px;
+  }
+  .panel-title {
+    font-size: 13px;
+    font-weight: 600;
+    margin: 0 0 4px 0;
+  }
+  .panel-sub {
+    font-size: 11px;
+    color: var(--muted-foreground, #9ca3af);
+    margin: 0 0 10px 0;
+  }
+  .legend {
+    display: flex;
+    gap: 14px;
+    font-size: 11px;
+    margin-bottom: 8px;
+    color: var(--muted-foreground, #9ca3af);
+  }
+  .dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    margin-right: 5px;
+    vertical-align: middle;
+  }
+  svg { width: 100%; height: 210px; display: block; }
+  .axis-text {
+    font-size: 10px;
+    fill: var(--muted-foreground, #9ca3af);
+    font-family: var(--font-mono, ui-monospace, monospace);
+  }
+  .grid-line {
+    stroke: var(--border, rgba(255,255,255,0.1));
+    stroke-dasharray: 2 3;
+  }
+  .val-label {
+    font-size: 9.5px;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+  <div class="kpis">
+    <div class="kpi">
+      <div class="kpi-label">Avg MCQ (L=1..6)</div>
+      <div class="kpi-val">59.8%</div>
+      <div class="kpi-sub">+17.6 pts vs Stock (42.2%)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Avg GSM8K (L=2..6)</div>
+      <div class="kpi-val">74.0%</div>
+      <div class="kpi-sub">+32.0 pts vs Stock (42.0%)</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Degen Rate (L=2..6)</div>
+      <div class="kpi-val">0.0%</div>
+      <div class="kpi-sub">Down from 87.5% @ L=4</div>
+    </div>
+    <div class="kpi">
+      <div class="kpi-label">Decode Speed @ L=3</div>
+      <div class="kpi-val">16.85 t/s</div>
+      <div class="kpi-sub">+2.1% vs Stock (0 overhead)</div>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="panel">
+      <div class="panel-title">90-Q STEM/CS/Physics/Logic MCQ Accuracy</div>
+      <div class="panel-sub">Period-3 collapse at L=1,2,4,5 replaced by smooth monotonic scaling</div>
+      <div class="legend">
+        <span><span class="dot" style="background:var(--chart-1,#3b82f6)"></span>VarLoop BF16</span>
+        <span><span class="dot" style="background:var(--muted-foreground,#9ca3af)"></span>Stock BF16</span>
+      </div>
+      <svg id="chart-mcq" viewBox="0 0 340 210"></svg>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Generative GSM8K Accuracy (Greedy, L=1..6)</div>
+      <div class="panel-sub">L=2 jumps 10% → 60%; L=4 jumps 0% → 80%; L=5 jumps 40% → 80%</div>
+      <div class="legend">
+        <span><span class="dot" style="background:var(--chart-2,#10b981)"></span>VarLoop BF16</span>
+        <span><span class="dot" style="background:var(--muted-foreground,#9ca3af)"></span>Stock BF16</span>
+      </div>
+      <svg id="chart-gsm" viewBox="0 0 340 210"></svg>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Hidden-State Step Norm dH (L=2..8, Unseen 7–8)</div>
+      <div class="panel-sub">Strictly contractive fixed-point convergence replaces period-3 oscillation</div>
+      <div class="legend">
+        <span><span class="dot" style="background:var(--chart-3,#f59e0b)"></span>VarLoop BF16</span>
+        <span><span class="dot" style="background:var(--destructive,#ef4444)"></span>Stock BF16</span>
+      </div>
+      <svg id="chart-dh" viewBox="0 0 340 210"></svg>
+    </div>
+
+    <div class="panel">
+      <div class="panel-title">Decode Throughput (tok/s) — Stock vs VarLoop</div>
+      <div class="panel-sub">Zero regression (merged BF16 weights); L=2 gives 1.29x, L=1 gives 1.84x</div>
+      <div class="legend">
+        <span><span class="dot" style="background:var(--chart-4,#a855f7)"></span>VarLoop BF16</span>
+        <span><span class="dot" style="background:var(--muted-foreground,#9ca3af)"></span>Stock BF16</span>
+      </div>
+      <svg id="chart-tps" viewBox="0 0 340 210"></svg>
+    </div>
+  </div>
+
+<script>
+const NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs, text) {
+  const n = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs || {})) n.setAttribute(k, String(v));
+  if (text !== undefined) n.textContent = text;
+  return n;
+}
+
+function drawLineChart(svgId, labels, seriesA, seriesB, opts) {
+  const svg = document.getElementById(svgId);
+  const W = 340, H = 210, padL = 36, padR = 16, padT = 18, padB = 28;
+  const plotW = W - padL - padR, plotH = H - padT - padB;
+  const yMin = opts.yMin ?? 0, yMax = opts.yMax ?? 100;
+  const xPos = i => padL + (labels.length === 1 ? plotW/2 : (i / (labels.length - 1)) * plotW);
+  const yPos = v => padT + plotH * (1 - (v - yMin) / (yMax - yMin));
+
+  // Y grid
+  for (let t = 0; t <= 4; t++) {
+    const val = yMin + (yMax - yMin) * (t / 4);
+    const y = yPos(val);
+    svg.appendChild(el("line", { x1: padL, y1: y, x2: W - padR, y2: y, class: "grid-line" }));
+    const lbl = opts.fmtY ? opts.fmtY(val) : String(Math.round(val));
+    svg.appendChild(el("text", { x: padL - 6, y: y + 3, "text-anchor": "end", class: "axis-text" }, lbl));
+  }
+  // X labels
+  labels.forEach((lbl, i) => {
+    svg.appendChild(el("text", { x: xPos(i), y: H - 8, "text-anchor": "middle", class: "axis-text" }, lbl));
+  });
+
+  function drawSeries(vals, color, dashed, showLabels, labelDy) {
+    const pts = vals.map((v, i) => `${xPos(i).toFixed(1)},${yPos(v).toFixed(1)}`).join(" ");
+    svg.appendChild(el("polyline", {
+      points: pts,
+      fill: "none",
+      stroke: color,
+      "stroke-width": dashed ? 1.8 : 2.6,
+      "stroke-dasharray": dashed ? "4 3" : "none",
+    }));
+    vals.forEach((v, i) => {
+      const cx = xPos(i), cy = yPos(v);
+      svg.appendChild(el("circle", { cx, cy, r: dashed ? 2.8 : 3.6, fill: color }));
+      if (showLabels) {
+        const txt = opts.fmtPt ? opts.fmtPt(v) : String(v);
+        svg.appendChild(el("text", {
+          x: cx, y: cy + labelDy, "text-anchor": "middle", fill: color, class: "val-label"
+        }, txt));
+      }
+    });
+  }
+
+  drawSeries(seriesB, opts.colorB, true, false, 12);
+  drawSeries(seriesA, opts.colorA, false, true, -8);
+}
+
+drawLineChart(
+  "chart-mcq",
+  ["L=1", "L=2", "L=3", "L=4", "L=5", "L=6"],
+  [52.2, 57.8, 61.1, 63.3, 64.4, 63.3],
+  [22.2, 25.6, 66.7, 41.1, 40.0, 57.8],
+  { yMin: 0, yMax: 80, colorA: "var(--chart-1,#3b82f6)", colorB: "var(--muted-foreground,#9ca3af)", fmtY: v => `${Math.round(v)}%`, fmtPt: v => `${v.toFixed(0)}%` }
+);
+
+drawLineChart(
+  "chart-gsm",
+  ["L=1", "L=2", "L=3", "L=4", "L=5", "L=6"],
+  [10, 60, 70, 80, 80, 80],
+  [0, 10, 80, 0, 40, 80],
+  { yMin: 0, yMax: 100, colorA: "var(--chart-2,#10b981)", colorB: "var(--muted-foreground,#9ca3af)", fmtY: v => `${Math.round(v)}%`, fmtPt: v => `${v}%` }
+);
+
+drawLineChart(
+  "chart-dh",
+  ["L=2", "L=3", "L=4", "L=5", "L=6", "L=7*", "L=8*"],
+  [0.356, 0.268, 0.184, 0.112, 0.080, 0.071, 0.060],
+  [0.413, 0.743, 0.733, 0.461, 0.518, 0.544, 0.412],
+  { yMin: 0, yMax: 0.85, colorA: "var(--chart-3,#f59e0b)", colorB: "var(--destructive,#ef4444)", fmtY: v => v.toFixed(2), fmtPt: v => v.toFixed(2) }
+);
+
+drawLineChart(
+  "chart-tps",
+  ["L=1", "L=2", "L=3", "L=4", "L=5", "L=6"],
+  [30.96, 21.68, 16.85, 13.91, 11.73, 10.27],
+  [29.30, 21.76, 16.51, 13.79, 11.76, 10.18],
+  { yMin: 0, yMax: 36, colorA: "var(--chart-4,#a855f7)", colorB: "var(--muted-foreground,#9ca3af)", fmtY: v => `${Math.round(v)}`, fmtPt: v => v.toFixed(1) }
+);
+</script>
+</body>
+</html>

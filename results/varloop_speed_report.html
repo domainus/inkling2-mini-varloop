@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
+    color: var(--foreground);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+  }
+  @media (max-width: 580px) {
+    .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius, 10px);
+    padding: 14px 16px;
+  }
+  .kpi-label {
+    font-size: 11px;
+    color: var(--muted-foreground, var(--muted));
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+  }
+  .kpi-val {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--foreground);
+  }
+  .kpi-sub {
+    font-size: 11px;
+    color: var(--muted-foreground, var(--muted));
+    margin-top: 2px;
+  }
+  .badge {
+    display: inline-block;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: var(--secondary);
+    color: var(--secondary-foreground, var(--foreground));
+    margin-left: 4px;
+  }
+  .badge-ok {
+    background: color-mix(in srgb, var(--success, #16a34a) 18%, transparent);
+    color: var(--success, #16a34a);
+  }
+  .sec-title {
+    font-size: 13px;
+    font-weight: 650;
+    margin: 0 0 4px 0;
+    color: var(--foreground);
+  }
+  .sec-sub {
+    font-size: 11.5px;
+    color: var(--muted-foreground, var(--muted));
+    margin: 0 0 12px 0;
+  }
+  .bars {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+  .bar-row {
+    display: grid;
+    grid-template-columns: 208px 1fr 132px;
+    align-items: center;
+    gap: 10px;
+  }
+  @media (max-width: 560px) {
+    .bar-row { grid-template-columns: 1fr; gap: 3px; }
+  }
+  .bar-label {
+    font-size: 12px;
+    color: var(--foreground);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .bar-track {
+    position: relative;
+    height: 17px;
+    background: color-mix(in srgb, var(--foreground) 9%, transparent);
+    border-radius: 5px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    height: 100%;
+    border-radius: 5px;
+  }
+  .sol-line {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--warning, #d97706);
+  }
+  .bar-num {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 11.5px;
+    text-align: right;
+    color: var(--foreground);
+    white-space: nowrap;
+  }
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  @media (max-width: 620px) {
+    .two-col { grid-template-columns: 1fr; }
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  th, td {
+    text-align: left;
+    padding: 6px 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  th {
+    font-size: 11px;
+    color: var(--muted-foreground, var(--muted));
+    font-weight: 600;
+  }
+  td.num, th.num {
+    text-align: right;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    white-space: nowrap;
+  }
+  tr:last-child td { border-bottom: none; }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 11px;
+    color: var(--muted-foreground, var(--muted));
+    margin-top: 8px;
+  }
+  .dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border-radius: 2px;
+    margin-right: 5px;
+    vertical-align: -1px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kpi-grid">
+    <div class="card">
+      <div class="kpi-label">Single-Stream L=3</div>
+      <div class="kpi-val">118.2 <span style="font-size:12px;font-weight:500">tok/s</span></div>
+      <div class="kpi-sub">7.0× vs MPS BF16 · 100% lossless</div>
+    </div>
+    <div class="card">
+      <div class="kpi-label">Adaptive L=2→4 + DSpark</div>
+      <div class="kpi-val">139.4 <span style="font-size:12px;font-weight:500">tok/s</span></div>
+      <div class="kpi-sub">8.3× · 62.2% MCQ (&gt; BF16 61.1%)</div>
+    </div>
+    <div class="card">
+      <div class="kpi-label">Batched Decode (B=256)</div>
+      <div class="kpi-val">1,901–2,760</div>
+      <div class="kpi-sub">112.8× (L=2) · 163.8× (L=1)</div>
+    </div>
+    <div class="card">
+      <div class="kpi-label">Intelligence (oQ4e)</div>
+      <div class="kpi-val">90% <span class="badge badge-ok">+10%</span></div>
+      <div class="kpi-sub">GSM8K L=4..6 · 2.429 Wiki NLL</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-title">Single-Stream (B=1) Decode Speedup vs PyTorch MPS BF16 L=3 (16.85 tok/s)</div>
+    <div class="sec-sub">Apple M5 Max (497.5 GB/s DRAM). Dashed marker = L=3 non-speculative DRAM speed-of-light (136.5 tok/s at 3.64 GB/tok); DSpark breaks the 1-tok/read barrier losslessly.</div>
+    <div class="bars">
+      <div class="bar-row">
+        <div class="bar-label">PyTorch MPS BF16 (L=3 baseline)</div>
+        <div class="bar-track"><div class="bar-fill" style="width:9.3%;background:var(--muted-foreground, var(--chart-5))"></div></div>
+        <div class="bar-num">16.9 tok/s (1.0×)</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">MLX Stock NVFP4 (L=3)</div>
+        <div class="bar-track"><div class="bar-fill" style="width:23.6%;background:var(--chart-4)"></div></div>
+        <div class="bar-num">43.0 tok/s (2.6×)</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">oMLX NAX NVFP4 (L=3)</div>
+        <div class="bar-track"><div class="bar-fill" style="width:36.8%;background:var(--chart-3)"></div></div>
+        <div class="bar-num">66.9 tok/s (4.0×)</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">oMLX NAX oQ4e (L=3 raw)</div>
+        <div class="bar-track"><div class="bar-fill" style="width:44.7%;background:var(--chart-2)"></div><div class="sol-line" style="left:75.1%" title="L=3 DRAM SOL: 136.5 tok/s"></div></div>
+        <div class="bar-num">81.2 tok/s (4.8×)</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">oQ4e L=4 + DSpark (90% GSM)</div>
+        <div class="bar-track"><div class="bar-fill" style="width:48.3%;background:var(--chart-2)"></div></div>
+        <div class="bar-num">87.7 tok/s (5.2×)</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">oQ4e L=3 + DSpark (lossless)</div>
+        <div class="bar-track"><div class="bar-fill" style="width:65.1%;background:var(--chart-1)"></div><div class="sol-line" style="left:75.1%"></div></div>
+        <div class="bar-num">118.2 tok/s (7.0×)</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">oQ4e Adaptive L=2→4 + DSpark</div>
+        <div class="bar-track"><div class="bar-fill" style="width:76.7%;background:var(--chart-1)"></div></div>
+        <div class="bar-num">139.4 tok/s (8.3×)</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">oQ4e L=2 + DSpark (70% GSM)</div>
+        <div class="bar-track"><div class="bar-fill" style="width:85.2%;background:var(--chart-1)"></div></div>
+        <div class="bar-num">154.8 tok/s (9.2×)</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">oQ4e L=1 + DSpark (fast path)</div>
+        <div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--success, var(--chart-1))"></div></div>
+        <div class="bar-num">181.7 tok/s (10.8×)</div>
+      </div>
+    </div>
+    <div class="legend">
+      <span><i class="dot" style="background:var(--warning, #d97706)"></i>M5 Max L=3 non-speculative DRAM ceiling (136.5 tok/s)</span>
+      <span><i class="dot" style="background:var(--chart-1)"></i>Lossless DSpark verified (100% exact greedy parity)</span>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="sec-title">Diverse-Prompt Batched &amp; Prefill (Crossing 100×)</div>
+      <div class="sec-sub">All batch rows use distinct prompts; NAX expert_mma engages at B≥64.</div>
+      <div class="bars">
+        <div class="bar-row" style="grid-template-columns:102px 1fr 94px">
+          <div class="bar-label">L=3 B=128</div>
+          <div class="bar-track"><div class="bar-fill" style="width:37.5%;background:var(--chart-3)"></div></div>
+          <div class="bar-num">1,034 (61×)</div>
+        </div>
+        <div class="bar-row" style="grid-template-columns:102px 1fr 94px">
+          <div class="bar-label">L=3 B=256</div>
+          <div class="bar-track"><div class="bar-fill" style="width:51.3%;background:var(--chart-2)"></div></div>
+          <div class="bar-num">1,417 (84×)</div>
+        </div>
+        <div class="bar-row" style="grid-template-columns:102px 1fr 94px">
+          <div class="bar-label">L=2 B=128</div>
+          <div class="bar-track"><div class="bar-fill" style="width:52.6%;background:var(--chart-2)"></div></div>
+          <div class="bar-num">1,451 (86×)</div>
+        </div>
+        <div class="bar-row" style="grid-template-columns:102px 1fr 94px">
+          <div class="bar-label">L=2 B=256</div>
+          <div class="bar-track"><div class="bar-fill" style="width:68.9%;background:var(--chart-1)"></div></div>
+          <div class="bar-num">1,901 (113×)</div>
+        </div>
+        <div class="bar-row" style="grid-template-columns:102px 1fr 94px">
+          <div class="bar-label">L=1 B=256</div>
+          <div class="bar-track"><div class="bar-fill" style="width:100%;background:var(--success, var(--chart-1))"></div></div>
+          <div class="bar-num">2,760 (164×)</div>
+        </div>
+      </div>
+      <div class="sec-sub" style="margin-top:10px;margin-bottom:0">
+        Prefill (4096 tok): <b>2,773 tok/s</b> (L=3) · <b>3,685 tok/s</b> (L=2) · <b>5,560 tok/s</b> (L=1).
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="sec-title">Zero Intelligence Loss Across Depths</div>
+      <div class="sec-sub">VarLoop oQ4e (16.9 GB) vs PyTorch BF16 Master (50.0 GB).</div>
+      <table>
+        <thead>
+          <tr><th>Metric</th><th class="num">BF16 Master</th><th class="num">oQ4e</th><th class="num">oQ8e</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>MCQ L=2</td><td class="num">57.8%</td><td class="num"><b>58.9%</b></td><td class="num">57.8%</td></tr>
+          <tr><td>MCQ L=3 (LoopCD)</td><td class="num">61.1%</td><td class="num"><b>62.2%</b></td><td class="num"><b>62.2%</b></td></tr>
+          <tr><td>MCQ L=4</td><td class="num">63.3%</td><td class="num"><b>63.3%</b></td><td class="num">61.1%</td></tr>
+          <tr><td>Adaptive L=2→4</td><td class="num">—</td><td class="num"><b>62.2%</b></td><td class="num">—</td></tr>
+          <tr><td>GSM8K L=2 / L=3</td><td class="num">60/70%</td><td class="num"><b>70/70%</b></td><td class="num">50/70%</td></tr>
+          <tr><td>GSM8K L=4..6</td><td class="num">80%</td><td class="num"><b>90%</b></td><td class="num">80–100%</td></tr>
+          <tr><td>Wiki NLL (L=3)</td><td class="num">2.451</td><td class="num"><b>2.429</b></td><td class="num"><b>2.425</b></td></tr>
+          <tr><td>RAM / Load</td><td class="num">52G / 38s</td><td class="num"><b>16.2G / 1s</b></td><td class="num">18.1G / 2s</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</body>
+</html>

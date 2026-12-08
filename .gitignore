@@ -1,0 +1,17 @@
+# Python / environments
+.venv/
+.venv-omlx/
+__pycache__/
+*.py[cod]
+.DS_Store
+
+# Cloned third-party repos
+omlx_repo/
+
+# Large model weights & binary caches (>100 MB; adapter distributed via GitHub Releases)
+checkpoints/
+data/*.pt
+results/*.npz
+*.safetensors
+*.bin
+*.gguf

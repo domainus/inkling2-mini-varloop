@@ -1,0 +1,340 @@
+{
+  "model_path": "/Users/ryan/Models/Inkling-2-Mini-Heretic-BF16",
+  "elapsed_sec": 1660.9,
+  "ppl_and_kl": {
+    "1": {
+      "nll": 2.84822,
+      "ppl": 17.257,
+      "kl_vs_stock_L3": 0.83669,
+      "top1_agree_vs_stock_L3": 0.6209,
+      "rel_hidden_step": null,
+      "by_domain_nll": {
+        "wiki": 3.24183,
+        "math": 2.55504,
+        "code": 2.27738
+      }
+    },
+    "2": {
+      "nll": 2.60282,
+      "ppl": 13.5017,
+      "kl_vs_stock_L3": 0.58122,
+      "top1_agree_vs_stock_L3": 0.6966,
+      "rel_hidden_step": 0.41306,
+      "by_domain_nll": {
+        "wiki": 2.94696,
+        "math": 2.31677,
+        "code": 2.14221
+      }
+    },
+    "3": {
+      "nll": 2.5204,
+      "ppl": 12.4336,
+      "kl_vs_stock_L3": 3e-05,
+      "top1_agree_vs_stock_L3": 1.0,
+      "rel_hidden_step": 0.74333,
+      "by_domain_nll": {
+        "wiki": 2.42945,
+        "math": 2.70032,
+        "code": 2.50704
+      }
+    },
+    "4": {
+      "nll": 2.52989,
+      "ppl": 12.5522,
+      "kl_vs_stock_L3": 0.47816,
+      "top1_agree_vs_stock_L3": 0.7181,
+      "rel_hidden_step": 0.73261,
+      "by_domain_nll": {
+        "wiki": 2.7984,
+        "math": 2.30041,
+        "code": 2.17867
+      }
+    },
+    "5": {
+      "nll": 2.55014,
+      "ppl": 12.809,
+      "kl_vs_stock_L3": 0.37607,
+      "top1_agree_vs_stock_L3": 0.7585,
+      "rel_hidden_step": 0.46092,
+      "by_domain_nll": {
+        "wiki": 2.73671,
+        "math": 2.39195,
+        "code": 2.30448
+      }
+    },
+    "6": {
+      "nll": 2.46824,
+      "ppl": 11.8017,
+      "kl_vs_stock_L3": 0.18115,
+      "top1_agree_vs_stock_L3": 0.8476,
+      "rel_hidden_step": 0.51752,
+      "by_domain_nll": {
+        "wiki": 2.49493,
+        "math": 2.45983,
+        "code": 2.41468
+      }
+    },
+    "7": {
+      "nll": 2.59162,
+      "ppl": 13.3514,
+      "kl_vs_stock_L3": 0.45294,
+      "top1_agree_vs_stock_L3": 0.7291,
+      "rel_hidden_step": 0.54387,
+      "by_domain_nll": {
+        "wiki": 2.82329,
+        "math": 2.35885,
+        "code": 2.33362
+      }
+    },
+    "8": {
+      "nll": 2.63094,
+      "ppl": 13.8868,
+      "kl_vs_stock_L3": 0.36035,
+      "top1_agree_vs_stock_L3": 0.7659,
+      "rel_hidden_step": 0.41182,
+      "by_domain_nll": {
+        "wiki": 2.72698,
+        "math": 2.42074,
+        "code": 2.67124
+      }
+    }
+  },
+  "mcq": {
+    "1": {
+      "accuracy": 0.2222,
+      "correct": 20,
+      "total": 90,
+      "by_suite": {
+        "arc_challenge": 0.3667,
+        "mmlu_cs": 0.15,
+        "mmlu_physics": 0.2,
+        "mmlu_logic": 0.1
+      }
+    },
+    "2": {
+      "accuracy": 0.2556,
+      "correct": 23,
+      "total": 90,
+      "by_suite": {
+        "arc_challenge": 0.3,
+        "mmlu_cs": 0.15,
+        "mmlu_physics": 0.3,
+        "mmlu_logic": 0.25
+      }
+    },
+    "3": {
+      "accuracy": 0.6667,
+      "correct": 60,
+      "total": 90,
+      "by_suite": {
+        "arc_challenge": 0.7667,
+        "mmlu_cs": 0.65,
+        "mmlu_physics": 0.5,
+        "mmlu_logic": 0.7
+      }
+    },
+    "4": {
+      "accuracy": 0.4111,
+      "correct": 37,
+      "total": 90,
+      "by_suite": {
+        "arc_challenge": 0.5,
+        "mmlu_cs": 0.4,
+        "mmlu_physics": 0.25,
+        "mmlu_logic": 0.45
+      }
+    },
+    "5": {
+      "accuracy": 0.4,
+      "correct": 36,
+      "total": 90,
+      "by_suite": {
+        "arc_challenge": 0.6333,
+        "mmlu_cs": 0.2,
+        "mmlu_physics": 0.2,
+        "mmlu_logic": 0.45
+      }
+    },
+    "6": {
+      "accuracy": 0.5778,
+      "correct": 52,
+      "total": 90,
+      "by_suite": {
+        "arc_challenge": 0.7333,
+        "mmlu_cs": 0.45,
+        "mmlu_physics": 0.35,
+        "mmlu_logic": 0.7
+      }
+    }
+  },
+  "generative": {
+    "1": {
+      "gsm8k_acc": 0.0,
+      "gsm8k_correct": 0,
+      "gsm8k_total": 10,
+      "mbpp_pass1": 0.1667,
+      "mbpp_correct": 1,
+      "mbpp_total": 6,
+      "mean_rep4": 0.4234,
+      "degen_rate": 0.6875,
+      "samples": [
+        {
+          "id": "gsm_gen_0",
+          "gold": "18",
+          "pred": "16",
+          "ok": false,
+          "rep4": 0.839,
+          "snippet": "<|message_model|><|content_thinking|>We need answer math problem. Need compute carefully.\n\nProblem: Janet's ducks lay 16 eggs per day. She eats 3 eggs per day. She sells 16 eggs pe"
+        },
+        {
+          "id": "gsm_gen_1",
+          "gold": "3",
+          "pred": "2",
+          "ok": false,
+          "rep4": 0.677,
+          "snippet": "<|message_model|><|content_thinking|>We need answer math problem. Need parse problem statement: \"A robe takes 2 bolts of blue fiber bolt of white fiber.\" Hmm \"A robe takes 2 bolts "
+        }
+      ]
+    },
+    "2": {
+      "gsm8k_acc": 0.1,
+      "gsm8k_correct": 1,
+      "gsm8k_total": 10,
+      "mbpp_pass1": 0.1667,
+      "mbpp_correct": 1,
+      "mbpp_total": 6,
+      "mean_rep4": 0.3216,
+      "degen_rate": 0.5,
+      "samples": [
+        {
+          "id": "gsm_gen_0",
+          "gold": "18",
+          "pred": "4",
+          "ok": false,
+          "rep4": 0.103,
+          "snippet": "<|message_model|><|content_thinking|>We 16 eggs/day. She eats three every morning and bakes muffins with four. 16 - 16? Wait 16 - 3 - 16? No, 16 - 3 - 4 = 7. She sells 7 eggs at $2"
+        },
+        {
+          "id": "gsm_gen_1",
+          "gold": "3",
+          "pred": "3",
+          "ok": true,
+          "rep4": 0.068,
+          "snippet": "<|message_model|><|content_thinking|>The problem: A robe takes 2 bolts of blue fiber and half that much white fiber. How many bolts total?\n\n2 bolts of blue fiber: 2 bolts.\nWhite fi"
+        }
+      ]
+    },
+    "3": {
+      "gsm8k_acc": 0.8,
+      "gsm8k_correct": 8,
+      "gsm8k_total": 10,
+      "mbpp_pass1": 0.0,
+      "mbpp_correct": 0,
+      "mbpp_total": 6,
+      "mean_rep4": 0.0485,
+      "degen_rate": 0.0,
+      "samples": [
+        {
+          "id": "gsm_gen_0",
+          "gold": "18",
+          "pred": "18",
+          "ok": true,
+          "rep4": 0.013,
+          "snippet": "<|message_model|><|content_thinking|>We need answer math. Need compute: 16 eggs/day. Eats 3, bakes muffins with 4. Remainder = 16 -3 -4 =9. Sells at $2 per egg => 18. Need concise "
+        },
+        {
+          "id": "gsm_gen_1",
+          "gold": "3",
+          "pred": "3",
+          "ok": true,
+          "rep4": 0.083,
+          "snippet": "<|message_model|><|content_thinking|>The robe takes 2 bolts of blue fiber. Half that much white fiber = 1 bolt. Total = 3 bolts.\n\nNeed answer concise and end with #### <number>. En"
+        }
+      ]
+    },
+    "4": {
+      "gsm8k_acc": 0.0,
+      "gsm8k_correct": 0,
+      "gsm8k_total": 10,
+      "mbpp_pass1": 0.1667,
+      "mbpp_correct": 1,
+      "mbpp_total": 6,
+      "mean_rep4": 0.5131,
+      "degen_rate": 0.875,
+      "samples": [
+        {
+          "id": "gsm_gen_0",
+          "gold": "18",
+          "pred": "15",
+          "ok": false,
+          "rep4": 0.483,
+          "snippet": "<|message_model|><|content_thinking|>Janet ducks lay 16 eggs per day. She eats 3 eggs per day. She bakes muffins with 4 eggs per day. She sells the remainder at the farmers' market"
+        },
+        {
+          "id": "gsm_gen_1",
+          "gold": "3",
+          "pred": "2",
+          "ok": false,
+          "rep4": 0.375,
+          "snippet": "<|message_model|><|content_thinking|>We need answer math. Need parse problem: \"A robe takes 2 bolts of blue fiber and half as much white fiber.\" Ambiguity: half as much as white fi"
+        }
+      ]
+    },
+    "5": {
+      "gsm8k_acc": 0.4,
+      "gsm8k_correct": 4,
+      "gsm8k_total": 10,
+      "mbpp_pass1": 0.0,
+      "mbpp_correct": 0,
+      "mbpp_total": 6,
+      "mean_rep4": 0.151,
+      "degen_rate": 0.1875,
+      "samples": [
+        {
+          "id": "gsm_gen_0",
+          "gold": "18",
+          "pred": "18",
+          "ok": true,
+          "rep4": 0.077,
+          "snippet": "<|message_model|><|content_thinking|>We need answer math problem. Need parse carefully. Janet's ducks lay 16 eggs per day. She eats three for breakfast every morning and bakes muff"
+        },
+        {
+          "id": "gsm_gen_1",
+          "gold": "3",
+          "pred": "3",
+          "ok": true,
+          "rep4": 0.074,
+          "snippet": "<|message_model|><|content_thinking|>The user wants me to solve a math problem concisely and end with #### <number>.\n\nA robe takes 2 bolts of blue fiber and half that much white fi"
+        }
+      ]
+    },
+    "6": {
+      "gsm8k_acc": 0.8,
+      "gsm8k_correct": 8,
+      "gsm8k_total": 10,
+      "mbpp_pass1": 0.0,
+      "mbpp_correct": 0,
+      "mbpp_total": 6,
+      "mean_rep4": 0.0563,
+      "degen_rate": 0.0,
+      "samples": [
+        {
+          "id": "gsm_gen_0",
+          "gold": "18",
+          "pred": "18",
+          "ok": true,
+          "rep4": 0.0,
+          "snippet": "<|message_model|><|content_thinking|>Janet's ducks lay 16 eggs per day. She eats 3 for breakfast and bakes muffins with 4. So she uses 3 + 4 = 7 eggs. Remainder = 16 - 7 = 9 eggs. "
+        },
+        {
+          "id": "gsm_gen_1",
+          "gold": "3",
+          "pred": "3",
+          "ok": true,
+          "rep4": 0.059,
+          "snippet": "<|message_model|><|content_thinking|>The robe takes 2 bolts of blue fiber and half that much white fiber. Half of 2 = 1 bolt of white fiber. Total = 2 + 1 = 3 bolts.\n\nNeed answer c"
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,278 @@
+{
+  "L1": {
+    "L": 1,
+    "taps": [
+      5,
+      11,
+      17,
+      24
+    ],
+    "no_dspark": {
+      "code_python": {
+        "tokens": 256,
+        "sec": 1.577,
+        "tok_s": 162.29
+      },
+      "math_gsm8k": {
+        "tokens": 256,
+        "sec": 1.567,
+        "tok_s": 163.41
+      },
+      "json_struct": {
+        "tokens": 256,
+        "sec": 1.584,
+        "tok_s": 161.64
+      },
+      "prose_tech": {
+        "tokens": 256,
+        "sec": 1.574,
+        "tok_s": 162.67
+      }
+    },
+    "dspark": {
+      "code_python": {
+        "tokens": 256,
+        "sec": 1.673,
+        "tok_s": 153.02,
+        "speedup_vs_no_dspark": 0.94,
+        "speedup_vs_mps_L3": 9.08,
+        "exact_parity": true,
+        "mean_accepted_drafts": null
+      },
+      "math_gsm8k": {
+        "tokens": 256,
+        "sec": 1.409,
+        "tok_s": 181.72,
+        "speedup_vs_no_dspark": 1.11,
+        "speedup_vs_mps_L3": 10.78,
+        "exact_parity": true,
+        "mean_accepted_drafts": null
+      },
+      "json_struct": {
+        "tokens": 256,
+        "sec": 1.418,
+        "tok_s": 180.5,
+        "speedup_vs_no_dspark": 1.12,
+        "speedup_vs_mps_L3": 10.71,
+        "exact_parity": true,
+        "mean_accepted_drafts": null
+      },
+      "prose_tech": {
+        "tokens": 256,
+        "sec": 1.504,
+        "tok_s": 170.23,
+        "speedup_vs_no_dspark": 1.05,
+        "speedup_vs_mps_L3": 10.1,
+        "exact_parity": true,
+        "mean_accepted_drafts": null
+      }
+    }
+  },
+  "L2": {
+    "L": 2,
+    "taps": [
+      5,
+      17,
+      29,
+      36
+    ],
+    "no_dspark": {
+      "code_python": {
+        "tokens": 256,
+        "sec": 2.367,
+        "tok_s": 108.14
+      },
+      "math_gsm8k": {
+        "tokens": 124,
+        "sec": 1.176,
+        "tok_s": 105.41
+      },
+      "json_struct": {
+        "tokens": 256,
+        "sec": 2.373,
+        "tok_s": 107.86
+      },
+      "prose_tech": {
+        "tokens": 256,
+        "sec": 2.384,
+        "tok_s": 107.38
+      }
+    },
+    "dspark": {
+      "code_python": {
+        "tokens": 256,
+        "sec": 1.654,
+        "tok_s": 154.77,
+        "speedup_vs_no_dspark": 1.43,
+        "speedup_vs_mps_L3": 9.18,
+        "exact_parity": true,
+        "mean_accepted_drafts": null
+      },
+      "math_gsm8k": {
+        "tokens": 124,
+        "sec": 1.107,
+        "tok_s": 112.03,
+        "speedup_vs_no_dspark": 1.06,
+        "speedup_vs_mps_L3": 6.65,
+        "exact_parity": true,
+        "mean_accepted_drafts": null
+      },
+      "json_struct": {
+        "tokens": 256,
+        "sec": 2.33,
+        "tok_s": 109.88,
+        "speedup_vs_no_dspark": 1.02,
+        "speedup_vs_mps_L3": 6.52,
+        "exact_parity": true,
+        "mean_accepted_drafts": null
+      },
+      "prose_tech": {
+        "tokens": 256,
+        "sec": 2.307,
+        "tok_s": 110.97,
+        "speedup_vs_no_dspark": 1.03,
+        "speedup_vs_mps_L3": 6.59,
+        "exact_parity": true,
+        "mean_accepted_drafts": null
+      }
+    }
+  },
+  "L3": {
+    "L": 3,
+    "taps": [
+      5,
+      23,
+      41,
+      48
+    ],
+    "no_dspark": {
+      "code_python": {
+        "tokens": 256,
+        "sec": 3.136,
+        "tok_s": 81.63
+      },
+      "math_gsm8k": {
+        "tokens": 131,
+        "sec": 1.674,
+        "tok_s": 78.25
+      },
+      "json_struct": {
+        "tokens": 256,
+        "sec": 3.265,
+        "tok_s": 78.41
+      },
+      "prose_tech": {
+        "tokens": 256,
+        "sec": 3.254,
+        "tok_s": 78.68
+      }
+    },
+    "dspark": {
+      "code_python": {
+        "tokens": 256,
+        "sec": 2.751,
+        "tok_s": 93.07,
+        "speedup_vs_no_dspark": 1.14,
+        "speedup_vs_mps_L3": 5.52,
+        "exact_parity": true,
+        "mean_accepted_drafts": null
+      },
+      "math_gsm8k": {
+        "tokens": 131,
+        "sec": 1.434,
+        "tok_s": 91.37,
+        "speedup_vs_no_dspark": 1.17,
+        "speedup_vs_mps_L3": 5.42,
+        "exact_parity": true,
+        "mean_accepted_drafts": null
+      },
+      "json_struct": {
+        "tokens": 256,
+        "sec": 3.099,
+        "tok_s": 82.6,
+        "speedup_vs_no_dspark": 1.05,
+        "speedup_vs_mps_L3": 4.9,
+        "exact_parity": true,
+        "mean_accepted_drafts": null
+      },
+      "prose_tech": {
+        "tokens": 256,
+        "sec": 2.961,
+        "tok_s": 86.45,
+        "speedup_vs_no_dspark": 1.1,
+        "speedup_vs_mps_L3": 5.13,
+        "exact_parity": true,
+        "mean_accepted_drafts": null
+      }
+    }
+  },
+  "L4": {
+    "L": 4,
+    "taps": [
+      5,
+      29,
+      53,
+      60
+    ],
+    "no_dspark": {
+      "code_python": {
+        "tokens": 256,
+        "sec": 3.957,
+        "tok_s": 64.69
+      },
+      "math_gsm8k": {
+        "tokens": 125,
+        "sec": 2.031,
+        "tok_s": 61.55
+      },
+      "json_struct": {
+        "tokens": 256,
+        "sec": 4.139,
+        "tok_s": 61.84
+      },
+      "prose_tech": {
+        "tokens": 256,
+        "sec": 4.114,
+        "tok_s": 62.23
+      }
+    },
+    "dspark": {
+      "code_python": {
+        "tokens": 256,
+        "sec": 2.918,
+        "tok_s": 87.72,
+        "speedup_vs_no_dspark": 1.36,
+        "speedup_vs_mps_L3": 5.21,
+        "exact_parity": true,
+        "mean_accepted_drafts": null
+      },
+      "math_gsm8k": {
+        "tokens": 125,
+        "sec": 1.821,
+        "tok_s": 68.64,
+        "speedup_vs_no_dspark": 1.12,
+        "speedup_vs_mps_L3": 4.07,
+        "exact_parity": true,
+        "mean_accepted_drafts": null
+      },
+      "json_struct": {
+        "tokens": 256,
+        "sec": 3.941,
+        "tok_s": 64.95,
+        "speedup_vs_no_dspark": 1.05,
+        "speedup_vs_mps_L3": 3.85,
+        "exact_parity": true,
+        "mean_accepted_drafts": null
+      },
+      "prose_tech": {
+        "tokens": 256,
+        "sec": 3.857,
+        "tok_s": 66.37,
+        "speedup_vs_no_dspark": 1.07,
+        "speedup_vs_mps_L3": 3.94,
+        "exact_parity": true,
+        "mean_accepted_drafts": null
+      }
+    }
+  }
+}

@@ -1,0 +1,356 @@
+[
+  {
+    "step": 50,
+    "score": 105.812,
+    "mcq_L3": 0.6,
+    "mcq_mean_1_6": 0.5667,
+    "mcq_mean_3_6": 0.5917,
+    "kl_L3": 0.06438,
+    "kl_mean_1_6": 0.13249,
+    "kl_mean_4_6": 0.10304,
+    "wiki_nll_L3": 2.44855,
+    "ppl_and_kl": {
+      "1": {
+        "nll": 2.18077,
+        "ppl": 8.8532,
+        "kl_vs_stock_L3": 0.29676,
+        "top1_agree_vs_stock_L3": 0.7798,
+        "rel_hidden_step": null,
+        "by_domain_nll": {
+          "wiki": 2.75615,
+          "math": 1.6358,
+          "code": 1.49708
+        }
+      },
+      "2": {
+        "nll": 2.09096,
+        "ppl": 8.0927,
+        "kl_vs_stock_L3": 0.12468,
+        "top1_agree_vs_stock_L3": 0.8585,
+        "rel_hidden_step": 0.36718,
+        "by_domain_nll": {
+          "wiki": 2.52036,
+          "math": 1.71672,
+          "code": 1.53867
+        }
+      },
+      "3": {
+        "nll": 2.14155,
+        "ppl": 8.5126,
+        "kl_vs_stock_L3": 0.06438,
+        "top1_agree_vs_stock_L3": 0.9046,
+        "rel_hidden_step": 0.30472,
+        "by_domain_nll": {
+          "wiki": 2.44855,
+          "math": 1.91729,
+          "code": 1.69063
+        }
+      },
+      "4": {
+        "nll": 2.07866,
+        "ppl": 7.9938,
+        "kl_vs_stock_L3": 0.09643,
+        "top1_agree_vs_stock_L3": 0.8734,
+        "rel_hidden_step": 0.19791,
+        "by_domain_nll": {
+          "wiki": 2.4905,
+          "math": 1.72712,
+          "code": 1.5394
+        }
+      },
+      "5": {
+        "nll": 2.08214,
+        "ppl": 8.0216,
+        "kl_vs_stock_L3": 0.10359,
+        "top1_agree_vs_stock_L3": 0.8675,
+        "rel_hidden_step": 0.12311,
+        "by_domain_nll": {
+          "wiki": 2.49612,
+          "math": 1.72295,
+          "code": 1.54758
+        }
+      },
+      "6": {
+        "nll": 2.08381,
+        "ppl": 8.035,
+        "kl_vs_stock_L3": 0.10909,
+        "top1_agree_vs_stock_L3": 0.8637,
+        "rel_hidden_step": 0.09033,
+        "by_domain_nll": {
+          "wiki": 2.49677,
+          "math": 1.72605,
+          "code": 1.54988
+        }
+      },
+      "7": {
+        "nll": 2.08157,
+        "ppl": 8.017,
+        "kl_vs_stock_L3": 0.11952,
+        "top1_agree_vs_stock_L3": 0.8542,
+        "rel_hidden_step": 0.08445,
+        "by_domain_nll": {
+          "wiki": 2.51291,
+          "math": 1.70327,
+          "code": 1.52985
+        }
+      },
+      "8": {
+        "nll": 2.08693,
+        "ppl": 8.0602,
+        "kl_vs_stock_L3": 0.12118,
+        "top1_agree_vs_stock_L3": 0.8556,
+        "rel_hidden_step": 0.06739,
+        "by_domain_nll": {
+          "wiki": 2.51514,
+          "math": 1.72218,
+          "code": 1.52523
+        }
+      }
+    },
+    "mcq": {
+      "1": {
+        "accuracy": 0.4667,
+        "correct": 42,
+        "total": 90,
+        "by_suite": {
+          "arc_challenge": 0.7,
+          "mmlu_cs": 0.25,
+          "mmlu_physics": 0.35,
+          "mmlu_logic": 0.45
+        }
+      },
+      "2": {
+        "accuracy": 0.5667,
+        "correct": 51,
+        "total": 90,
+        "by_suite": {
+          "arc_challenge": 0.7667,
+          "mmlu_cs": 0.3,
+          "mmlu_physics": 0.4,
+          "mmlu_logic": 0.7
+        }
+      },
+      "3": {
+        "accuracy": 0.6,
+        "correct": 54,
+        "total": 90,
+        "by_suite": {
+          "arc_challenge": 0.7667,
+          "mmlu_cs": 0.4,
+          "mmlu_physics": 0.45,
+          "mmlu_logic": 0.7
+        }
+      },
+      "4": {
+        "accuracy": 0.5667,
+        "correct": 51,
+        "total": 90,
+        "by_suite": {
+          "arc_challenge": 0.7667,
+          "mmlu_cs": 0.3,
+          "mmlu_physics": 0.45,
+          "mmlu_logic": 0.65
+        }
+      },
+      "5": {
+        "accuracy": 0.6,
+        "correct": 54,
+        "total": 90,
+        "by_suite": {
+          "arc_challenge": 0.7667,
+          "mmlu_cs": 0.45,
+          "mmlu_physics": 0.45,
+          "mmlu_logic": 0.65
+        }
+      },
+      "6": {
+        "accuracy": 0.6,
+        "correct": 54,
+        "total": 90,
+        "by_suite": {
+          "arc_challenge": 0.8,
+          "mmlu_cs": 0.4,
+          "mmlu_physics": 0.45,
+          "mmlu_logic": 0.65
+        }
+      }
+    }
+  },
+  {
+    "step": 100,
+    "score": 108.0287,
+    "mcq_L3": 0.6,
+    "mcq_mean_1_6": 0.5796,
+    "mcq_mean_3_6": 0.6083,
+    "kl_L3": 0.06252,
+    "kl_mean_1_6": 0.13065,
+    "kl_mean_4_6": 0.09999,
+    "wiki_nll_L3": 2.44796,
+    "ppl_and_kl": {
+      "1": {
+        "nll": 2.19387,
+        "ppl": 8.9699,
+        "kl_vs_stock_L3": 0.29987,
+        "top1_agree_vs_stock_L3": 0.779,
+        "rel_hidden_step": null,
+        "by_domain_nll": {
+          "wiki": 2.76453,
+          "math": 1.65476,
+          "code": 1.51399
+        }
+      },
+      "2": {
+        "nll": 2.1033,
+        "ppl": 8.1932,
+        "kl_vs_stock_L3": 0.12152,
+        "top1_agree_vs_stock_L3": 0.8635,
+        "rel_hidden_step": 0.37498,
+        "by_domain_nll": {
+          "wiki": 2.51792,
+          "math": 1.75026,
+          "code": 1.55925
+        }
+      },
+      "3": {
+        "nll": 2.15549,
+        "ppl": 8.6322,
+        "kl_vs_stock_L3": 0.06252,
+        "top1_agree_vs_stock_L3": 0.906,
+        "rel_hidden_step": 0.30217,
+        "by_domain_nll": {
+          "wiki": 2.44796,
+          "math": 1.95692,
+          "code": 1.70639
+        }
+      },
+      "4": {
+        "nll": 2.09376,
+        "ppl": 8.1154,
+        "kl_vs_stock_L3": 0.09377,
+        "top1_agree_vs_stock_L3": 0.877,
+        "rel_hidden_step": 0.19714,
+        "by_domain_nll": {
+          "wiki": 2.48755,
+          "math": 1.77151,
+          "code": 1.56012
+        }
+      },
+      "5": {
+        "nll": 2.09518,
+        "ppl": 8.1269,
+        "kl_vs_stock_L3": 0.10065,
+        "top1_agree_vs_stock_L3": 0.8712,
+        "rel_hidden_step": 0.1236,
+        "by_domain_nll": {
+          "wiki": 2.49491,
+          "math": 1.7683,
+          "code": 1.55322
+        }
+      },
+      "6": {
+        "nll": 2.09667,
+        "ppl": 8.139,
+        "kl_vs_stock_L3": 0.10556,
+        "top1_agree_vs_stock_L3": 0.8657,
+        "rel_hidden_step": 0.09039,
+        "by_domain_nll": {
+          "wiki": 2.49504,
+          "math": 1.76786,
+          "code": 1.56045
+        }
+      },
+      "7": {
+        "nll": 2.09627,
+        "ppl": 8.1358,
+        "kl_vs_stock_L3": 0.11802,
+        "top1_agree_vs_stock_L3": 0.8531,
+        "rel_hidden_step": 0.08646,
+        "by_domain_nll": {
+          "wiki": 2.51087,
+          "math": 1.74353,
+          "code": 1.5519
+        }
+      },
+      "8": {
+        "nll": 2.10242,
+        "ppl": 8.186,
+        "kl_vs_stock_L3": 0.11809,
+        "top1_agree_vs_stock_L3": 0.8592,
+        "rel_hidden_step": 0.0693,
+        "by_domain_nll": {
+          "wiki": 2.51119,
+          "math": 1.76833,
+          "code": 1.54797
+        }
+      }
+    },
+    "mcq": {
+      "1": {
+        "accuracy": 0.4556,
+        "correct": 41,
+        "total": 90,
+        "by_suite": {
+          "arc_challenge": 0.7,
+          "mmlu_cs": 0.25,
+          "mmlu_physics": 0.35,
+          "mmlu_logic": 0.4
+        }
+      },
+      "2": {
+        "accuracy": 0.5889,
+        "correct": 53,
+        "total": 90,
+        "by_suite": {
+          "arc_challenge": 0.7667,
+          "mmlu_cs": 0.4,
+          "mmlu_physics": 0.4,
+          "mmlu_logic": 0.7
+        }
+      },
+      "3": {
+        "accuracy": 0.6,
+        "correct": 54,
+        "total": 90,
+        "by_suite": {
+          "arc_challenge": 0.7667,
+          "mmlu_cs": 0.4,
+          "mmlu_physics": 0.45,
+          "mmlu_logic": 0.7
+        }
+      },
+      "4": {
+        "accuracy": 0.6111,
+        "correct": 55,
+        "total": 90,
+        "by_suite": {
+          "arc_challenge": 0.7667,
+          "mmlu_cs": 0.4,
+          "mmlu_physics": 0.5,
+          "mmlu_logic": 0.7
+        }
+      },
+      "5": {
+        "accuracy": 0.6111,
+        "correct": 55,
+        "total": 90,
+        "by_suite": {
+          "arc_challenge": 0.8,
+          "mmlu_cs": 0.45,
+          "mmlu_physics": 0.45,
+          "mmlu_logic": 0.65
+        }
+      },
+      "6": {
+        "accuracy": 0.6111,
+        "correct": 55,
+        "total": 90,
+        "by_suite": {
+          "arc_challenge": 0.7667,
+          "mmlu_cs": 0.5,
+          "mmlu_physics": 0.45,
+          "mmlu_logic": 0.65
+        }
+      }
+    }
+  }
+]
