@@ -101,6 +101,30 @@ python export_oq_models.py
 
 ---
 
+## Part 2: General Neuralese (`v1 → v2_pure → v3_soft → v4_adaptive` on M5 Max `oQ4e` NAX)
+
+We also added exact analytical `@mx.custom_function` backward VJPs to all three Inkling-2 MLX custom Metal kernels (`depth_attention`, `relative_attention`, `expert_routing` — verified to `1e-5`–`6e-8` in [`apply_mlx_inkling2_vjp.py`](apply_mlx_inkling2_vjp.py)), unlocking native Apple Silicon MLX BPTT training across **6 general reasoning domains** (`10,000` train / `490` strictly zero-overlap held-out test problems).
+
+### Progression Across 490 Zero-Overlap Held-Out Problems (`L = 3`, Apple M5 Max)
+
+| Domain (`N`, 0 overlap) | Untrained No-CoT | `v2_pure` (Pure Cont., zero `lm_head`) | `v3_soft` (Fixed `K=8`) | **`v4` Adaptive Neuralese (`oQ4e NAX`)** | Full Explicit CoT (`oQ4e`) |
+|---|---|---|---|---|---|
+| GSM8K (`100`) | 12.0% | 39.0% | 39.0% | **78.0%** (`22.4` lat, `531 ms`) | 86.7% (`242` tok, `4,587 ms`) |
+| MultiStep 3–6 steps (`60`) | 0.0% | 10.0% | 11.7% | **100.0%** (`30.8` lat, `618 ms`) | 100.0% (`153` tok, `2,970 ms`) |
+| Python Code Trace (`60`) | 1.7% | 6.7% | 8.3% | **75.0%** (`33.1` lat, `663 ms`) | 73.3% (`269` tok, `5,090 ms`) |
+| Formal Logic (`60`) | 30.0% | 61.7% | 75.0% | **98.3%** (`15.6` lat, `436 ms`) | 100.0% (`153` tok, `2,898 ms`) |
+| Algebra & Quant (`60`) | 6.7% | 58.3% | 41.7% | **100.0%** (`14.3` lat, `457 ms`) | 100.0% (`172` tok, `3,197 ms`) |
+| STEM MCQ (`90`) | 23.3% | **84.4%** | 80.0% | **75.6%** (`11.0` lat, `379 ms`) | 96.7% (`194` tok, `3,375 ms`) |
+| Commonsense / OBQA (`60`) | 21.7% | **85.0%** | 83.3% | **76.7%** (`4.5` lat, `260 ms`) | 93.3% (`202` tok, `3,547 ms`) |
+| **OVERALL MACRO** | **13.6%** | **49.3%** | **48.4%** | **86.2%** (`18.6` lat, `476 ms`, **`1.784 ok/s`**) | **92.9%** (`198` tok, `3,666 ms`, `0.253 ok/s`) |
+
+- **Monotonic Neuralese Compute-Budget Scaling (`Kmax = 0 → 4 → 8 → 16 → 32 → 64`, 140 stratified problems):** `39.3% → 46.4% → 52.1% → 66.4% → 80.7% → 88.6%` macro!
+- **Diverse-Prompt Batched Continuous Neuralese (`B=128`, `oQ4e NAX`):** **`31.26` problems/sec (`687.7` continuous steps/sec — `114.5×` vs Full Explicit CoT `oQ4e`)**!
+- **Zero-Forgetting Check:** WikiText-2 NLL (`L=3`) = `2.529` (vs `2.451` BF16 master).
+- **Run CLI:** `python run_neuralese_oq4e.py --model /path/to/Inkling-2-Mini-Heretic-VarLoop-Neuralese-oQ4e --prompt "..."`
+
+---
+
 ## Credits
 - Base abliterated checkpoint: `darrellbest/Inkling-2-Mini-Heretic`
 - Apple Silicon Metal 4 / NAX kernels, OptiQ (`oQ4e`/`oQ8e`), LoopCD-Logits, and DSpark runtime: [`jundot/omlx`](https://github.com/jundot/omlx)

@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
+    color: var(--foreground);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .wrap { display: flex; flex-direction: column; gap: 14px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 580px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius, 10px);
+    padding: 14px 16px;
+  }
+  .kpi-label {
+    font-size: 10.5px;
+    color: var(--muted-foreground, var(--muted));
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+  }
+  .kpi-val {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--foreground);
+  }
+  .kpi-sub { font-size: 11px; color: var(--muted-foreground, var(--muted)); margin-top: 2px; }
+  .sec-title { font-size: 13px; font-weight: 650; margin: 0 0 3px 0; color: var(--foreground); }
+  .sec-sub { font-size: 11.5px; color: var(--muted-foreground, var(--muted)); margin: 0 0 11px 0; }
+  .bars { display: flex; flex-direction: column; gap: 8px; }
+  .bar-row { display: grid; grid-template-columns: 184px 1fr 134px; align-items: center; gap: 10px; }
+  @media (max-width: 560px) { .bar-row { grid-template-columns: 1fr; gap: 3px; } }
+  .bar-label { font-size: 12px; color: var(--foreground); white-space: nowrap; }
+  .bar-track {
+    position: relative;
+    height: 16px;
+    background: color-mix(in srgb, var(--foreground) 9%, transparent);
+    border-radius: 5px;
+    overflow: hidden;
+  }
+  .bar-fill { height: 100%; border-radius: 5px; }
+  .bar-num {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 11.5px;
+    text-align: right;
+    color: var(--foreground);
+    white-space: nowrap;
+  }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 620px) { .two-col { grid-template-columns: 1fr; } }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th, td { text-align: left; padding: 6px 7px; border-bottom: 1px solid var(--border); }
+  th { font-size: 11px; color: var(--muted-foreground, var(--muted)); font-weight: 600; }
+  td.num, th.num { text-align: right; font-family: var(--font-mono, ui-monospace, monospace); white-space: nowrap; }
+  tr:last-child td { border-bottom: none; }
+  .pill {
+    display: inline-block;
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 10.5px;
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--chart-1) 18%, transparent);
+    color: var(--chart-1);
+    font-weight: 600;
+  }
+  .pill-win {
+    background: color-mix(in srgb, var(--success, #16a34a) 18%, transparent);
+    color: var(--success, #16a34a);
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kpi-grid">
+    <div class="card">
+      <div class="kpi-label">Explicit CoT (Full)</div>
+      <div class="kpi-val">92–100%</div>
+      <div class="kpi-sub">209 tok · 3,170 ms (oQ4e)</div>
+    </div>
+    <div class="card">
+      <div class="kpi-label">Terse Symbolic CoT</div>
+      <div class="kpi-val">92–100%</div>
+      <div class="kpi-sub">40 tok · 790 ms · 4.0× faster</div>
+    </div>
+    <div class="card">
+      <div class="kpi-label">Neuralese (K=2..8)</div>
+      <div class="kpi-val">46% / 15%</div>
+      <div class="kpi-sub">GSM / MultiStep · 2.2× vs K=0</div>
+    </div>
+    <div class="card">
+      <div class="kpi-label">Latent Probe (K=8)</div>
+      <div class="kpi-val">54.3% <span style="font-size:11px;font-weight:500">Top-5</span></div>
+      <div class="kpi-sub">24.5% Top-1 / 201k vocab</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-title">GSM8K Held-Out Accuracy (N=100) vs. Latency &amp; Output Tokens</div>
+    <div class="sec-sub">Inkling-2-Mini-Heretic-VarLoop (L=3) — comparing Untrained No-CoT, Trained Direct Control (K=0), Continuous Neuralese (K=8, native MLX custom VJP), Terse Symbolic CoT, and Full Explicit CoT.</div>
+    <div class="bars">
+      <div class="bar-row">
+        <div class="bar-label">Untrained No-CoT (K=0, oQ4e)</div>
+        <div class="bar-track"><div class="bar-fill" style="width:31%;background:var(--muted-foreground, var(--chart-5))"></div></div>
+        <div class="bar-num">31.0% · 9 tok</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Neuralese K=8 (MLX NVFP4)</div>
+        <div class="bar-track"><div class="bar-fill" style="width:46%;background:var(--chart-3)"></div></div>
+        <div class="bar-num">46.0% · 8 lat+3 tok</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Neuralese K=0 eval (MLX)</div>
+        <div class="bar-track"><div class="bar-fill" style="width:47%;background:var(--chart-3)"></div></div>
+        <div class="bar-num">47.0% · 3 tok</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Direct SFT Control (K=0, MLX)</div>
+        <div class="bar-track"><div class="bar-fill" style="width:52%;background:var(--chart-2)"></div></div>
+        <div class="bar-num">52.0% · 3 tok</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Terse Symbolic CoT (oQ4e)</div>
+        <div class="bar-track"><div class="bar-fill" style="width:92%;background:var(--success, var(--chart-1))"></div></div>
+        <div class="bar-num">92.0% · 40 tok</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Full Explicit CoT (low, oQ4e)</div>
+        <div class="bar-track"><div class="bar-fill" style="width:92%;background:var(--chart-1)"></div></div>
+        <div class="bar-num">92.0% · 209 tok</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="sec-title">MultiStep State-Tracking (N=60) by Depth</div>
+      <div class="sec-sub">Neuralese doubles MultiStep vs Direct K=0 (46.7% on 3-step), but exact 4–6 step chains still need symbolic tokens.</div>
+      <table>
+        <thead>
+          <tr><th>Method</th><th class="num">All</th><th class="num">3-st</th><th class="num">4-st</th><th class="num">5–6st</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Untrained No-CoT</td><td class="num">5.0%</td><td class="num">—</td><td class="num">—</td><td class="num">—</td></tr>
+          <tr><td>Direct SFT (K=0)</td><td class="num">6.7%</td><td class="num">26.7%</td><td class="num">0.0%</td><td class="num">0.0%</td></tr>
+          <tr><td>Neuralese (K=2..12)</td><td class="num"><b>15.0%</b></td><td class="num"><b>46.7%</b></td><td class="num">6.7%</td><td class="num">3.3%</td></tr>
+          <tr><td>Terse Symbolic CoT</td><td class="num"><b>100%</b></td><td class="num"><b>100%</b></td><td class="num"><b>100%</b></td><td class="num"><b>100%</b></td></tr>
+          <tr><td>Full Explicit CoT</td><td class="num"><b>100%</b></td><td class="num"><b>100%</b></td><td class="num"><b>100%</b></td><td class="num"><b>100%</b></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="sec-title">Efficiency &amp; Forgetting (Same-Runtime Comparison)</div>
+      <div class="sec-sub">Correct answers/sec (↑ better) &amp; 60-Q general STEM MCQ.</div>
+      <table>
+        <thead>
+          <tr><th>Method (Runtime)</th><th class="num">GSM /s</th><th class="num">MS /s</th><th class="num">MCQ</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Explicit CoT (MLX)</td><td class="num">0.118</td><td class="num">0.180</td><td class="num">58.3%</td></tr>
+          <tr><td>Neuralese K=8 (MLX)</td><td class="num">0.688</td><td class="num">0.254</td><td class="num"><b>65.0%</b></td></tr>
+          <tr><td>Neuralese K=2 (MLX)</td><td class="num">1.166</td><td class="num">0.402</td><td class="num"><b>65.0%</b></td></tr>
+          <tr><td>Direct K=0 (MLX)</td><td class="num"><b>1.625</b></td><td class="num">0.212</td><td class="num"><b>66.7%</b></td></tr>
+          <tr><td>Explicit CoT (oQ4e)</td><td class="num">0.290</td><td class="num">0.381</td><td class="num">60.0%</td></tr>
+          <tr><td><b>Terse CoT (oQ4e)</b></td><td class="num"><b>1.165</b></td><td class="num"><b>1.320</b></td><td class="num">60.0%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+</body>
+</html>

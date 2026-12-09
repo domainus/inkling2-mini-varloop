@@ -1,0 +1,206 @@
+{
+  "variant": "v2_pure",
+  "ckpt": "checkpoints/mlx_neuralese_v2_pure.safetensors",
+  "default_k": 8,
+  "full_490": {
+    "gsm8k": {
+      "n": 100,
+      "correct": 39,
+      "accuracy": 0.39,
+      "avg_tokens": 2.06,
+      "avg_ms": 576.1,
+      "avg_neuralese_ms": 303.3,
+      "correct_per_sec": 0.677
+    },
+    "multistep": {
+      "n": 60,
+      "correct": 6,
+      "accuracy": 0.1,
+      "avg_tokens": 2.0,
+      "avg_ms": 543.8,
+      "avg_neuralese_ms": 302.6,
+      "correct_per_sec": 0.184,
+      "by_n_steps": {
+        "3": 0.4,
+        "4": 0.0,
+        "5": 0.0,
+        "6": 0.0
+      }
+    },
+    "code_trace": {
+      "n": 60,
+      "correct": 4,
+      "accuracy": 0.0667,
+      "avg_tokens": 2.0,
+      "avg_ms": 554.5,
+      "avg_neuralese_ms": 305.3,
+      "correct_per_sec": 0.12
+    },
+    "logic_deduction": {
+      "n": 60,
+      "correct": 37,
+      "accuracy": 0.6167,
+      "avg_tokens": 2.0,
+      "avg_ms": 581.5,
+      "avg_neuralese_ms": 307.2,
+      "correct_per_sec": 1.06
+    },
+    "algebra_quant": {
+      "n": 60,
+      "correct": 35,
+      "accuracy": 0.5833,
+      "avg_tokens": 2.0,
+      "avg_ms": 629.7,
+      "avg_neuralese_ms": 316.8,
+      "correct_per_sec": 0.926
+    },
+    "stem_mcq": {
+      "n": 90,
+      "correct": 76,
+      "accuracy": 0.8444,
+      "avg_tokens": 2.0,
+      "avg_ms": 645.6,
+      "avg_neuralese_ms": 354.6,
+      "correct_per_sec": 1.308
+    },
+    "commonsense_obqa": {
+      "n": 60,
+      "correct": 51,
+      "accuracy": 0.85,
+      "avg_tokens": 2.0,
+      "avg_ms": 633.5,
+      "avg_neuralese_ms": 375.0,
+      "correct_per_sec": 1.342
+    },
+    "_overall": {
+      "n": 490,
+      "correct": 248,
+      "accuracy": 0.5061,
+      "macro_accuracy": 0.493,
+      "avg_tokens": 2.01,
+      "avg_ms": 596.5,
+      "avg_neuralese_ms": 323.8,
+      "correct_per_sec": 0.848
+    }
+  },
+  "k_sweep_140": {
+    "K0": {
+      "macro": 0.55,
+      "micro": 0.55,
+      "avg_ms": 347.7,
+      "ok_s": 1.582,
+      "per_domain": {
+        "gsm8k": 0.45,
+        "multistep": 0.1,
+        "code_trace": 0.0,
+        "logic_deduction": 0.65,
+        "algebra_quant": 0.65,
+        "stem_mcq": 1.0,
+        "commonsense_obqa": 1.0
+      }
+    },
+    "K2": {
+      "macro": 0.55,
+      "micro": 0.55,
+      "avg_ms": 416.0,
+      "ok_s": 1.322,
+      "per_domain": {
+        "gsm8k": 0.5,
+        "multistep": 0.1,
+        "code_trace": 0.0,
+        "logic_deduction": 0.6,
+        "algebra_quant": 0.7,
+        "stem_mcq": 1.0,
+        "commonsense_obqa": 0.95
+      }
+    },
+    "K4": {
+      "macro": 0.5571,
+      "micro": 0.5571,
+      "avg_ms": 509.2,
+      "ok_s": 1.094,
+      "per_domain": {
+        "gsm8k": 0.5,
+        "multistep": 0.1,
+        "code_trace": 0.0,
+        "logic_deduction": 0.65,
+        "algebra_quant": 0.65,
+        "stem_mcq": 1.0,
+        "commonsense_obqa": 1.0
+      }
+    },
+    "K8": {
+      "macro": 0.5429,
+      "micro": 0.5429,
+      "avg_ms": 716.2,
+      "ok_s": 0.758,
+      "per_domain": {
+        "gsm8k": 0.45,
+        "multistep": 0.05,
+        "code_trace": 0.0,
+        "logic_deduction": 0.65,
+        "algebra_quant": 0.65,
+        "stem_mcq": 1.0,
+        "commonsense_obqa": 1.0
+      }
+    },
+    "K12": {
+      "macro": 0.5357,
+      "micro": 0.5357,
+      "avg_ms": 913.6,
+      "ok_s": 0.586,
+      "per_domain": {
+        "gsm8k": 0.5,
+        "multistep": 0.05,
+        "code_trace": 0.0,
+        "logic_deduction": 0.6,
+        "algebra_quant": 0.6,
+        "stem_mcq": 1.0,
+        "commonsense_obqa": 1.0
+      }
+    },
+    "K16": {
+      "macro": 0.5357,
+      "micro": 0.5357,
+      "avg_ms": 987.5,
+      "ok_s": 0.543,
+      "per_domain": {
+        "gsm8k": 0.5,
+        "multistep": 0.1,
+        "code_trace": 0.0,
+        "logic_deduction": 0.6,
+        "algebra_quant": 0.55,
+        "stem_mcq": 1.0,
+        "commonsense_obqa": 1.0
+      }
+    }
+  },
+  "wiki_nll_L3": 2.5149,
+  "latent_probe": {
+    "gsm8k": {
+      "steps": 96,
+      "top1": 0.3542,
+      "top5": 0.625
+    },
+    "multistep": {
+      "steps": 133,
+      "top1": 0.3233,
+      "top5": 0.4436
+    },
+    "code_trace": {
+      "steps": 136,
+      "top1": 0.2721,
+      "top5": 0.4412
+    },
+    "logic_deduction": {
+      "steps": 103,
+      "top1": 0.5922,
+      "top5": 1.0
+    },
+    "algebra_quant": {
+      "steps": 90,
+      "top1": 0.4444,
+      "top5": 0.7778
+    }
+  }
+}

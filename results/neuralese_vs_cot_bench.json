@@ -1,0 +1,667 @@
+{
+  "mlx_nvfp4_explicit_cot_cal": {
+    "gsm8k_40": {
+      "n": 40,
+      "accuracy": 0.95,
+      "avg_tokens": 223.8,
+      "avg_latency_ms": 8023.3,
+      "correct_per_sec": 0.118
+    },
+    "multistep_30": {
+      "n": 30,
+      "accuracy": 1.0,
+      "avg_tokens": 148.7,
+      "avg_latency_ms": 5551.7,
+      "correct_per_sec": 0.18
+    }
+  },
+  "mcq_forgetting": {
+    "base_L3": 0.5833,
+    "direct_sft_k0": 0.6667,
+    "neuralese_k8": 0.65
+  },
+  "direct_sft_k0": {
+    "gsm8k": {
+      "K": 0,
+      "L": 3,
+      "n": 100,
+      "correct": 52,
+      "accuracy": 0.52,
+      "avg_output_tokens": 2.1,
+      "avg_total_steps": 2.1,
+      "avg_latency_ms": 319.9,
+      "avg_neuralese_ms": 0.0,
+      "total_sec": 31.99,
+      "correct_per_sec": 1.625,
+      "tokens_per_correct": 4.0,
+      "steps_per_correct": 4.0,
+      "samples": [
+        {
+          "id": "gsm_982",
+          "gold": "12",
+          "pred": "12",
+          "ok": true,
+          "toks": 2,
+          "ms": 240.1
+        },
+        {
+          "id": "gsm_604",
+          "gold": "12",
+          "pred": "0",
+          "ok": false,
+          "toks": 2,
+          "ms": 261.4
+        },
+        {
+          "id": "gsm_405",
+          "gold": "50",
+          "pred": "50",
+          "ok": true,
+          "toks": 2,
+          "ms": 343.5
+        }
+      ]
+    },
+    "multistep": {
+      "K": 0,
+      "L": 3,
+      "n": 60,
+      "correct": 4,
+      "accuracy": 0.0667,
+      "avg_output_tokens": 2.0,
+      "avg_total_steps": 2.0,
+      "avg_latency_ms": 315.4,
+      "avg_neuralese_ms": 0.0,
+      "total_sec": 18.92,
+      "correct_per_sec": 0.211,
+      "tokens_per_correct": 30.0,
+      "steps_per_correct": 30.0,
+      "samples": [
+        {
+          "id": "ms_test_0",
+          "gold": "139",
+          "pred": "120",
+          "ok": false,
+          "toks": 2,
+          "ms": 295.7
+        },
+        {
+          "id": "ms_test_1",
+          "gold": "279",
+          "pred": "233",
+          "ok": false,
+          "toks": 2,
+          "ms": 284.3
+        },
+        {
+          "id": "ms_test_2",
+          "gold": "23",
+          "pred": "25",
+          "ok": false,
+          "toks": 2,
+          "ms": 290.1
+        }
+      ],
+      "by_n_steps": {
+        "3": 0.267,
+        "4": 0.0,
+        "5": 0.0,
+        "6": 0.0
+      }
+    }
+  },
+  "neuralese_sweep": {
+    "K0_L3": {
+      "gsm8k": {
+        "K": 0,
+        "L": 3,
+        "n": 100,
+        "correct": 47,
+        "accuracy": 0.47,
+        "avg_output_tokens": 2.1,
+        "avg_total_steps": 2.1,
+        "avg_latency_ms": 326.2,
+        "avg_neuralese_ms": 0.0,
+        "total_sec": 32.62,
+        "correct_per_sec": 1.441,
+        "tokens_per_correct": 4.5,
+        "steps_per_correct": 4.5,
+        "samples": [
+          {
+            "id": "gsm_982",
+            "gold": "12",
+            "pred": "8",
+            "ok": false,
+            "toks": 2,
+            "ms": 386.9
+          },
+          {
+            "id": "gsm_604",
+            "gold": "12",
+            "pred": "4",
+            "ok": false,
+            "toks": 2,
+            "ms": 316.7
+          },
+          {
+            "id": "gsm_405",
+            "gold": "50",
+            "pred": "50",
+            "ok": true,
+            "toks": 2,
+            "ms": 324.5
+          }
+        ]
+      },
+      "multistep": {
+        "K": 0,
+        "L": 3,
+        "n": 60,
+        "correct": 8,
+        "accuracy": 0.1333,
+        "avg_output_tokens": 2.0,
+        "avg_total_steps": 2.0,
+        "avg_latency_ms": 310.4,
+        "avg_neuralese_ms": 0.0,
+        "total_sec": 18.62,
+        "correct_per_sec": 0.43,
+        "tokens_per_correct": 15.0,
+        "steps_per_correct": 15.0,
+        "samples": [
+          {
+            "id": "ms_test_0",
+            "gold": "139",
+            "pred": "124",
+            "ok": false,
+            "toks": 2,
+            "ms": 310.6
+          },
+          {
+            "id": "ms_test_1",
+            "gold": "279",
+            "pred": "320",
+            "ok": false,
+            "toks": 2,
+            "ms": 310.5
+          },
+          {
+            "id": "ms_test_2",
+            "gold": "23",
+            "pred": "29",
+            "ok": false,
+            "toks": 2,
+            "ms": 295.1
+          }
+        ],
+        "by_n_steps": {
+          "3": 0.467,
+          "4": 0.067,
+          "5": 0.0,
+          "6": 0.0
+        }
+      }
+    },
+    "K2_L3": {
+      "gsm8k": {
+        "K": 2,
+        "L": 3,
+        "n": 100,
+        "correct": 45,
+        "accuracy": 0.45,
+        "avg_output_tokens": 2.09,
+        "avg_total_steps": 4.09,
+        "avg_latency_ms": 385.9,
+        "avg_neuralese_ms": 72.8,
+        "total_sec": 38.59,
+        "correct_per_sec": 1.166,
+        "tokens_per_correct": 4.6,
+        "steps_per_correct": 9.1,
+        "samples": [
+          {
+            "id": "gsm_982",
+            "gold": "12",
+            "pred": "8",
+            "ok": false,
+            "toks": 2,
+            "ms": 408.5
+          },
+          {
+            "id": "gsm_604",
+            "gold": "12",
+            "pred": "4",
+            "ok": false,
+            "toks": 2,
+            "ms": 379.0
+          },
+          {
+            "id": "gsm_405",
+            "gold": "50",
+            "pred": "50",
+            "ok": true,
+            "toks": 2,
+            "ms": 393.4
+          }
+        ]
+      },
+      "multistep": {
+        "K": 2,
+        "L": 3,
+        "n": 60,
+        "correct": 9,
+        "accuracy": 0.15,
+        "avg_output_tokens": 2.0,
+        "avg_total_steps": 4.0,
+        "avg_latency_ms": 373.2,
+        "avg_neuralese_ms": 74.1,
+        "total_sec": 22.39,
+        "correct_per_sec": 0.402,
+        "tokens_per_correct": 13.3,
+        "steps_per_correct": 26.7,
+        "samples": [
+          {
+            "id": "ms_test_0",
+            "gold": "139",
+            "pred": "124",
+            "ok": false,
+            "toks": 2,
+            "ms": 354.5
+          },
+          {
+            "id": "ms_test_1",
+            "gold": "279",
+            "pred": "320",
+            "ok": false,
+            "toks": 2,
+            "ms": 351.5
+          },
+          {
+            "id": "ms_test_2",
+            "gold": "23",
+            "pred": "25",
+            "ok": false,
+            "toks": 2,
+            "ms": 356.6
+          }
+        ],
+        "by_n_steps": {
+          "3": 0.467,
+          "4": 0.067,
+          "5": 0.0,
+          "6": 0.067
+        }
+      }
+    },
+    "K4_L3": {
+      "gsm8k": {
+        "K": 4,
+        "L": 3,
+        "n": 100,
+        "correct": 47,
+        "accuracy": 0.47,
+        "avg_output_tokens": 2.1,
+        "avg_total_steps": 6.1,
+        "avg_latency_ms": 458.8,
+        "avg_neuralese_ms": 156.3,
+        "total_sec": 45.88,
+        "correct_per_sec": 1.024,
+        "tokens_per_correct": 4.5,
+        "steps_per_correct": 13.0,
+        "samples": [
+          {
+            "id": "gsm_982",
+            "gold": "12",
+            "pred": "8",
+            "ok": false,
+            "toks": 2,
+            "ms": 476.2
+          },
+          {
+            "id": "gsm_604",
+            "gold": "12",
+            "pred": "4",
+            "ok": false,
+            "toks": 2,
+            "ms": 423.1
+          },
+          {
+            "id": "gsm_405",
+            "gold": "50",
+            "pred": "50",
+            "ok": true,
+            "toks": 2,
+            "ms": 444.0
+          }
+        ]
+      },
+      "multistep": {
+        "K": 4,
+        "L": 3,
+        "n": 60,
+        "correct": 8,
+        "accuracy": 0.1333,
+        "avg_output_tokens": 2.0,
+        "avg_total_steps": 6.0,
+        "avg_latency_ms": 446.2,
+        "avg_neuralese_ms": 166.8,
+        "total_sec": 26.77,
+        "correct_per_sec": 0.299,
+        "tokens_per_correct": 15.0,
+        "steps_per_correct": 45.0,
+        "samples": [
+          {
+            "id": "ms_test_0",
+            "gold": "139",
+            "pred": "124",
+            "ok": false,
+            "toks": 2,
+            "ms": 447.1
+          },
+          {
+            "id": "ms_test_1",
+            "gold": "279",
+            "pred": "320",
+            "ok": false,
+            "toks": 2,
+            "ms": 428.6
+          },
+          {
+            "id": "ms_test_2",
+            "gold": "23",
+            "pred": "25",
+            "ok": false,
+            "toks": 2,
+            "ms": 430.9
+          }
+        ],
+        "by_n_steps": {
+          "3": 0.467,
+          "4": 0.067,
+          "5": 0.0,
+          "6": 0.0
+        }
+      }
+    },
+    "K8_L3": {
+      "gsm8k": {
+        "K": 8,
+        "L": 3,
+        "n": 100,
+        "correct": 46,
+        "accuracy": 0.46,
+        "avg_output_tokens": 2.1,
+        "avg_total_steps": 10.1,
+        "avg_latency_ms": 668.3,
+        "avg_neuralese_ms": 387.2,
+        "total_sec": 66.83,
+        "correct_per_sec": 0.688,
+        "tokens_per_correct": 4.6,
+        "steps_per_correct": 22.0,
+        "samples": [
+          {
+            "id": "gsm_982",
+            "gold": "12",
+            "pred": "8",
+            "ok": false,
+            "toks": 2,
+            "ms": 632.8
+          },
+          {
+            "id": "gsm_604",
+            "gold": "12",
+            "pred": "4",
+            "ok": false,
+            "toks": 2,
+            "ms": 559.0
+          },
+          {
+            "id": "gsm_405",
+            "gold": "50",
+            "pred": "50",
+            "ok": true,
+            "toks": 2,
+            "ms": 580.9
+          }
+        ]
+      },
+      "multistep": {
+        "K": 8,
+        "L": 3,
+        "n": 60,
+        "correct": 9,
+        "accuracy": 0.15,
+        "avg_output_tokens": 2.0,
+        "avg_total_steps": 10.0,
+        "avg_latency_ms": 589.5,
+        "avg_neuralese_ms": 330.0,
+        "total_sec": 35.37,
+        "correct_per_sec": 0.254,
+        "tokens_per_correct": 13.3,
+        "steps_per_correct": 66.7,
+        "samples": [
+          {
+            "id": "ms_test_0",
+            "gold": "139",
+            "pred": "124",
+            "ok": false,
+            "toks": 2,
+            "ms": 594.0
+          },
+          {
+            "id": "ms_test_1",
+            "gold": "279",
+            "pred": "320",
+            "ok": false,
+            "toks": 2,
+            "ms": 565.5
+          },
+          {
+            "id": "ms_test_2",
+            "gold": "23",
+            "pred": "25",
+            "ok": false,
+            "toks": 2,
+            "ms": 607.9
+          }
+        ],
+        "by_n_steps": {
+          "3": 0.467,
+          "4": 0.067,
+          "5": 0.0,
+          "6": 0.067
+        }
+      }
+    },
+    "K12_L3": {
+      "gsm8k": {
+        "K": 12,
+        "L": 3,
+        "n": 100,
+        "correct": 46,
+        "accuracy": 0.46,
+        "avg_output_tokens": 2.1,
+        "avg_total_steps": 14.1,
+        "avg_latency_ms": 755.0,
+        "avg_neuralese_ms": 492.4,
+        "total_sec": 75.5,
+        "correct_per_sec": 0.609,
+        "tokens_per_correct": 4.6,
+        "steps_per_correct": 30.7,
+        "samples": [
+          {
+            "id": "gsm_982",
+            "gold": "12",
+            "pred": "8",
+            "ok": false,
+            "toks": 2,
+            "ms": 728.4
+          },
+          {
+            "id": "gsm_604",
+            "gold": "12",
+            "pred": "4",
+            "ok": false,
+            "toks": 2,
+            "ms": 693.3
+          },
+          {
+            "id": "gsm_405",
+            "gold": "50",
+            "pred": "50",
+            "ok": true,
+            "toks": 2,
+            "ms": 715.4
+          }
+        ]
+      },
+      "multistep": {
+        "K": 12,
+        "L": 3,
+        "n": 60,
+        "correct": 9,
+        "accuracy": 0.15,
+        "avg_output_tokens": 2.0,
+        "avg_total_steps": 14.0,
+        "avg_latency_ms": 740.7,
+        "avg_neuralese_ms": 492.5,
+        "total_sec": 44.44,
+        "correct_per_sec": 0.203,
+        "tokens_per_correct": 13.3,
+        "steps_per_correct": 93.3,
+        "samples": [
+          {
+            "id": "ms_test_0",
+            "gold": "139",
+            "pred": "124",
+            "ok": false,
+            "toks": 2,
+            "ms": 741.7
+          },
+          {
+            "id": "ms_test_1",
+            "gold": "279",
+            "pred": "320",
+            "ok": false,
+            "toks": 2,
+            "ms": 729.1
+          },
+          {
+            "id": "ms_test_2",
+            "gold": "23",
+            "pred": "25",
+            "ok": false,
+            "toks": 2,
+            "ms": 726.4
+          }
+        ],
+        "by_n_steps": {
+          "3": 0.467,
+          "4": 0.067,
+          "5": 0.0,
+          "6": 0.067
+        }
+      }
+    },
+    "K8_L4": {
+      "gsm8k": {
+        "K": 8,
+        "L": 4,
+        "n": 100,
+        "correct": 45,
+        "accuracy": 0.45,
+        "avg_output_tokens": 2.09,
+        "avg_total_steps": 10.09,
+        "avg_latency_ms": 797.5,
+        "avg_neuralese_ms": 457.1,
+        "total_sec": 79.75,
+        "correct_per_sec": 0.564,
+        "tokens_per_correct": 4.6,
+        "steps_per_correct": 22.4,
+        "samples": [
+          {
+            "id": "gsm_982",
+            "gold": "12",
+            "pred": "8",
+            "ok": false,
+            "toks": 2,
+            "ms": 725.6
+          },
+          {
+            "id": "gsm_604",
+            "gold": "12",
+            "pred": "4",
+            "ok": false,
+            "toks": 2,
+            "ms": 717.7
+          },
+          {
+            "id": "gsm_405",
+            "gold": "50",
+            "pred": "70",
+            "ok": false,
+            "toks": 2,
+            "ms": 759.0
+          }
+        ]
+      },
+      "multistep": {
+        "K": 8,
+        "L": 4,
+        "n": 60,
+        "correct": 8,
+        "accuracy": 0.1333,
+        "avg_output_tokens": 2.0,
+        "avg_total_steps": 10.0,
+        "avg_latency_ms": 740.9,
+        "avg_neuralese_ms": 414.9,
+        "total_sec": 44.45,
+        "correct_per_sec": 0.18,
+        "tokens_per_correct": 15.0,
+        "steps_per_correct": 75.0,
+        "samples": [
+          {
+            "id": "ms_test_0",
+            "gold": "139",
+            "pred": "136",
+            "ok": false,
+            "toks": 2,
+            "ms": 694.8
+          },
+          {
+            "id": "ms_test_1",
+            "gold": "279",
+            "pred": "296",
+            "ok": false,
+            "toks": 2,
+            "ms": 692.6
+          },
+          {
+            "id": "ms_test_2",
+            "gold": "23",
+            "pred": "37",
+            "ok": false,
+            "toks": 2,
+            "ms": 711.2
+          }
+        ],
+        "by_n_steps": {
+          "3": 0.467,
+          "4": 0.067,
+          "5": 0.0,
+          "6": 0.0
+        }
+      }
+    }
+  },
+  "latent_probe": {
+    "gsm8k_50": {
+      "total_intermediate_steps": 151,
+      "probe_top1_acc": 0.245,
+      "probe_top5_acc": 0.543
+    },
+    "multistep_40": {
+      "total_intermediate_steps": 180,
+      "probe_top1_acc": 0.2611,
+      "probe_top5_acc": 0.3667
+    }
+  }
+}

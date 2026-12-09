@@ -1,0 +1,147 @@
+[
+  {
+    "step": 0,
+    "val": {
+      "gsm_val_acc": 0.24,
+      "ms_val_acc": 0.0,
+      "combined_acc": 0.1333
+    }
+  },
+  {
+    "step": 1,
+    "K": 8,
+    "loss": 13.2788,
+    "loss_ans": 7.8342,
+    "loss_aux": 10.8892
+  },
+  {
+    "step": 10,
+    "K": 8,
+    "loss": 7.8033,
+    "loss_ans": 4.7882,
+    "loss_aux": 6.0301
+  },
+  {
+    "step": 20,
+    "K": 8,
+    "loss": 4.2123,
+    "loss_ans": 1.7067,
+    "loss_aux": 5.0112
+  },
+  {
+    "step": 30,
+    "K": 8,
+    "loss": 2.9803,
+    "loss_ans": 0.8654,
+    "loss_aux": 4.2298
+  },
+  {
+    "step": 40,
+    "K": 8,
+    "loss": 3.1661,
+    "loss_ans": 1.282,
+    "loss_aux": 3.7681
+  },
+  {
+    "step": 40,
+    "val": {
+      "gsm_val_acc": 0.28,
+      "ms_val_acc": 0.05,
+      "combined_acc": 0.1778
+    }
+  },
+  {
+    "step": 50,
+    "K": 8,
+    "loss": 3.3352,
+    "loss_ans": 1.3288,
+    "loss_aux": 4.0128
+  },
+  {
+    "step": 60,
+    "K": 8,
+    "loss": 1.7799,
+    "loss_ans": 0.5846,
+    "loss_aux": 3.9843
+  },
+  {
+    "step": 70,
+    "K": 8,
+    "loss": 1.7082,
+    "loss_ans": 0.8495,
+    "loss_aux": 2.8625
+  },
+  {
+    "step": 80,
+    "K": 8,
+    "loss": 2.7757,
+    "loss_ans": 1.5539,
+    "loss_aux": 4.0725
+  },
+  {
+    "step": 80,
+    "val": {
+      "gsm_val_acc": 0.36,
+      "ms_val_acc": 0.05,
+      "combined_acc": 0.2222
+    }
+  },
+  {
+    "step": 90,
+    "K": 8,
+    "loss": 2.4192,
+    "loss_ans": 1.2587,
+    "loss_aux": 3.8684
+  },
+  {
+    "step": 100,
+    "K": 10,
+    "loss": 2.4853,
+    "loss_ans": 1.3293,
+    "loss_aux": 3.8532
+  },
+  {
+    "step": 110,
+    "K": 8,
+    "loss": 2.523,
+    "loss_ans": 1.629,
+    "loss_aux": 2.98
+  },
+  {
+    "step": 120,
+    "K": 8,
+    "loss": 1.8938,
+    "loss_ans": 1.4103,
+    "loss_aux": 3.2239
+  },
+  {
+    "step": 120,
+    "val": {
+      "gsm_val_acc": 0.4,
+      "ms_val_acc": 0.1,
+      "combined_acc": 0.2667
+    }
+  },
+  {
+    "step": 130,
+    "K": 12,
+    "loss": 1.6103,
+    "loss_ans": 1.1624,
+    "loss_aux": 2.9866
+  },
+  {
+    "step": 140,
+    "K": 6,
+    "loss": 1.478,
+    "loss_ans": 1.1412,
+    "loss_aux": 2.2454
+  },
+  {
+    "step": 140,
+    "val": {
+      "gsm_val_acc": 0.4,
+      "ms_val_acc": 0.1,
+      "combined_acc": 0.2667
+    }
+  }
+]

@@ -1,0 +1,230 @@
+{
+  "model_path": "/Users/ryan/Models/Inkling-2-Mini-Heretic-VarLoop-Neuralese-oQ4e",
+  "load_sec": 1.045,
+  "active_mem_gb": 16.213,
+  "full_490": {
+    "gsm8k": {
+      "n": 100,
+      "correct": 78,
+      "accuracy": 0.78,
+      "avg_neuralese_steps": 22.4,
+      "avg_answer_tokens": 2.08,
+      "avg_ms": 530.9,
+      "avg_neuralese_ms": 344.0,
+      "correct_per_sec": 1.469
+    },
+    "multistep": {
+      "n": 60,
+      "correct": 60,
+      "accuracy": 1.0,
+      "avg_neuralese_steps": 30.8,
+      "avg_answer_tokens": 2.0,
+      "avg_ms": 618.3,
+      "avg_neuralese_ms": 456.9,
+      "correct_per_sec": 1.617,
+      "by_n_steps": {
+        "3": 1.0,
+        "4": 1.0,
+        "5": 1.0,
+        "6": 1.0
+      }
+    },
+    "code_trace": {
+      "n": 60,
+      "correct": 45,
+      "accuracy": 0.75,
+      "avg_neuralese_steps": 33.1,
+      "avg_answer_tokens": 2.0,
+      "avg_ms": 663.2,
+      "avg_neuralese_ms": 494.5,
+      "correct_per_sec": 1.131
+    },
+    "logic_deduction": {
+      "n": 60,
+      "correct": 59,
+      "accuracy": 0.9833,
+      "avg_neuralese_steps": 15.6,
+      "avg_answer_tokens": 2.0,
+      "avg_ms": 435.6,
+      "avg_neuralese_ms": 236.9,
+      "correct_per_sec": 2.258
+    },
+    "algebra_quant": {
+      "n": 60,
+      "correct": 60,
+      "accuracy": 1.0,
+      "avg_neuralese_steps": 14.3,
+      "avg_answer_tokens": 2.0,
+      "avg_ms": 456.7,
+      "avg_neuralese_ms": 220.0,
+      "correct_per_sec": 2.19
+    },
+    "stem_mcq": {
+      "n": 90,
+      "correct": 68,
+      "accuracy": 0.7556,
+      "avg_neuralese_steps": 11.0,
+      "avg_answer_tokens": 2.0,
+      "avg_ms": 378.7,
+      "avg_neuralese_ms": 178.4,
+      "correct_per_sec": 1.995
+    },
+    "commonsense_obqa": {
+      "n": 60,
+      "correct": 46,
+      "accuracy": 0.7667,
+      "avg_neuralese_steps": 4.5,
+      "avg_answer_tokens": 2.0,
+      "avg_ms": 260.1,
+      "avg_neuralese_ms": 76.2,
+      "correct_per_sec": 2.948
+    },
+    "_overall": {
+      "n": 490,
+      "correct": 416,
+      "accuracy": 0.849,
+      "macro_accuracy": 0.8622,
+      "avg_neuralese_steps": 18.6,
+      "avg_answer_tokens": 2.02,
+      "avg_ms": 475.9,
+      "correct_per_sec": 1.784
+    }
+  },
+  "budget_scaling_140": {
+    "Kmax_0": {
+      "macro": 0.3929,
+      "micro": 0.3929,
+      "avg_steps": 0.0,
+      "avg_ms": 213.5,
+      "ok_s": 1.84,
+      "per_domain": {
+        "gsm8k": 0.35,
+        "multistep": 0.0,
+        "code_trace": 0.1,
+        "logic_deduction": 0.4,
+        "algebra_quant": 0.1,
+        "stem_mcq": 1.0,
+        "commonsense_obqa": 0.8
+      }
+    },
+    "Kmax_4": {
+      "macro": 0.4643,
+      "micro": 0.4643,
+      "avg_steps": 3.9,
+      "avg_ms": 285.1,
+      "ok_s": 1.629,
+      "per_domain": {
+        "gsm8k": 0.3,
+        "multistep": 0.0,
+        "code_trace": 0.05,
+        "logic_deduction": 0.5,
+        "algebra_quant": 0.65,
+        "stem_mcq": 0.9,
+        "commonsense_obqa": 0.85
+      }
+    },
+    "Kmax_8": {
+      "macro": 0.5214,
+      "micro": 0.5214,
+      "avg_steps": 7.4,
+      "avg_ms": 340.3,
+      "ok_s": 1.532,
+      "per_domain": {
+        "gsm8k": 0.4,
+        "multistep": 0.15,
+        "code_trace": 0.0,
+        "logic_deduction": 0.6,
+        "algebra_quant": 0.75,
+        "stem_mcq": 0.85,
+        "commonsense_obqa": 0.9
+      }
+    },
+    "Kmax_16": {
+      "macro": 0.6643,
+      "micro": 0.6643,
+      "avg_steps": 12.4,
+      "avg_ms": 429.3,
+      "ok_s": 1.547,
+      "per_domain": {
+        "gsm8k": 0.7,
+        "multistep": 0.4,
+        "code_trace": 0.0,
+        "logic_deduction": 0.8,
+        "algebra_quant": 1.0,
+        "stem_mcq": 0.85,
+        "commonsense_obqa": 0.9
+      }
+    },
+    "Kmax_32": {
+      "macro": 0.8071,
+      "micro": 0.8071,
+      "avg_steps": 17.6,
+      "avg_ms": 514.9,
+      "ok_s": 1.568,
+      "per_domain": {
+        "gsm8k": 0.7,
+        "multistep": 0.75,
+        "code_trace": 0.5,
+        "logic_deduction": 0.95,
+        "algebra_quant": 1.0,
+        "stem_mcq": 0.85,
+        "commonsense_obqa": 0.9
+      }
+    },
+    "Kmax_64": {
+      "macro": 0.8857,
+      "micro": 0.8857,
+      "avg_steps": 18.4,
+      "avg_ms": 534.2,
+      "ok_s": 1.658,
+      "per_domain": {
+        "gsm8k": 0.7,
+        "multistep": 1.0,
+        "code_trace": 0.8,
+        "logic_deduction": 0.95,
+        "algebra_quant": 1.0,
+        "stem_mcq": 0.85,
+        "commonsense_obqa": 0.9
+      }
+    }
+  },
+  "batched_neuralese": {
+    "B1": {
+      "sec": 0.395,
+      "latent_steps_per_sec": 55.7,
+      "problems_per_sec": 2.53,
+      "speedup_vs_full_cot_oq4e": 9.3
+    },
+    "B8": {
+      "sec": 1.149,
+      "latent_steps_per_sec": 153.2,
+      "problems_per_sec": 6.97,
+      "speedup_vs_full_cot_oq4e": 25.5
+    },
+    "B16": {
+      "sec": 2.063,
+      "latent_steps_per_sec": 170.6,
+      "problems_per_sec": 7.75,
+      "speedup_vs_full_cot_oq4e": 28.4
+    },
+    "B32": {
+      "sec": 3.188,
+      "latent_steps_per_sec": 220.9,
+      "problems_per_sec": 10.04,
+      "speedup_vs_full_cot_oq4e": 36.8
+    },
+    "B64": {
+      "sec": 3.084,
+      "latent_steps_per_sec": 456.5,
+      "problems_per_sec": 20.75,
+      "speedup_vs_full_cot_oq4e": 76.0
+    },
+    "B128": {
+      "sec": 4.095,
+      "latent_steps_per_sec": 687.7,
+      "problems_per_sec": 31.26,
+      "speedup_vs_full_cot_oq4e": 114.5
+    }
+  },
+  "wiki_nll_L3": 2.5292
+}

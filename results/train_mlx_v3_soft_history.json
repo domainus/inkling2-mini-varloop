@@ -1,0 +1,330 @@
+[
+  {
+    "step": 0,
+    "val": {
+      "gsm8k": 0.583,
+      "multistep": 0.083,
+      "code_trace": 0.167,
+      "logic_deduction": 0.583,
+      "algebra_quant": 0.417,
+      "stem_mcq": 0.833,
+      "commonsense_obqa": 0.917,
+      "macro": 0.5119,
+      "micro": 0.5119
+    }
+  },
+  {
+    "step": 1,
+    "total": 12.8595,
+    "ans": 1.5773,
+    "hid": 1.1639,
+    "kl": 5.2139,
+    "state": 13.0927,
+    "tau": 0.75,
+    "mix": 0.69
+  },
+  {
+    "step": 10,
+    "total": 7.9865,
+    "ans": 0.7031,
+    "hid": 1.0595,
+    "kl": 2.487,
+    "state": 8.2494,
+    "tau": 0.75,
+    "mix": 0.69
+  },
+  {
+    "step": 20,
+    "total": 4.7282,
+    "ans": 1.1946,
+    "hid": 0.9966,
+    "kl": 2.2549,
+    "state": 3.3101,
+    "tau": 0.75,
+    "mix": 0.69
+  },
+  {
+    "step": 30,
+    "total": 4.0249,
+    "ans": 0.9803,
+    "hid": 1.4114,
+    "kl": 1.4743,
+    "state": 2.5405,
+    "tau": 0.751,
+    "mix": 0.69
+  },
+  {
+    "step": 40,
+    "total": 3.4185,
+    "ans": 0.9929,
+    "hid": 1.1298,
+    "kl": 2.4193,
+    "state": 1.6899,
+    "tau": 0.751,
+    "mix": 0.69
+  },
+  {
+    "step": 40,
+    "val": {
+      "gsm8k": 0.417,
+      "multistep": 0.083,
+      "code_trace": 0.25,
+      "logic_deduction": 0.75,
+      "algebra_quant": 0.167,
+      "stem_mcq": 1.0,
+      "commonsense_obqa": 0.917,
+      "macro": 0.512,
+      "micro": 0.5119
+    }
+  },
+  {
+    "step": 50,
+    "total": 4.9502,
+    "ans": 2.0819,
+    "hid": 1.1437,
+    "kl": 2.456,
+    "state": 2.5452,
+    "tau": 0.751,
+    "mix": 0.69
+  },
+  {
+    "step": 60,
+    "total": 4.2171,
+    "ans": 1.316,
+    "hid": 1.2877,
+    "kl": 2.2121,
+    "state": 2.2386,
+    "tau": 0.751,
+    "mix": 0.69
+  },
+  {
+    "step": 70,
+    "total": 3.7578,
+    "ans": 1.4153,
+    "hid": 0.9097,
+    "kl": 1.6568,
+    "state": 1.9295,
+    "tau": 0.751,
+    "mix": 0.69
+  },
+  {
+    "step": 80,
+    "total": 3.1117,
+    "ans": 1.2803,
+    "hid": 0.7767,
+    "kl": 0.7824,
+    "state": 2.0414,
+    "tau": 0.751,
+    "mix": 0.69
+  },
+  {
+    "step": 80,
+    "val": {
+      "gsm8k": 0.583,
+      "multistep": 0.0,
+      "code_trace": 0.167,
+      "logic_deduction": 0.5,
+      "algebra_quant": 0.083,
+      "stem_mcq": 1.0,
+      "commonsense_obqa": 1.0,
+      "macro": 0.4761,
+      "micro": 0.4762
+    }
+  },
+  {
+    "step": 90,
+    "total": 4.8025,
+    "ans": 1.7142,
+    "hid": 1.1382,
+    "kl": 2.5134,
+    "state": 2.4518,
+    "tau": 0.751,
+    "mix": 0.69
+  },
+  {
+    "step": 100,
+    "total": 3.6122,
+    "ans": 1.0955,
+    "hid": 0.9826,
+    "kl": 2.179,
+    "state": 1.9638,
+    "tau": 0.751,
+    "mix": 0.69
+  },
+  {
+    "step": 110,
+    "total": 2.9987,
+    "ans": 1.101,
+    "hid": 0.851,
+    "kl": 1.6474,
+    "state": 1.3829,
+    "tau": 0.751,
+    "mix": 0.69
+  },
+  {
+    "step": 120,
+    "total": 3.6028,
+    "ans": 1.1403,
+    "hid": 0.9336,
+    "kl": 1.7918,
+    "state": 3.0473,
+    "tau": 0.751,
+    "mix": 0.69
+  },
+  {
+    "step": 120,
+    "val": {
+      "gsm8k": 0.583,
+      "multistep": 0.083,
+      "code_trace": 0.333,
+      "logic_deduction": 0.417,
+      "algebra_quant": 0.25,
+      "stem_mcq": 1.0,
+      "commonsense_obqa": 0.917,
+      "macro": 0.5119,
+      "micro": 0.5119
+    }
+  },
+  {
+    "step": 130,
+    "total": 3.1722,
+    "ans": 1.3032,
+    "hid": 0.6711,
+    "kl": 1.0911,
+    "state": 2.501,
+    "tau": 0.751,
+    "mix": 0.69
+  },
+  {
+    "step": 140,
+    "total": 2.3347,
+    "ans": 0.9454,
+    "hid": 0.7338,
+    "kl": 0.9519,
+    "state": 1.5696,
+    "tau": 0.751,
+    "mix": 0.69
+  },
+  {
+    "step": 150,
+    "total": 2.3126,
+    "ans": 0.7069,
+    "hid": 0.9597,
+    "kl": 1.3558,
+    "state": 1.5834,
+    "tau": 0.751,
+    "mix": 0.69
+  },
+  {
+    "step": 160,
+    "total": 3.5415,
+    "ans": 1.6233,
+    "hid": 0.8796,
+    "kl": 1.5967,
+    "state": 2.1097,
+    "tau": 0.751,
+    "mix": 0.69
+  },
+  {
+    "step": 160,
+    "val": {
+      "gsm8k": 0.583,
+      "multistep": 0.083,
+      "code_trace": 0.167,
+      "logic_deduction": 0.583,
+      "algebra_quant": 0.25,
+      "stem_mcq": 1.0,
+      "commonsense_obqa": 0.917,
+      "macro": 0.5119,
+      "micro": 0.5119
+    }
+  },
+  {
+    "step": 170,
+    "total": 2.8427,
+    "ans": 1.267,
+    "hid": 0.8193,
+    "kl": 1.1877,
+    "state": 1.7468,
+    "tau": 0.751,
+    "mix": 0.69
+  },
+  {
+    "step": 180,
+    "total": 3.0378,
+    "ans": 1.4841,
+    "hid": 0.7913,
+    "kl": 1.2052,
+    "state": 1.6148,
+    "tau": 0.751,
+    "mix": 0.69
+  },
+  {
+    "step": 190,
+    "total": 2.8265,
+    "ans": 1.1271,
+    "hid": 0.7043,
+    "kl": 1.1716,
+    "state": 2.2137,
+    "tau": 0.751,
+    "mix": 0.69
+  },
+  {
+    "step": 200,
+    "total": 3.0907,
+    "ans": 1.3039,
+    "hid": 0.7106,
+    "kl": 1.2773,
+    "state": 2.1493,
+    "tau": 0.751,
+    "mix": 0.69
+  },
+  {
+    "step": 200,
+    "val": {
+      "gsm8k": 0.583,
+      "multistep": 0.083,
+      "code_trace": 0.167,
+      "logic_deduction": 0.583,
+      "algebra_quant": 0.333,
+      "stem_mcq": 1.0,
+      "commonsense_obqa": 0.917,
+      "macro": 0.5237,
+      "micro": 0.5238
+    }
+  },
+  {
+    "step": 210,
+    "total": 2.9564,
+    "ans": 1.2964,
+    "hid": 0.8995,
+    "kl": 1.2218,
+    "state": 1.8192,
+    "tau": 0.751,
+    "mix": 0.69
+  },
+  {
+    "step": 220,
+    "total": 2.3746,
+    "ans": 1.1,
+    "hid": 0.5575,
+    "kl": 0.8804,
+    "state": 1.5303,
+    "tau": 0.751,
+    "mix": 0.69
+  },
+  {
+    "step": 220,
+    "val": {
+      "gsm8k": 0.667,
+      "multistep": 0.083,
+      "code_trace": 0.167,
+      "logic_deduction": 0.667,
+      "algebra_quant": 0.333,
+      "stem_mcq": 1.0,
+      "commonsense_obqa": 0.917,
+      "macro": 0.5477,
+      "micro": 0.5476
+    }
+  }
+]

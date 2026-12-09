@@ -1,0 +1,270 @@
+{
+  "nocot": {
+    "gsm8k": {
+      "n": 100,
+      "correct": 6,
+      "accuracy": 0.06,
+      "avg_tokens": 9.9,
+      "avg_ms": 348.3,
+      "correct_per_sec": 0.172
+    },
+    "multistep": {
+      "n": 60,
+      "correct": 0,
+      "accuracy": 0.0,
+      "avg_tokens": 10.0,
+      "avg_ms": 320.3,
+      "correct_per_sec": 0.0
+    },
+    "code_trace": {
+      "n": 60,
+      "correct": 0,
+      "accuracy": 0.0,
+      "avg_tokens": 10.0,
+      "avg_ms": 321.2,
+      "correct_per_sec": 0.0
+    },
+    "logic_deduction": {
+      "n": 60,
+      "correct": 2,
+      "accuracy": 0.0333,
+      "avg_tokens": 10.0,
+      "avg_ms": 304.6,
+      "correct_per_sec": 0.109
+    },
+    "algebra_quant": {
+      "n": 60,
+      "correct": 0,
+      "accuracy": 0.0,
+      "avg_tokens": 10.0,
+      "avg_ms": 382.5,
+      "correct_per_sec": 0.0
+    },
+    "stem_mcq": {
+      "n": 90,
+      "correct": 2,
+      "accuracy": 0.0222,
+      "avg_tokens": 10.0,
+      "avg_ms": 352.4,
+      "correct_per_sec": 0.063
+    },
+    "commonsense_obqa": {
+      "n": 60,
+      "correct": 1,
+      "accuracy": 0.0167,
+      "avg_tokens": 10.0,
+      "avg_ms": 314.8,
+      "correct_per_sec": 0.053
+    },
+    "_overall": {
+      "n": 490,
+      "correct": 11,
+      "accuracy": 0.0224,
+      "macro_accuracy": 0.0189,
+      "avg_tokens": 10.0,
+      "avg_ms": 337.0,
+      "correct_per_sec": 0.067
+    }
+  },
+  "terse_cot": {
+    "gsm8k": {
+      "n": 100,
+      "correct": 91,
+      "accuracy": 0.91,
+      "avg_tokens": 52.0,
+      "avg_ms": 1056.8,
+      "correct_per_sec": 0.861
+    },
+    "multistep": {
+      "n": 60,
+      "correct": 57,
+      "accuracy": 0.95,
+      "avg_tokens": 40.2,
+      "avg_ms": 890.9,
+      "correct_per_sec": 1.066
+    },
+    "code_trace": {
+      "n": 60,
+      "correct": 46,
+      "accuracy": 0.7667,
+      "avg_tokens": 75.1,
+      "avg_ms": 1550.8,
+      "correct_per_sec": 0.494
+    },
+    "logic_deduction": {
+      "n": 60,
+      "correct": 58,
+      "accuracy": 0.9667,
+      "avg_tokens": 40.7,
+      "avg_ms": 902.0,
+      "correct_per_sec": 1.072
+    },
+    "algebra_quant": {
+      "n": 60,
+      "correct": 59,
+      "accuracy": 0.9833,
+      "avg_tokens": 42.8,
+      "avg_ms": 898.3,
+      "correct_per_sec": 1.095
+    },
+    "stem_mcq": {
+      "n": 90,
+      "correct": 72,
+      "accuracy": 0.8,
+      "avg_tokens": 18.0,
+      "avg_ms": 523.0,
+      "correct_per_sec": 1.53
+    },
+    "commonsense_obqa": {
+      "n": 60,
+      "correct": 46,
+      "accuracy": 0.7667,
+      "avg_tokens": 5.7,
+      "avg_ms": 270.7,
+      "correct_per_sec": 2.832
+    },
+    "_overall": {
+      "n": 490,
+      "correct": 429,
+      "accuracy": 0.8755,
+      "macro_accuracy": 0.8776,
+      "avg_tokens": 39.0,
+      "avg_ms": 864.3,
+      "correct_per_sec": 1.013
+    }
+  },
+  "full_cot": {
+    "gsm8k": {
+      "n": 30,
+      "correct": 26,
+      "accuracy": 0.8667,
+      "avg_tokens": 241.8,
+      "avg_ms": 4586.6,
+      "correct_per_sec": 0.189
+    },
+    "multistep": {
+      "n": 30,
+      "correct": 30,
+      "accuracy": 1.0,
+      "avg_tokens": 153.0,
+      "avg_ms": 2970.3,
+      "correct_per_sec": 0.337
+    },
+    "code_trace": {
+      "n": 30,
+      "correct": 22,
+      "accuracy": 0.7333,
+      "avg_tokens": 269.4,
+      "avg_ms": 5090.4,
+      "correct_per_sec": 0.144
+    },
+    "logic_deduction": {
+      "n": 30,
+      "correct": 30,
+      "accuracy": 1.0,
+      "avg_tokens": 153.2,
+      "avg_ms": 2897.6,
+      "correct_per_sec": 0.345
+    },
+    "algebra_quant": {
+      "n": 30,
+      "correct": 30,
+      "accuracy": 1.0,
+      "avg_tokens": 172.4,
+      "avg_ms": 3196.5,
+      "correct_per_sec": 0.313
+    },
+    "stem_mcq": {
+      "n": 30,
+      "correct": 29,
+      "accuracy": 0.9667,
+      "avg_tokens": 193.5,
+      "avg_ms": 3375.3,
+      "correct_per_sec": 0.286
+    },
+    "commonsense_obqa": {
+      "n": 30,
+      "correct": 28,
+      "accuracy": 0.9333,
+      "avg_tokens": 201.5,
+      "avg_ms": 3546.7,
+      "correct_per_sec": 0.263
+    },
+    "_overall": {
+      "n": 210,
+      "correct": 195,
+      "accuracy": 0.9286,
+      "macro_accuracy": 0.9286,
+      "avg_tokens": 197.8,
+      "avg_ms": 3666.2,
+      "correct_per_sec": 0.253
+    }
+  },
+  "nocot_fair": {
+    "gsm8k": {
+      "n": 100,
+      "correct": 12,
+      "accuracy": 0.12,
+      "avg_tokens": 9.3,
+      "avg_ms": 287.3,
+      "correct_per_sec": 0.418
+    },
+    "multistep": {
+      "n": 60,
+      "correct": 0,
+      "accuracy": 0.0,
+      "avg_tokens": 9.6,
+      "avg_ms": 275.4,
+      "correct_per_sec": 0.0
+    },
+    "code_trace": {
+      "n": 60,
+      "correct": 1,
+      "accuracy": 0.0167,
+      "avg_tokens": 9.8,
+      "avg_ms": 277.4,
+      "correct_per_sec": 0.06
+    },
+    "logic_deduction": {
+      "n": 60,
+      "correct": 18,
+      "accuracy": 0.3,
+      "avg_tokens": 8.9,
+      "avg_ms": 250.8,
+      "correct_per_sec": 1.196
+    },
+    "algebra_quant": {
+      "n": 60,
+      "correct": 4,
+      "accuracy": 0.0667,
+      "avg_tokens": 9.8,
+      "avg_ms": 333.6,
+      "correct_per_sec": 0.2
+    },
+    "stem_mcq": {
+      "n": 90,
+      "correct": 21,
+      "accuracy": 0.2333,
+      "avg_tokens": 8.7,
+      "avg_ms": 286.4,
+      "correct_per_sec": 0.815
+    },
+    "commonsense_obqa": {
+      "n": 60,
+      "correct": 13,
+      "accuracy": 0.2167,
+      "avg_tokens": 9.2,
+      "avg_ms": 280.2,
+      "correct_per_sec": 0.773
+    },
+    "_overall": {
+      "n": 490,
+      "correct": 69,
+      "accuracy": 0.1408,
+      "macro_accuracy": 0.1362,
+      "avg_tokens": 9.3,
+      "avg_ms": 284.8,
+      "correct_per_sec": 0.494
+    }
+  }
+}

@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<style>
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: var(--font-sans, system-ui, -apple-system, sans-serif);
+    color: var(--foreground);
+    font-size: 13px;
+    line-height: 1.45;
+  }
+  .wrap { display: flex; flex-direction: column; gap: 14px; }
+  .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 580px) { .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius, 10px);
+    padding: 14px 16px;
+  }
+  .kpi-label {
+    font-size: 10.5px;
+    color: var(--muted-foreground, var(--muted));
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+  }
+  .kpi-val {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--foreground);
+  }
+  .kpi-sub { font-size: 11px; color: var(--muted-foreground, var(--muted)); margin-top: 2px; }
+  .sec-title { font-size: 13px; font-weight: 650; margin: 0 0 3px 0; color: var(--foreground); }
+  .sec-sub { font-size: 11.5px; color: var(--muted-foreground, var(--muted)); margin: 0 0 11px 0; }
+  .bars { display: flex; flex-direction: column; gap: 8px; }
+  .bar-row { display: grid; grid-template-columns: 176px 1fr 166px; align-items: center; gap: 10px; }
+  @media (max-width: 560px) { .bar-row { grid-template-columns: 1fr; gap: 3px; } }
+  .bar-label { font-size: 12px; color: var(--foreground); white-space: nowrap; }
+  .bar-track {
+    position: relative;
+    height: 16px;
+    background: color-mix(in srgb, var(--foreground) 9%, transparent);
+    border-radius: 5px;
+    overflow: hidden;
+  }
+  .bar-fill { height: 100%; border-radius: 5px; }
+  .bar-num {
+    font-family: var(--font-mono, ui-monospace, monospace);
+    font-size: 11.5px;
+    text-align: right;
+    color: var(--foreground);
+    white-space: nowrap;
+  }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  @media (max-width: 620px) { .two-col { grid-template-columns: 1fr; } }
+  table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  th, td { text-align: left; padding: 5.5px 7px; border-bottom: 1px solid var(--border); }
+  th { font-size: 11px; color: var(--muted-foreground, var(--muted)); font-weight: 600; }
+  td.num, th.num { text-align: right; font-family: var(--font-mono, ui-monospace, monospace); white-space: nowrap; }
+  tr:last-child td { border-bottom: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="kpi-grid">
+    <div class="card">
+      <div class="kpi-label">v4 Neuralese Macro</div>
+      <div class="kpi-val">86.2%</div>
+      <div class="kpi-sub">490 zero-overlap · 18.6 lat steps</div>
+    </div>
+    <div class="card">
+      <div class="kpi-label">Single-Stream Efficiency</div>
+      <div class="kpi-val">1.784 <span style="font-size:11px;font-weight:500">ok/s</span></div>
+      <div class="kpi-sub">7.05× Full CoT · 1.76× Terse CoT</div>
+    </div>
+    <div class="card">
+      <div class="kpi-label">Batched Neuralese (B=128)</div>
+      <div class="kpi-val">114.5×</div>
+      <div class="kpi-sub">31.3 prob/s · 688 lat-steps/s</div>
+    </div>
+    <div class="card">
+      <div class="kpi-label">MultiStep / Algebra / Logic</div>
+      <div class="kpi-val">100 / 100 / 98%</div>
+      <div class="kpi-sub">Zero discrete CoT tokens</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="sec-title">General Neuralese Evolution Across All 7 Zero-Overlap Domains (N=490)</div>
+    <div class="sec-sub">Inkling-2-Mini-Heretic-VarLoop (L=3) — from Untrained No-CoT (13.6%) through Pure Continuous (v2), Fixed Soft-Vocab (v3), to v4 Adaptive Continuous Concept-Space Neuralese on M5 Max oQ4e NAX (1.05s load, 16.2 GB RAM).</div>
+    <div class="bars">
+      <div class="bar-row">
+        <div class="bar-label">Untrained No-CoT (oQ4e)</div>
+        <div class="bar-track"><div class="bar-fill" style="width:13.6%;background:var(--muted-foreground, var(--chart-5))"></div></div>
+        <div class="bar-num">13.6% · 287 ms</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">v0 Zero-Shot Soft (K=48)</div>
+        <div class="bar-track"><div class="bar-fill" style="width:39.3%;background:var(--chart-4)"></div></div>
+        <div class="bar-num">39.3% · 48.0 steps</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">v3 Dual-Channel (K=8)</div>
+        <div class="bar-track"><div class="bar-fill" style="width:48.4%;background:var(--chart-3)"></div></div>
+        <div class="bar-num">48.4% · 8.0 steps</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">v2 Pure Cont. CODI (K=8)</div>
+        <div class="bar-track"><div class="bar-fill" style="width:49.3%;background:var(--chart-2)"></div></div>
+        <div class="bar-num">49.3% · 8.0 steps</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">v4 Adaptive Neuralese (oQ4e)</div>
+        <div class="bar-track"><div class="bar-fill" style="width:86.2%;background:var(--success, var(--chart-1))"></div></div>
+        <div class="bar-num">86.2% · 18.6 lat · 476ms</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Terse Symbolic CoT (oQ4e)</div>
+        <div class="bar-track"><div class="bar-fill" style="width:87.8%;background:var(--chart-1)"></div></div>
+        <div class="bar-num">87.8% · 39 tok · 864ms</div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-label">Full Explicit CoT (oQ4e)</div>
+        <div class="bar-track"><div class="bar-fill" style="width:92.9%;background:var(--chart-1)"></div></div>
+        <div class="bar-num">92.9% · 198 tok · 3666ms</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="two-col">
+    <div class="card">
+      <div class="sec-title">Per-Domain Accuracy (490 Zero-Overlap Problems)</div>
+      <div class="sec-sub">v4 Neuralese beats Full CoT on Code Trace (75.0% vs 73.3%) and hits 100% on MultiStep &amp; Algebra.</div>
+      <table>
+        <thead>
+          <tr><th>Domain (N)</th><th class="num">No-CoT</th><th class="num">v2 Pure</th><th class="num">v4 oQ4e</th><th class="num">Full CoT</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>GSM8K (100)</td><td class="num">12.0%</td><td class="num">39.0%</td><td class="num"><b>78.0%</b></td><td class="num">86.7%</td></tr>
+          <tr><td>MultiStep (60)</td><td class="num">0.0%</td><td class="num">10.0%</td><td class="num"><b>100.0%</b></td><td class="num">100.0%</td></tr>
+          <tr><td>Code Trace (60)</td><td class="num">1.7%</td><td class="num">6.7%</td><td class="num"><b>75.0%</b></td><td class="num">73.3%</td></tr>
+          <tr><td>Logic (60)</td><td class="num">30.0%</td><td class="num">61.7%</td><td class="num"><b>98.3%</b></td><td class="num">100.0%</td></tr>
+          <tr><td>Algebra (60)</td><td class="num">6.7%</td><td class="num">58.3%</td><td class="num"><b>100.0%</b></td><td class="num">100.0%</td></tr>
+          <tr><td>STEM MCQ (90)</td><td class="num">23.3%</td><td class="num"><b>84.4%</b></td><td class="num">75.6%</td><td class="num">96.7%</td></tr>
+          <tr><td>OBQA/CSQA (60)</td><td class="num">21.7%</td><td class="num"><b>85.0%</b></td><td class="num">76.7%</td><td class="num">93.3%</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="card">
+      <div class="sec-title">Monotonic Budget Scaling &amp; Batched Speed (oQ4e NAX)</div>
+      <div class="sec-sub">More continuous Neuralese steps = monotonically higher intelligence (140 stratified problems).</div>
+      <div class="bars">
+        <div class="bar-row" style="grid-template-columns:72px 1fr 112px">
+          <div class="bar-label">Kmax = 0</div>
+          <div class="bar-track"><div class="bar-fill" style="width:39.3%;background:var(--chart-5)"></div></div>
+          <div class="bar-num">39.3% · 214ms</div>
+        </div>
+        <div class="bar-row" style="grid-template-columns:72px 1fr 112px">
+          <div class="bar-label">Kmax = 4</div>
+          <div class="bar-track"><div class="bar-fill" style="width:46.4%;background:var(--chart-4)"></div></div>
+          <div class="bar-num">46.4% · 285ms</div>
+        </div>
+        <div class="bar-row" style="grid-template-columns:72px 1fr 112px">
+          <div class="bar-label">Kmax = 8</div>
+          <div class="bar-track"><div class="bar-fill" style="width:52.1%;background:var(--chart-3)"></div></div>
+          <div class="bar-num">52.1% · 340ms</div>
+        </div>
+        <div class="bar-row" style="grid-template-columns:72px 1fr 112px">
+          <div class="bar-label">Kmax = 16</div>
+          <div class="bar-track"><div class="bar-fill" style="width:66.4%;background:var(--chart-2)"></div></div>
+          <div class="bar-num">66.4% · 429ms</div>
+        </div>
+        <div class="bar-row" style="grid-template-columns:72px 1fr 112px">
+          <div class="bar-label">Kmax = 32</div>
+          <div class="bar-track"><div class="bar-fill" style="width:80.7%;background:var(--chart-1)"></div></div>
+          <div class="bar-num">80.7% · 515ms</div>
+        </div>
+        <div class="bar-row" style="grid-template-columns:72px 1fr 112px">
+          <div class="bar-label">Kmax = 64</div>
+          <div class="bar-track"><div class="bar-fill" style="width:88.6%;background:var(--success, var(--chart-1))"></div></div>
+          <div class="bar-num">88.6% · 534ms</div>
+        </div>
+      </div>
+      <div class="sec-sub" style="margin-top:10px;margin-bottom:0">
+        Batched oQ4e NAX: <b>B=1:</b> 9.3× · <b>B=32:</b> 36.8× · <b>B=64:</b> 76.0× · <b>B=128:</b> <b>114.5×</b> vs Full CoT (Wiki NLL 2.529).
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,261 @@
+[
+  {
+    "step": 0,
+    "val": {
+      "gsm8k": 0.917,
+      "multistep": 0.417,
+      "code_trace": 0.083,
+      "logic_deduction": 0.167,
+      "algebra_quant": 0.583,
+      "stem_mcq": 0.333,
+      "commonsense_obqa": 0.25,
+      "macro": 0.3929,
+      "avg_lat_steps": 48.0
+    }
+  },
+  {
+    "step": 1,
+    "soft_mix": 0.25,
+    "tot": 23.5157,
+    "ans": 9.7958,
+    "th": 3.924
+  },
+  {
+    "step": 10,
+    "soft_mix": 0.25,
+    "tot": 8.4001,
+    "ans": 2.5164,
+    "th": 3.3673
+  },
+  {
+    "step": 20,
+    "soft_mix": 0.25,
+    "tot": 1.0688,
+    "ans": 0.0396,
+    "th": 0.9896
+  },
+  {
+    "step": 30,
+    "soft_mix": 0.25,
+    "tot": 0.4991,
+    "ans": 0.0013,
+    "th": 0.4965
+  },
+  {
+    "step": 40,
+    "soft_mix": 0.25,
+    "tot": 0.1069,
+    "ans": 0.0002,
+    "th": 0.1065
+  },
+  {
+    "step": 40,
+    "val": {
+      "gsm8k": 0.833,
+      "multistep": 1.0,
+      "code_trace": 0.5,
+      "logic_deduction": 0.75,
+      "algebra_quant": 0.75,
+      "stem_mcq": 0.833,
+      "commonsense_obqa": 0.75,
+      "macro": 0.7737,
+      "avg_lat_steps": 16.9
+    }
+  },
+  {
+    "step": 50,
+    "soft_mix": 0.25,
+    "tot": 3.2478,
+    "ans": 1.0923,
+    "th": 1.0631
+  },
+  {
+    "step": 60,
+    "soft_mix": 0.65,
+    "tot": 0.5071,
+    "ans": 0.0005,
+    "th": 0.5061
+  },
+  {
+    "step": 70,
+    "soft_mix": 0.65,
+    "tot": 0.5895,
+    "ans": 0.0027,
+    "th": 0.5842
+  },
+  {
+    "step": 80,
+    "soft_mix": 0.65,
+    "tot": 0.2219,
+    "ans": 0.0574,
+    "th": 0.1072
+  },
+  {
+    "step": 80,
+    "val": {
+      "gsm8k": 0.667,
+      "multistep": 1.0,
+      "code_trace": 0.833,
+      "logic_deduction": 0.917,
+      "algebra_quant": 1.0,
+      "stem_mcq": 0.833,
+      "commonsense_obqa": 0.583,
+      "macro": 0.8333,
+      "avg_lat_steps": 17.8
+    }
+  },
+  {
+    "step": 90,
+    "soft_mix": 0.65,
+    "tot": 0.124,
+    "ans": 0.0006,
+    "th": 0.1228
+  },
+  {
+    "step": 100,
+    "soft_mix": 0.65,
+    "tot": 0.0135,
+    "ans": 0.0001,
+    "th": 0.0133
+  },
+  {
+    "step": 110,
+    "soft_mix": 0.65,
+    "tot": 0.0876,
+    "ans": 0.0002,
+    "th": 0.0872
+  },
+  {
+    "step": 120,
+    "soft_mix": 0.65,
+    "tot": 0.697,
+    "ans": 0.2759,
+    "th": 0.1452
+  },
+  {
+    "step": 120,
+    "val": {
+      "gsm8k": 0.667,
+      "multistep": 1.0,
+      "code_trace": 0.75,
+      "logic_deduction": 0.917,
+      "algebra_quant": 1.0,
+      "stem_mcq": 0.917,
+      "commonsense_obqa": 0.833,
+      "macro": 0.8691,
+      "avg_lat_steps": 17.9
+    }
+  },
+  {
+    "step": 130,
+    "soft_mix": 0.65,
+    "tot": 0.0724,
+    "ans": 0.001,
+    "th": 0.0705
+  },
+  {
+    "step": 140,
+    "soft_mix": 1.0,
+    "tot": 0.0602,
+    "ans": 0.0006,
+    "th": 0.0591
+  },
+  {
+    "step": 150,
+    "soft_mix": 1.0,
+    "tot": 2.3461,
+    "ans": 1.1167,
+    "th": 0.1126
+  },
+  {
+    "step": 160,
+    "soft_mix": 1.0,
+    "tot": 0.234,
+    "ans": 0.1052,
+    "th": 0.0237
+  },
+  {
+    "step": 160,
+    "val": {
+      "gsm8k": 0.667,
+      "multistep": 1.0,
+      "code_trace": 0.833,
+      "logic_deduction": 1.0,
+      "algebra_quant": 1.0,
+      "stem_mcq": 0.833,
+      "commonsense_obqa": 0.75,
+      "macro": 0.869,
+      "avg_lat_steps": 18.0
+    }
+  },
+  {
+    "step": 170,
+    "soft_mix": 1.0,
+    "tot": 0.4399,
+    "ans": 0.1669,
+    "th": 0.1061
+  },
+  {
+    "step": 180,
+    "soft_mix": 1.0,
+    "tot": 0.0179,
+    "ans": 0.0008,
+    "th": 0.0163
+  },
+  {
+    "step": 190,
+    "soft_mix": 1.0,
+    "tot": 0.1132,
+    "ans": 0.0014,
+    "th": 0.1104
+  },
+  {
+    "step": 200,
+    "soft_mix": 1.0,
+    "tot": 1.2336,
+    "ans": 0.4883,
+    "th": 0.257
+  },
+  {
+    "step": 200,
+    "val": {
+      "gsm8k": 0.75,
+      "multistep": 1.0,
+      "code_trace": 0.833,
+      "logic_deduction": 1.0,
+      "algebra_quant": 1.0,
+      "stem_mcq": 0.833,
+      "commonsense_obqa": 0.833,
+      "macro": 0.8927,
+      "avg_lat_steps": 18.0
+    }
+  },
+  {
+    "step": 210,
+    "soft_mix": 1.0,
+    "tot": 0.0659,
+    "ans": 0.0009,
+    "th": 0.0641
+  },
+  {
+    "step": 220,
+    "soft_mix": 1.0,
+    "tot": 0.0089,
+    "ans": 0.0013,
+    "th": 0.0063
+  },
+  {
+    "step": 220,
+    "val": {
+      "gsm8k": 0.667,
+      "multistep": 1.0,
+      "code_trace": 0.833,
+      "logic_deduction": 1.0,
+      "algebra_quant": 1.0,
+      "stem_mcq": 0.833,
+      "commonsense_obqa": 0.833,
+      "macro": 0.8809,
+      "avg_lat_steps": 18.1
+    }
+  }
+]

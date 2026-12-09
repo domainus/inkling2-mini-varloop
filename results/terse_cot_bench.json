@@ -1,0 +1,20 @@
+{
+  "gsm8k": {
+    "n": 100,
+    "correct": 92,
+    "accuracy": 0.92,
+    "avg_tokens": 40.3,
+    "avg_latency_ms": 789.8,
+    "correct_per_sec": 1.165,
+    "tokens_per_correct": 43.8
+  },
+  "multistep": {
+    "n": 60,
+    "correct": 60,
+    "accuracy": 1.0,
+    "avg_tokens": 38.4,
+    "avg_latency_ms": 757.4,
+    "correct_per_sec": 1.32,
+    "tokens_per_correct": 38.4
+  }
+}

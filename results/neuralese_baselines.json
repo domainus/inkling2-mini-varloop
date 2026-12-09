@@ -1,0 +1,254 @@
+{
+  "nocot_L3": {
+    "gsm8k": {
+      "mode": "nocot_direct",
+      "L": 3,
+      "n": 100,
+      "correct": 31,
+      "accuracy": 0.31,
+      "avg_tokens": 8.7,
+      "avg_latency_ms": 190.1,
+      "total_sec": 19.01,
+      "correct_per_sec": 1.631,
+      "tokens_per_correct": 28.0,
+      "samples": [
+        {
+          "id": "gsm_982",
+          "gold": "12",
+          "pred": "9",
+          "ok": false,
+          "toks": 16,
+          "ms": 287.0,
+          "text": "9\n\nLet me work through this:\n- Total students: 30\n"
+        },
+        {
+          "id": "gsm_604",
+          "gold": "12",
+          "pred": "0",
+          "ok": false,
+          "toks": 16,
+          "ms": 267.8,
+          "text": "0\n\nLet me calculate:\n- Monday: $8\n- Tuesday:"
+        },
+        {
+          "id": "gsm_405",
+          "gold": "50",
+          "pred": "140",
+          "ok": false,
+          "toks": 16,
+          "ms": 278.0,
+          "text": "140\n\nLet me work through this:\n- 20 people total\n-"
+        }
+      ]
+    },
+    "multistep": {
+      "mode": "nocot_direct",
+      "L": 3,
+      "n": 60,
+      "correct": 3,
+      "accuracy": 0.05,
+      "avg_tokens": 5.2,
+      "avg_latency_ms": 156.8,
+      "total_sec": 9.41,
+      "correct_per_sec": 0.319,
+      "tokens_per_correct": 104.0,
+      "samples": [
+        {
+          "id": "ms_test_0",
+          "gold": "139",
+          "pred": "96",
+          "ok": false,
+          "toks": 3,
+          "ms": 127.4,
+          "text": "96<|end_message|><|content_model_end_sampling|>"
+        },
+        {
+          "id": "ms_test_1",
+          "gold": "279",
+          "pred": "296",
+          "ok": false,
+          "toks": 9,
+          "ms": 205.6,
+          "text": "296<|end_message|><|message_model|><|content_text|>#### 296<|end_message|><|content_model_end_sampling|>"
+        },
+        {
+          "id": "ms_test_2",
+          "gold": "23",
+          "pred": "38",
+          "ok": false,
+          "toks": 3,
+          "ms": 130.8,
+          "text": "38<|end_message|><|content_model_end_sampling|>"
+        }
+      ]
+    }
+  },
+  "nocot_L6": {
+    "gsm8k": {
+      "mode": "nocot_direct",
+      "L": 6,
+      "n": 100,
+      "correct": 28,
+      "accuracy": 0.28,
+      "avg_tokens": 9.3,
+      "avg_latency_ms": 364.3,
+      "total_sec": 36.43,
+      "correct_per_sec": 0.769,
+      "tokens_per_correct": 33.2,
+      "samples": [
+        {
+          "id": "gsm_982",
+          "gold": "12",
+          "pred": "8",
+          "ok": false,
+          "toks": 16,
+          "ms": 499.8,
+          "text": "8\n\nLet me work through this step by step.\n\nTotal students: "
+        },
+        {
+          "id": "gsm_604",
+          "gold": "12",
+          "pred": "0",
+          "ok": false,
+          "toks": 16,
+          "ms": 490.4,
+          "text": "0\n\nMonday: $8\nTuesday: 2 \u00d7 $8 = $"
+        },
+        {
+          "id": "gsm_405",
+          "gold": "50",
+          "pred": "140",
+          "ok": false,
+          "toks": 16,
+          "ms": 516.2,
+          "text": "140\n\nEach sandwich requires 1 pound meat and 1 pound cheese,"
+        }
+      ]
+    },
+    "multistep": {
+      "mode": "nocot_direct",
+      "L": 6,
+      "n": 60,
+      "correct": 1,
+      "accuracy": 0.0167,
+      "avg_tokens": 6.3,
+      "avg_latency_ms": 305.6,
+      "total_sec": 18.34,
+      "correct_per_sec": 0.055,
+      "tokens_per_correct": 381.0,
+      "samples": [
+        {
+          "id": "ms_test_0",
+          "gold": "139",
+          "pred": "76",
+          "ok": false,
+          "toks": 16,
+          "ms": 505.4,
+          "text": "76<|end_message|><|message_model|><|content_thinking|>We need answer only final numeric answer as #### <number>"
+        },
+        {
+          "id": "ms_test_1",
+          "gold": "279",
+          "pred": "36",
+          "ok": false,
+          "toks": 16,
+          "ms": 500.7,
+          "text": "36\nStep 1: 36 * 3 = 108\nStep"
+        },
+        {
+          "id": "ms_test_2",
+          "gold": "23",
+          "pred": "44",
+          "ok": false,
+          "toks": 3,
+          "ms": 217.0,
+          "text": "44<|end_message|><|content_model_end_sampling|>"
+        }
+      ]
+    }
+  },
+  "cot_low_L3": {
+    "gsm8k": {
+      "mode": "cot_low",
+      "L": 3,
+      "n": 100,
+      "correct": 92,
+      "accuracy": 0.92,
+      "avg_tokens": 209.2,
+      "avg_latency_ms": 3170.4,
+      "total_sec": 317.04,
+      "correct_per_sec": 0.29,
+      "tokens_per_correct": 227.4,
+      "samples": [
+        {
+          "id": "gsm_982",
+          "gold": "12",
+          "pred": "12",
+          "ok": true,
+          "toks": 384,
+          "ms": 5014.3,
+          "text": "<|message_model|><|content_thinking|>We need answer math. Need compute. Class 30. Football players 20% = 6. Remaining = 24. Out of remaining"
+        },
+        {
+          "id": "gsm_604",
+          "gold": "12",
+          "pred": "12",
+          "ok": true,
+          "toks": 166,
+          "ms": 2178.8,
+          "text": "<|message_model|><|content_thinking|>Howard spends $8 on Monday.\nTuesday: twice as much as Monday = 2 * 8 = $16.\nWednesday: 4 times as much "
+        },
+        {
+          "id": "gsm_405",
+          "gold": "50",
+          "pred": "50.00",
+          "ok": true,
+          "toks": 232,
+          "ms": 3012.2,
+          "text": "<|message_model|><|content_thinking|>We need answer math concisely and end with #### <number>. Need compute. Let's reason: Each sandwich ser"
+        }
+      ]
+    },
+    "multistep": {
+      "mode": "cot_low",
+      "L": 3,
+      "n": 60,
+      "correct": 60,
+      "accuracy": 1.0,
+      "avg_tokens": 143.4,
+      "avg_latency_ms": 2627.5,
+      "total_sec": 157.65,
+      "correct_per_sec": 0.381,
+      "tokens_per_correct": 143.4,
+      "samples": [
+        {
+          "id": "ms_test_0",
+          "gold": "139",
+          "pred": "139",
+          "ok": true,
+          "toks": 129,
+          "ms": 2285.9,
+          "text": "<|message_model|><|content_thinking|>We need answer math concisely and end with #### <number>. Need compute. Start 38. Step1 multiply by2 =7"
+        },
+        {
+          "id": "ms_test_1",
+          "gold": "279",
+          "pred": "279",
+          "ok": true,
+          "toks": 137,
+          "ms": 2313.8,
+          "text": "<|message_model|><|content_thinking|>We need answer math. Need compute. Start 36. Step1 *3 =108. Step2 *3=324. Step3 remove34=290. Step4 rem"
+        },
+        {
+          "id": "ms_test_2",
+          "gold": "23",
+          "pred": "23",
+          "ok": true,
+          "toks": 147,
+          "ms": 2547.7,
+          "text": "<|message_model|><|content_thinking|>We need answer math. Need compute carefully.\nStart 12.\nStep1 multiply by2: 24.\nStep2 remove16: 8.\nStep3"
+        }
+      ]
+    }
+  }
+}
