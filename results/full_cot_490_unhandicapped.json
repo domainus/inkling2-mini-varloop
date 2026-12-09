@@ -1,0 +1,100 @@
+{
+  "base_nll_L3": {
+    "overall": 2.0181,
+    "by_domain": {
+      "wiki": 2.4288,
+      "math": 1.6722,
+      "code": 1.3928
+    }
+  },
+  "full_cot_490": {
+    "gsm8k": {
+      "n": 100,
+      "correct": 93,
+      "accuracy": 0.93,
+      "avg_tokens": 253.7,
+      "batched_sec": 139.42,
+      "batched_prob_s": 0.717,
+      "b1_measured_tok_s": 80.6,
+      "b1_est_avg_ms": 3146.4,
+      "b1_est_ok_s": 0.296
+    },
+    "multistep": {
+      "n": 60,
+      "correct": 60,
+      "accuracy": 1.0,
+      "avg_tokens": 187.8,
+      "batched_sec": 71.89,
+      "batched_prob_s": 0.835,
+      "b1_measured_tok_s": 78.6,
+      "b1_est_avg_ms": 2387.5,
+      "b1_est_ok_s": 0.419
+    },
+    "code_trace": {
+      "n": 60,
+      "correct": 60,
+      "accuracy": 1.0,
+      "avg_tokens": 335.0,
+      "batched_sec": 118.45,
+      "batched_prob_s": 0.507,
+      "b1_measured_tok_s": 78.5,
+      "b1_est_avg_ms": 4267.5,
+      "b1_est_ok_s": 0.234
+    },
+    "logic_deduction": {
+      "n": 60,
+      "correct": 58,
+      "accuracy": 0.9667,
+      "avg_tokens": 194.1,
+      "batched_sec": 74.24,
+      "batched_prob_s": 0.808,
+      "b1_measured_tok_s": 77.7,
+      "b1_est_avg_ms": 2498.7,
+      "b1_est_ok_s": 0.387
+    },
+    "algebra_quant": {
+      "n": 60,
+      "correct": 60,
+      "accuracy": 1.0,
+      "avg_tokens": 191.1,
+      "batched_sec": 72.25,
+      "batched_prob_s": 0.83,
+      "b1_measured_tok_s": 75.7,
+      "b1_est_avg_ms": 2523.1,
+      "b1_est_ok_s": 0.396
+    },
+    "stem_mcq": {
+      "n": 90,
+      "correct": 77,
+      "accuracy": 0.8556,
+      "avg_tokens": 240.1,
+      "batched_sec": 132.1,
+      "batched_prob_s": 0.681,
+      "b1_measured_tok_s": 76.2,
+      "b1_est_avg_ms": 3152.3,
+      "b1_est_ok_s": 0.271
+    },
+    "commonsense_obqa": {
+      "n": 60,
+      "correct": 54,
+      "accuracy": 0.9,
+      "avg_tokens": 185.1,
+      "batched_sec": 69.82,
+      "batched_prob_s": 0.859,
+      "b1_measured_tok_s": 74.8,
+      "b1_est_avg_ms": 2472.6,
+      "b1_est_ok_s": 0.364
+    },
+    "_overall": {
+      "n": 490,
+      "correct": 462,
+      "accuracy": 0.9429,
+      "macro_accuracy": 0.9503,
+      "avg_tokens": 229.7,
+      "b1_est_avg_ms": 2953.7,
+      "b1_est_ok_s": 0.319,
+      "batched_total_sec": 678.19,
+      "batched_prob_s": 0.723
+    }
+  }
+}

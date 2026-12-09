@@ -1,0 +1,128 @@
+[
+  {
+    "step": 0,
+    "val": {
+      "L1": {
+        "gsm8k": 0.583,
+        "multistep": 1.0,
+        "code_trace": 0.667,
+        "logic_deduction": 0.583,
+        "algebra_quant": 1.0,
+        "stem_mcq": 0.812,
+        "commonsense_obqa": 0.917,
+        "macro": 0.7946,
+        "avg_lat": 28.3
+      },
+      "L2": {
+        "gsm8k": 1.0,
+        "multistep": 1.0,
+        "code_trace": 1.0,
+        "logic_deduction": 0.833,
+        "algebra_quant": 1.0,
+        "stem_mcq": 0.875,
+        "commonsense_obqa": 0.917,
+        "macro": 0.9464,
+        "avg_lat": 29.3
+      },
+      "L3": {
+        "gsm8k": 1.0,
+        "multistep": 1.0,
+        "code_trace": 1.0,
+        "logic_deduction": 0.917,
+        "algebra_quant": 1.0,
+        "stem_mcq": 0.812,
+        "commonsense_obqa": 0.917,
+        "macro": 0.9494,
+        "avg_lat": 28.8
+      }
+    },
+    "score": 0.9481
+  },
+  {
+    "step": 50,
+    "val": {
+      "L2": {
+        "gsm8k": 1.0,
+        "multistep": 1.0,
+        "code_trace": 1.0,
+        "logic_deduction": 1.0,
+        "algebra_quant": 1.0,
+        "stem_mcq": 0.812,
+        "commonsense_obqa": 0.917,
+        "macro": 0.9613,
+        "avg_lat": 27.7
+      },
+      "L3": {
+        "gsm8k": 1.0,
+        "multistep": 1.0,
+        "code_trace": 1.0,
+        "logic_deduction": 1.0,
+        "algebra_quant": 1.0,
+        "stem_mcq": 0.812,
+        "commonsense_obqa": 1.0,
+        "macro": 0.9731,
+        "avg_lat": 29.4
+      }
+    },
+    "score": 0.9678,
+    "elapsed_sec": 393.4
+  },
+  {
+    "step": 100,
+    "val": {
+      "L2": {
+        "gsm8k": 0.917,
+        "multistep": 1.0,
+        "code_trace": 1.0,
+        "logic_deduction": 1.0,
+        "algebra_quant": 1.0,
+        "stem_mcq": 0.812,
+        "commonsense_obqa": 0.833,
+        "macro": 0.9374,
+        "avg_lat": 29.5
+      },
+      "L3": {
+        "gsm8k": 0.917,
+        "multistep": 1.0,
+        "code_trace": 1.0,
+        "logic_deduction": 1.0,
+        "algebra_quant": 1.0,
+        "stem_mcq": 0.812,
+        "commonsense_obqa": 0.917,
+        "macro": 0.9494,
+        "avg_lat": 27.9
+      }
+    },
+    "score": 0.944,
+    "elapsed_sec": 837.1
+  },
+  {
+    "step": 150,
+    "val": {
+      "L2": {
+        "gsm8k": 0.917,
+        "multistep": 1.0,
+        "code_trace": 1.0,
+        "logic_deduction": 1.0,
+        "algebra_quant": 1.0,
+        "stem_mcq": 0.812,
+        "commonsense_obqa": 0.833,
+        "macro": 0.9374,
+        "avg_lat": 28.3
+      },
+      "L3": {
+        "gsm8k": 0.917,
+        "multistep": 1.0,
+        "code_trace": 1.0,
+        "logic_deduction": 1.0,
+        "algebra_quant": 1.0,
+        "stem_mcq": 0.812,
+        "commonsense_obqa": 1.0,
+        "macro": 0.9613,
+        "avg_lat": 29.2
+      }
+    },
+    "score": 0.9505,
+    "elapsed_sec": 1275.9
+  }
+]

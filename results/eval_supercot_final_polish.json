@@ -1,0 +1,162 @@
+{
+  "dspark_clean": {
+    "L2": {
+      "base_tok_s": 108.5,
+      "dspark_tok_s": 154.0,
+      "dspark_speedup": 1.42,
+      "exact_parity": true
+    },
+    "L3": {
+      "base_tok_s": 81.5,
+      "dspark_tok_s": 111.8,
+      "dspark_speedup": 1.37,
+      "exact_parity": true
+    }
+  },
+  "pristine_base_l3_gumbelK5": {
+    "n_escalated": 30,
+    "extra_sec": 43.32,
+    "total_sec": 226.52,
+    "problems_per_sec": 2.16,
+    "scores": {
+      "gsm8k": {
+        "n": 100,
+        "correct": 98,
+        "accuracy": 0.98,
+        "avg_lat": 154.0,
+        "avg_ans": 3.61
+      },
+      "multistep": {
+        "n": 60,
+        "correct": 60,
+        "accuracy": 1.0,
+        "avg_lat": 118.7,
+        "avg_ans": 3.02
+      },
+      "code_trace": {
+        "n": 60,
+        "correct": 60,
+        "accuracy": 1.0,
+        "avg_lat": 182.1,
+        "avg_ans": 3.0
+      },
+      "logic_deduction": {
+        "n": 60,
+        "correct": 60,
+        "accuracy": 1.0,
+        "avg_lat": 151.0,
+        "avg_ans": 2.0
+      },
+      "algebra_quant": {
+        "n": 60,
+        "correct": 60,
+        "accuracy": 1.0,
+        "avg_lat": 108.7,
+        "avg_ans": 3.0
+      },
+      "stem_mcq": {
+        "n": 90,
+        "correct": 80,
+        "accuracy": 0.8889,
+        "avg_lat": 185.1,
+        "avg_ans": 2.0,
+        "by_source": {
+          "arc_challenge": 0.9667,
+          "mmlu_cs": 0.9,
+          "mmlu_logic": 0.8,
+          "mmlu_physics": 0.85
+        }
+      },
+      "commonsense_obqa": {
+        "n": 60,
+        "correct": 55,
+        "accuracy": 0.9167,
+        "avg_lat": 157.8,
+        "avg_ans": 2.0
+      },
+      "_overall": {
+        "n": 490,
+        "correct": 473,
+        "accuracy": 0.9653,
+        "macro_accuracy": 0.9694,
+        "avg_lat": 153.4,
+        "avg_ans": 2.7
+      }
+    }
+  },
+  "champion_balanced_supercot": {
+    "n_tier2": 152,
+    "pct_tier2": 31.0,
+    "tier1_sec": 63.0,
+    "tier2_sec": 46.89,
+    "total_sec": 109.89,
+    "problems_per_sec": 4.46,
+    "steady_state_conservative_prob_s": 8.28,
+    "steady_state_zeropad_prob_s": 13.05,
+    "scores": {
+      "gsm8k": {
+        "n": 100,
+        "correct": 96,
+        "accuracy": 0.96,
+        "avg_lat": 102.5,
+        "avg_ans": 2.56
+      },
+      "multistep": {
+        "n": 60,
+        "correct": 60,
+        "accuracy": 1.0,
+        "avg_lat": 30.8,
+        "avg_ans": 2.0
+      },
+      "code_trace": {
+        "n": 60,
+        "correct": 60,
+        "accuracy": 1.0,
+        "avg_lat": 39.0,
+        "avg_ans": 2.02
+      },
+      "logic_deduction": {
+        "n": 60,
+        "correct": 57,
+        "accuracy": 0.95,
+        "avg_lat": 15.8,
+        "avg_ans": 2.0
+      },
+      "algebra_quant": {
+        "n": 60,
+        "correct": 60,
+        "accuracy": 1.0,
+        "avg_lat": 14.3,
+        "avg_ans": 2.0
+      },
+      "stem_mcq": {
+        "n": 90,
+        "correct": 77,
+        "accuracy": 0.8556,
+        "avg_lat": 140.9,
+        "avg_ans": 2.0,
+        "by_source": {
+          "arc_challenge": 0.9667,
+          "mmlu_cs": 0.8,
+          "mmlu_logic": 0.8,
+          "mmlu_physics": 0.8
+        }
+      },
+      "commonsense_obqa": {
+        "n": 60,
+        "correct": 52,
+        "accuracy": 0.8667,
+        "avg_lat": 132.8,
+        "avg_ans": 2.0
+      },
+      "_overall": {
+        "n": 490,
+        "correct": 462,
+        "accuracy": 0.9429,
+        "macro_accuracy": 0.9475,
+        "avg_lat": 75.3,
+        "avg_ans": 2.12
+      }
+    }
+  }
+}

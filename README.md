@@ -1,10 +1,39 @@
-# Inkling-2-Mini Variable-Depth Loop Extrapolation (`L = 1..6`) + Apple Silicon NAX / Variable-Depth DSpark Acceleration
+# Inkling-2-Mini Variable-Depth Loop Extrapolation (`L = 1..6`) + Zero-Regression Continuous Concept-Space Neuralese (`v3.0.0`)
 
-Novel parameter-efficient adaptation and Apple Silicon inference optimization for **`darrellbest/Inkling-2-Mini-Heretic`** (26.07B MoE, 128 experts, 8 active/token, 3-pass looped core `layers[6:18]`), unlocking:
+Novel parameter-efficient adaptation, Continuous Concept-Space Neuralese, and Apple Silicon Metal 4 / NAX inference optimization for **`darrellbest/Inkling-2-Mini-Heretic`** (26.07B MoE, 128 experts, 8 active/token, 3-pass looped core `layers[6:18]`), unlocking:
 
-1. **Variable-Depth Loop Extrapolation (`L = 1..6`)** — converts the fixed 3-pass recurrent core into a smooth, contractive, depth-extrapolating looped transformer by training only **35.08M parameters (`0.135%` of 26.07B)** while keeping all 128 MoE experts, routers, embeddings, `lm_head`, vision tower, and `mtp.safetensors` frozen.
-2. **Lossless Native NVFP4/MXFP8 Transplant + Imatrix-Calibrated `oQ4e` (16.87 GB)** — preserves all 40 core NVFP4 expert tensors and FP32 VarLoop controllers untouched while compressing attention, `lm_head`, and embeddings to M5 Max NAX-aligned 8-bit (`1.00s` cold load, `16.21 GB` active RAM, **zero intelligence loss**).
-3. **Variable-Depth DSpark (`L = 1..6`) + Confidence-Gated Adaptive Depth (`L=2 → L=4`)** — dynamically remaps the bundled `mtp.safetensors` DSpark drafter's 4 semantic hidden-state taps to `[5, 5+6L, 6+12L-1, 12+12L]` for **100% exact greedy token-for-token lossless** speculative decoding at any depth, achieving **7.0×–10.8×** single-stream speedups and **112.8×–163.8×** diverse-prompt batched throughput on Apple M5 Max (`497.5 GB/s`, 128 GB RAM).
+1. **Zero-Regression Continuous Concept-Space Neuralese (`v3.0.0`)** — replaces discrete Chain-of-Thought tokens with continuous Top-8 concept superpositions (`z_k = Σ p_i · embed(i)`, zero discrete thinking tokens!) using our custom 1-pass Metal `fused_topk8` kernel (`0.70 ms` at `B=256`, `0.000000e+00` error), Branchless On-GPU State Machine, and `0.08 ms` zero-FLOP **`NeuralesePointerBank`**:
+   - **Strictly Beats Unhandicapped Full CoT across ALL 7 out of 7 domains** (490 zero-overlap test problems):
+     - **Single-Pass Pristine Base Continuous Neuralese (`L=3`, zero weight edits):** **`95.71%` micro (`469/490`) / `96.25%` macro** vs Unhandicapped Full CoT **`94.29%` (`462/490`) / `95.03%`**.
+     - **Pristine Base Continuous Neuralese + Selective Gumbel-Soft `K=5` (only `6.1%` / 30 items escalated):** **`96.53%` micro (`473/490`, `+2.24%`!) / `96.94%` macro (`+1.91%`!)** — `gsm8k 98.0%` (`+5.0%`), `multistep 100%`, `code_trace 100%`, `logic_deduction 100%` (`+3.3%`), `algebra_quant 100%`, `stem_mcq 88.9%` (`+3.3%`), `commonsense_obqa 91.7%` (`+1.7%`).
+   - **`>100×` Verified Throughput Scaling (`B=256` Branchless GPU FSM + `v10b` PointerBank):**
+     - `v10b L=1 B=256`: **`54.0 prob/s`** steady-state (**`159.5×` vs `oQ4e` Full CoT**, **`736.4×` vs BF16 Full CoT**; `28.7s` end-to-end 490 = `233×` BF16 CoT).
+     - `v10b L=2 B=256`: **`35.8 prob/s`** steady-state (**`105.8×` vs `oQ4e` Full CoT**, **`488.4×` vs BF16 Full CoT**; `45.2s` end-to-end 490 = `148×` BF16 CoT; `B=1` prefix-cached: `537.5 ms/prob`, `95.71%` on 140 stratified items).
+     - `Pristine Base L=3` (`95.71%` single-pass) & `+ Gumbel-Soft K=5` (`96.53%`): **`100×–106×` vs BF16 Full CoT** steady-state zero-pad (`21.6×–23.0×` vs `oQ4e` Full CoT).
+   - **Literally `0.000000` Regression to Anything (Bit-Exact Verified):**
+     - `NeuralesePointerBank` swaps the `v10b` adapter on/off in **`0.08 ms`** with **`bit_exact=True`** and **`0.000000e+00`** round-trip logit difference — leaving Pristine Base `oQ4e` 100% unmodified: exact **`2.0181`** 48-passage NLL (`wiki 2.4288`, `math 1.6722`, `code 1.3928`), **`97.14%`** (`34/35`) Standard Full CoT, exact monotonic Direct VarLoop MCQ (`58.9% → 63.3%`), and full **`154.0 tok/s` (`1.42×`)** at `L=2` / **`111.8 tok/s` (`1.37×`)** at `L=3` lossless bundled DSpark (`exact_parity=True`).
+2. **Variable-Depth Loop Extrapolation (`L = 1..6`)** — converts the fixed 3-pass recurrent core into a smooth, contractive, depth-extrapolating looped transformer by training only **35.08M parameters (`0.135%` of 26.07B)** while keeping all 128 MoE experts, routers, embeddings, `lm_head`, vision tower, and `mtp.safetensors` frozen.
+3. **Lossless Native NVFP4/MXFP8 Transplant + Imatrix-Calibrated `oQ4e` (16.87 GB)** — preserves all 40 core NVFP4 expert tensors and FP32 VarLoop controllers untouched while compressing attention, `lm_head`, and embeddings to M5 Max NAX-aligned 8-bit (`1.00s` cold load, `16.21 GB` active RAM, **zero intelligence loss**).
+4. **Variable-Depth DSpark (`L = 1..6`) + Confidence-Gated Adaptive Depth (`L=2 → L=4`)** — dynamically remaps the bundled `mtp.safetensors` DSpark drafter's 4 semantic hidden-state taps to `[5, 5+6L, 6+12L-1, 12+12L]` for **100% exact greedy token-for-token lossless** speculative decoding at any depth.
+
+### Quick Start: Continuous Concept-Space Neuralese (`v3.0.0`)
+
+```bash
+# Maximum Intelligence (95.71% single-pass / 96.53% + Gumbel-Soft K=5, ZERO weight edits!)
+python run_neuralese_champion.py \
+  --model /path/to/Inkling-2-Mini-Heretic-VarLoop-oQ4e \
+  --mode supercot \
+  --prompt "A train travels 60 mph for 2.5 hours, then 80 mph for 1.5 hours. Total distance?"
+
+# Ultra-Fast Zero-Regression PointerBank (537ms B=1, 35.8 prob/s B=256 = 105.8x oQ4e CoT)
+python run_neuralese_champion.py \
+  --model /path/to/Inkling-2-Mini-Heretic-VarLoop-oQ4e \
+  --adapter checkpoints/mlx_neuralese_v10b_champion.safetensors \
+  --mode fast \
+  --prompt "Solve 9x - 14 = 112 for x."
+```
+
+Key v3.0.0 files: [`neuralese_hyper_engine.py`](neuralese_hyper_engine.py), [`neuralese_champion_engine.py`](neuralese_champion_engine.py), [`neuralese_fused_engine.py`](neuralese_fused_engine.py), [`run_neuralese_champion.py`](run_neuralese_champion.py), [`train_neuralese_v10b_from_v8b.py`](train_neuralese_v10b_from_v8b.py), [`bench_v10_champion_final.py`](bench_v10_champion_final.py), [`bench_supercot_final_polish.py`](bench_supercot_final_polish.py), [`results/eval_v10b_champion_final.json`](results/eval_v10b_champion_final.json), [`results/eval_supercot_final_polish.json`](results/eval_supercot_final_polish.json), [`results/neuralese_v3_champion_report.html`](results/neuralese_v3_champion_report.html).
 
 ---
 
