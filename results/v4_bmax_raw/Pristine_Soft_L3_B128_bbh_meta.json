@@ -1,0 +1,9 @@
+{
+  "n": 270,
+  "correct": 230,
+  "accuracy": 0.8519,
+  "avg_steps": 388.2,
+  "wall_sec": 407.07,
+  "prob_per_sec": 0.66,
+  "tok_or_steps_per_sec": 257.5
+}

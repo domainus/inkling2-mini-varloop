@@ -1,0 +1,9 @@
+{
+  "n": 164,
+  "passed": 138,
+  "pass_at_1": 0.8415,
+  "avg_steps": 345.1,
+  "wall_sec": 243.51,
+  "prob_per_sec": 0.67,
+  "tok_or_steps_per_sec": 232.4
+}

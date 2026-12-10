@@ -220,6 +220,15 @@ def format_prompt_mode(tokenizer, question: str, mode: str) -> str:
             [{"role": "user", "content": content}],
             tokenize=False, add_generation_prompt=True, reasoning_effort="low",
         )
+    elif mode == "standard_low_think":
+        content = f"Solve step by step and end with `Answer: <final answer>`.\n\n{question}"
+        return (
+            tokenizer.apply_chat_template(
+                [{"role": "user", "content": content}],
+                tokenize=False, add_generation_prompt=True, reasoning_effort="low",
+            )
+            + "<|message_model|><|content_thinking|>"
+        )
     elif mode == "concise_low":
         content = (
             "Solve in minimal, terse mental steps (compact math/key facts only, no prose) "
@@ -310,17 +319,18 @@ def solve_hyper_queue(
     init_ids = order[:init_n]
     q_ptr = init_n
 
-    # Prefill in tight length-sorted chunks of 64 (minimal left padding!) and extend into pool
+    # Prefill in tight length-sorted chunks of 16 (low peak VRAM & minimal left padding!) and extend into pool
     cache = None
     h_parts = []
-    for s in range(0, init_n, 64):
-        sub_ids = init_ids[s : s + 64]
+    for s in range(0, init_n, 16):
+        sub_ids = init_ids[s : s + 16]
         cs, hs = _prefill_chunk_ids(model, [all_prompt_ids[i] for i in sub_ids])
         if cache is None:
             cache = cs
         else:
             _extend_cache_inplace(cache, cs)
         h_parts.append(hs)
+        mx.clear_cache()
     h = mx.concatenate(h_parts, axis=0)
     mx.eval(h)
     prefill_sec = time.perf_counter() - t_pf0
@@ -464,16 +474,35 @@ def solve_hyper_queue(
             add_ids = order[q_ptr : q_ptr + add_n]
             q_ptr += add_n
 
+            # Free dead KV slots BEFORE prefilling new prompts to avoid 1.5x peak VRAM spikes!
+            if keep:
+                kmx = mx.array(keep, dtype=mx.int32)
+                _filter_cache_inplace(cache, keep)
+                h = h[kmx]
+                phases_g = phases_g[kmx]
+                lat_g = lat_g[kmx]
+                cf_sum_g = cf_sum_g[kmx]
+                ans_conf_g = ans_conf_g[kmx]
+                ans_len_g = ans_len_g[kmx]
+                ans_buf_g = ans_buf_g[kmx]
+                orig_ids = [orig_ids[i] for i in keep]
+                mx.eval(h)
+            else:
+                cache = None
+                orig_ids = []
+            mx.clear_cache()
+
             t_pf1 = time.perf_counter()
             new_c, new_hp = None, []
-            for s in range(0, add_n, 64):
-                sub = add_ids[s : s + 64]
+            for s in range(0, add_n, 16):
+                sub = add_ids[s : s + 16]
                 cs, hs = _prefill_chunk_ids(model, [all_prompt_ids[i] for i in sub])
                 if new_c is None:
                     new_c = cs
                 else:
                     _extend_cache_inplace(new_c, cs)
                 new_hp.append(hs)
+                mx.clear_cache()
             new_h = mx.concatenate(new_hp, axis=0)
             mx.eval(new_h)
             prefill_sec += time.perf_counter() - t_pf1
@@ -484,17 +513,15 @@ def solve_hyper_queue(
             n_buf = mx.full((add_n, max_ans_tokens), -1, dtype=mx.int32)
 
             if keep:
-                kmx = mx.array(keep, dtype=mx.int32)
-                _filter_cache_inplace(cache, keep)
                 _extend_cache_inplace(cache, new_c)
-                h = mx.concatenate([h[kmx], new_h], axis=0)
-                orig_ids = [orig_ids[i] for i in keep] + add_ids
-                phases_g = mx.concatenate([phases_g[kmx], z_int], axis=0)
-                lat_g = mx.concatenate([lat_g[kmx], z_int], axis=0)
-                cf_sum_g = mx.concatenate([cf_sum_g[kmx], z_flt], axis=0)
-                ans_conf_g = mx.concatenate([ans_conf_g[kmx], o_flt], axis=0)
-                ans_len_g = mx.concatenate([ans_len_g[kmx], z_int], axis=0)
-                ans_buf_g = mx.concatenate([ans_buf_g[kmx], n_buf], axis=0)
+                h = mx.concatenate([h, new_h], axis=0)
+                orig_ids = orig_ids + add_ids
+                phases_g = mx.concatenate([phases_g, z_int], axis=0)
+                lat_g = mx.concatenate([lat_g, z_int], axis=0)
+                cf_sum_g = mx.concatenate([cf_sum_g, z_flt], axis=0)
+                ans_conf_g = mx.concatenate([ans_conf_g, o_flt], axis=0)
+                ans_len_g = mx.concatenate([ans_len_g, z_int], axis=0)
+                ans_buf_g = mx.concatenate([ans_buf_g, n_buf], axis=0)
             else:
                 cache, h = new_c, new_h
                 orig_ids = list(add_ids)

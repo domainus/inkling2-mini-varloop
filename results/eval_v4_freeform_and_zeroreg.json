@@ -1,0 +1,385 @@
+{
+  "zero_regression": {
+    "pointer_bank_bit_exact": true,
+    "pointer_bank_roundtrip_diff": 0.0,
+    "pointer_bank_switch_ms": 0.0695,
+    "nll_L3": {
+      "overall": 2.0181,
+      "by_domain": {
+        "wiki": 2.4288,
+        "math": 1.6722,
+        "code": 1.3928
+      }
+    },
+    "direct_mcq_varloop": {
+      "L2": {
+        "correct": 53,
+        "accuracy": 0.5889
+      },
+      "L3": {
+        "correct": 54,
+        "accuracy": 0.6
+      },
+      "L4": {
+        "correct": 57,
+        "accuracy": 0.6333
+      }
+    },
+    "dspark_parity": {
+      "L2": {
+        "base_tok_s": 107.8,
+        "dspark_tok_s": 153.1,
+        "dspark_speedup": 1.42,
+        "exact_parity": true
+      },
+      "L3": {
+        "base_tok_s": 80.9,
+        "dspark_tok_s": 114.3,
+        "dspark_speedup": 1.41,
+        "exact_parity": true
+      }
+    }
+  },
+  "freeform_chat_audit": {
+    "PristineBase_Disabled": {
+      "n": 20,
+      "avg_words": 162.7,
+      "avg_sentences": 10.9,
+      "formatting_collapse_count": 0,
+      "coding_prompts_with_code": "4/4",
+      "wall_sec": 38.16,
+      "samples": [
+        {
+          "id": "ff_01",
+          "category": "explanation",
+          "words": 176,
+          "n_lat": 120,
+          "collapsed": false,
+          "preview": "Floating-point addition is not associative because each addition rounds the exact result to the nearest representable value (typically round-to-nearest-even). The rounding error depends on the magnitude of the operands, so the order of operations changes which"
+        },
+        {
+          "id": "ff_02",
+          "category": "coding_help",
+          "words": 106,
+          "n_lat": 120,
+          "collapsed": false,
+          "preview": "Here's a thread-safe LRU cache with per-key TTL:\n\n```python\nimport time\nimport threading\nfrom collections import OrderedDict\n\n\nclass TTLCache:\n    def __init__(self, max_size=128, default_ttl=60.0):\n        self.max_size = max_size\n        self.default_ttl = d"
+        },
+        {
+          "id": "ff_03",
+          "category": "system_design",
+          "words": 205,
+          "n_lat": 120,
+          "collapsed": false,
+          "preview": "## LSM-trees vs B+ trees for write-heavy time-series workloads\n\n**B+ trees** update data in place: inserts/updates land in a leaf page, which is written back to disk. This gives excellent read latency (predictable, shallow trees) but poor write throughput for "
+        },
+        {
+          "id": "ff_04",
+          "category": "debugging",
+          "words": 85,
+          "n_lat": 120,
+          "collapsed": false,
+          "preview": "The root cause is Python\u2019s **mutable default argument** behavior.\n\nIn:\n\n```python\ndef add_item(x, items=[]):\n    items.append(x)\n    return items\n```\n\nthe default `[]` is evaluated **once**, when the function is defined\u2014not each time `add_item` is called. So e"
+        },
+        {
+          "id": "ff_05",
+          "category": "reasoning",
+          "words": 142,
+          "n_lat": 120,
+          "collapsed": false,
+          "preview": "Increasing batch size improves GPU throughput at first because small batches leave the GPU underutilized: kernels are latency- and memory-bound, with many idle lanes and fixed per-request overheads. As batch size grows, more sequences are processed in parallel"
+        },
+        {
+          "id": "ff_06",
+          "category": "science",
+          "words": 247,
+          "n_lat": 120,
+          "collapsed": false,
+          "preview": "CRISPR-Cas9 finds a target DNA sequence by combining a programmable guide RNA with the Cas9 nuclease. The guide RNA carries a ~20-nucleotide sequence that is complementary to the intended target DNA. Cas9 binds the guide and scans DNA until it encounters a sho"
+        },
+        {
+          "id": "ff_07",
+          "category": "math_explain",
+          "words": 145,
+          "n_lat": 120,
+          "collapsed": false,
+          "preview": "Intuitively: if there were only finitely many primes, then multiplying them together and adding 1 would create a number that has to be divisible by some prime\u2014but not by any of the original ones. That gives a new prime, contradiction.\n\nMore explicitly: suppose"
+        },
+        {
+          "id": "ff_08",
+          "category": "coding_help",
+          "words": 140,
+          "n_lat": 28,
+          "collapsed": false,
+          "preview": "# Async Token Bucket Rate Limiter\n\nHere's a complete implementation using `asyncio`:\n\n```python\nimport asyncio\nimport time\nfrom collections import deque\n\n\nclass TokenBucket:\n    def __init__(self, rate: float, capacity: int):\n        \"\"\"\n        rate: tokens a"
+        },
+        {
+          "id": "ff_09",
+          "category": "security",
+          "words": 165,
+          "n_lat": 120,
+          "collapsed": false,
+          "preview": "AES-GCM and X25519 do different jobs:\n\n- **AES-GCM** is a **symmetric authenticated encryption** algorithm. Once both sides share a key, AES-GCM encrypts data and also produces a tag that detects tampering. It is fast and good for bulk data, but it requires bo"
+        },
+        {
+          "id": "ff_10",
+          "category": "writing",
+          "words": 129,
+          "n_lat": 120,
+          "collapsed": false,
+          "preview": "**Postmortem summary: DNS TTL misconfiguration during primary DB failover**\n\n**Root cause:** DNS records for the primary database were published with a TTL longer than the failover/propagation window, so clients continued resolving to the old primary after the"
+        },
+        {
+          "id": "ff_11",
+          "category": "algorithms",
+          "words": 163,
+          "n_lat": 120,
+          "collapsed": false,
+          "preview": "Dijkstra\u2019s algorithm is a greedy, label-setting algorithm: it repeatedly picks the unsettled vertex with the smallest known distance and finalizes it. That works because, with nonnegative edge weights, once a vertex is finalized no later path can improve it.\n\n"
+        },
+        {
+          "id": "ff_12",
+          "category": "ml_concepts",
+          "words": 214,
+          "n_lat": 120,
+          "collapsed": false,
+          "preview": "Short version: with 128 GB unified memory, full fine-tuning of a 26B MoE is tight and often impractical without heavy quantization/offloading, while LoRA is usually the practical default. LoRA trades some adaptation capacity for much lower memory and faster it"
+        },
+        {
+          "id": "ff_13",
+          "category": "coding_help",
+          "words": 148,
+          "n_lat": 120,
+          "collapsed": false,
+          "preview": "Here's a clean approach using a calendar/date spine to fill gaps, then a range-based window:\n\n```sql\nWITH calendar AS (\n    SELECT DISTINCT d::date AS revenue_date\n    FROM (\n        SELECT revenue_date FROM daily_revenue\n        UNION\n        SELECT revenue_d"
+        },
+        {
+          "id": "ff_14",
+          "category": "physics",
+          "words": 204,
+          "n_lat": 120,
+          "collapsed": false,
+          "preview": "Rayleigh scattering occurs when sunlight interacts with tiny air molecules much smaller than the wavelength of visible light. The scattering strength depends strongly on wavelength, roughly as \\(1/\\lambda^4\\), so shorter wavelengths\u2014blue and violet\u2014are scatter"
+        },
+        {
+          "id": "ff_15",
+          "category": "architecture",
+          "words": 211,
+          "n_lat": 120,
+          "collapsed": false,
+          "preview": "| Method | KV cache footprint | Long-context retrieval |\n|---|---|---|\n| **Multi-head attention (MHA)** | Highest: each head stores its own K/V, so cache \u2248 `2 \u00d7 layers \u00d7 heads \u00d7 head_dim \u00d7 seq_len`. | Best in principle: every token can attend to every previous"
+        },
+        {
+          "id": "ff_16",
+          "category": "economics",
+          "words": 249,
+          "n_lat": 120,
+          "collapsed": false,
+          "preview": "Simpson\u2019s paradox is when a trend in the overall data reverses when you look at subgroups.\n\n**Medical example:** A new blood pressure drug is compared with a placebo. In the full dataset, the drug group has fewer \u201chigh blood pressure\u201d outcomes, so it looks bet"
+        },
+        {
+          "id": "ff_17",
+          "category": "coding_help",
+          "words": 116,
+          "n_lat": 120,
+          "collapsed": false,
+          "preview": "Here's a streaming JSON Lines parser that handles malformed lines gracefully and reports summary statistics:\n\n```python\nimport json\nimport logging\nfrom pathlib import Path\nfrom typing import Iterator, Any\n\nlogging.basicConfig(\n    level=logging.INFO,\n    forma"
+        },
+        {
+          "id": "ff_18",
+          "category": "history_tech",
+          "words": 181,
+          "n_lat": 120,
+          "collapsed": false,
+          "preview": "Out-of-order execution lets a CPU run independent instructions as soon as their operands are ready, rather than strictly in program order. Combined with a large instruction window and multiple execution units, this extracts instruction-level parallelism and ke"
+        },
+        {
+          "id": "ff_19",
+          "category": "planning",
+          "words": 146,
+          "n_lat": 120,
+          "collapsed": false,
+          "preview": "1. **Add the column as nullable with a default** (metadata-only in PG 11+ for constant defaults): `ALTER TABLE ... ADD COLUMN new_col type DEFAULT '...';` \u2014 no table rewrite, no long lock.\n2. **Backfill existing rows** in batches (e.g., `UPDATE ... WHERE id BE"
+        },
+        {
+          "id": "ff_20",
+          "category": "reasoning",
+          "words": 82,
+          "n_lat": 120,
+          "collapsed": false,
+          "preview": "Let \\(X\\) be the first roll. If you re-roll, the expected final payout is \\(3.5\\), but the re-roll costs \\(1\\), so the expected net value is\n\n\\[\n3.5-1=2.5.\n\\]\n\nThus, re-roll when \\(X<2.5\\), i.e. when \\(X\\in\\{1,2\\}\\).\n\n### Optimal strategy\n- If the first roll i"
+        }
+      ]
+    },
+    "v11_PointerBank_Enabled": {
+      "n": 20,
+      "avg_words": 150.2,
+      "avg_sentences": 9.8,
+      "formatting_collapse_count": 0,
+      "coding_prompts_with_code": "4/4",
+      "wall_sec": 41.04,
+      "samples": [
+        {
+          "id": "ff_01",
+          "category": "explanation",
+          "words": 154,
+          "n_lat": 120,
+          "collapsed": false,
+          "preview": "Floating-point addition is not associative because each addition rounds its exact result to the nearest representable floating-point number. The order of operations changes which intermediate value gets rounded, so the final rounded result can differ.\n\nConcret"
+        },
+        {
+          "id": "ff_02",
+          "category": "coding_help",
+          "words": 109,
+          "n_lat": 120,
+          "collapsed": false,
+          "preview": "Here's a thread-safe LRU cache with per-key TTL:\n\n```python\nimport time\nimport threading\nfrom collections import OrderedDict\n\nclass TTLCache:\n    def __init__(self, max_size=128):\n        self.max_size = max_size\n        self.cache = OrderedDict()  # key -> (v"
+        },
+        {
+          "id": "ff_03",
+          "category": "system_design",
+          "words": 202,
+          "n_lat": 120,
+          "collapsed": false,
+          "preview": "**LSM-trees vs B+ trees for write-heavy time-series**\n\n- **LSM-trees**: appends go to an in-memory memtable, flushed to immutable sorted runs (SSTables), then compacted in background. Great for high-rate ingest and time-ordered data; reads may need to check mu"
+        },
+        {
+          "id": "ff_04",
+          "category": "debugging",
+          "words": 67,
+          "n_lat": 95,
+          "collapsed": false,
+          "preview": "The root cause is that Python evaluates default argument values once, when the function is defined\u2014not each time the function is called. So `items=[]` creates one list object that is reused across all calls that don\u2019t pass `items`.\n\nIdiomatic fix:\n\n```python\nd"
+        },
+        {
+          "id": "ff_05",
+          "category": "reasoning",
+          "words": 104,
+          "n_lat": 120,
+          "collapsed": false,
+          "preview": "Increasing batch size improves GPU throughput at first because it lets the GPU process more tokens in parallel: matrix-multiply units stay fuller, kernel-launch and memory-latency costs are amortized, and utilization rises.\n\nThe gains eventually flatten or fal"
+        },
+        {
+          "id": "ff_06",
+          "category": "science",
+          "words": 204,
+          "n_lat": 120,
+          "collapsed": false,
+          "preview": "CRISPR-Cas9 finds a target by combining a guide RNA with Cas9 protein. The guide RNA is designed to be complementary to a specific stretch of DNA, called the protospacer. Cas9 first scans DNA for a short PAM sequence\u2014for example, NGG for the common SpCas9\u2014and "
+        },
+        {
+          "id": "ff_07",
+          "category": "math_explain",
+          "words": 116,
+          "n_lat": 120,
+          "collapsed": false,
+          "preview": "Intuitively: if there were only finitely many primes, call them \\(p_1,\\dots,p_n\\). Form\n\n\\[\nN=p_1p_2\\cdots p_n+1.\n\\]\n\nSince \\(N>1\\), it has some prime factor \\(q\\). But \\(q\\) cannot be any of \\(p_1,\\dots,p_n\\): each \\(p_i\\) divides the product \\(p_1\\cdots p_n\\"
+        },
+        {
+          "id": "ff_08",
+          "category": "coding_help",
+          "words": 131,
+          "n_lat": 120,
+          "collapsed": false,
+          "preview": "Here's a token bucket rate limiter using `asyncio` with lazy refill (no background task needed):\n\n```python\nimport asyncio\nimport time\n\n\nclass TokenBucket:\n    def __init__(self, capacity: float, refill_rate: float):\n        \"\"\"\n        capacity: max tokens (b"
+        },
+        {
+          "id": "ff_09",
+          "category": "security",
+          "words": 141,
+          "n_lat": 120,
+          "collapsed": false,
+          "preview": "- **X25519 (asymmetric key exchange):** an ephemeral Diffie\u2013Hellman/ECDH-style exchange. Two parties each generate a key pair and derive a shared secret without sending it over the wire. It is not itself an encryption algorithm; it establishes the shared secre"
+        },
+        {
+          "id": "ff_10",
+          "category": "writing",
+          "words": 151,
+          "n_lat": 120,
+          "collapsed": false,
+          "preview": "**Postmortem Summary: DNS TTL Misconfiguration During Primary Database Failover**\n\n**Summary:** During a planned primary database failover, clients continued resolving the database to the old primary endpoint for an extended period, causing intermittent connec"
+        },
+        {
+          "id": "ff_11",
+          "category": "algorithms",
+          "words": 159,
+          "n_lat": 120,
+          "collapsed": false,
+          "preview": "Dijkstra\u2019s algorithm and Bellman\u2013Ford both compute shortest paths, but they make different assumptions and have different guarantees.\n\n- **Dijkstra**: greedy; repeatedly finalizes the unvisited vertex with the smallest known distance. Works correctly only for "
+        },
+        {
+          "id": "ff_12",
+          "category": "ml_concepts",
+          "words": 227,
+          "n_lat": 120,
+          "collapsed": false,
+          "preview": "For a 26B-parameter MoE on a 128 GB unified-memory workstation, the main trade-off is **capacity vs. memory/throughput**.\n\n**LoRA fine-tuning**\n- Pros: much lower memory footprint and optimizer state; trains only small adapter matrices; faster to iterate; easi"
+        },
+        {
+          "id": "ff_13",
+          "category": "coding_help",
+          "words": 188,
+          "n_lat": 120,
+          "collapsed": false,
+          "preview": "Here\u2019s a clean pattern using a calendar/date spine so missing dates are included as zero-revenue days:\n\n```sql\nWITH dates AS (\n    SELECT DISTINCT date\n    FROM your_table\n    WHERE date >= (SELECT MIN(date) FROM your_table)\n      AND date <= (SELECT MAX(date)"
+        },
+        {
+          "id": "ff_14",
+          "category": "physics",
+          "words": 152,
+          "n_lat": 120,
+          "collapsed": false,
+          "preview": "Rayleigh scattering: sunlight is white, but air molecules are much smaller than the wavelengths of visible light, so they scatter shorter wavelengths (blue/violet) much more strongly than longer ones (red/orange). The scattering intensity rises roughly as 1/\u03bb\u2074"
+        },
+        {
+          "id": "ff_15",
+          "category": "architecture",
+          "words": 192,
+          "n_lat": 120,
+          "collapsed": false,
+          "preview": "- **Multi-head attention (MHA)**: each attention head has its own K/V, so the KV cache is largest: roughly `2 \u00d7 layers \u00d7 heads \u00d7 head_dim \u00d7 seq_len` values. It preserves full attention over the whole context, so long-context retrieval is strong in principle, b"
+        },
+        {
+          "id": "ff_16",
+          "category": "economics",
+          "words": 184,
+          "n_lat": 120,
+          "collapsed": false,
+          "preview": "Simpson\u2019s paradox is when a trend in the overall data reverses when you look at subgroups.\n\nMedical example: A new drug is compared with a placebo. Overall, the drug group has a higher \u201crecovery\u201d rate, so it looks better. But if you split patients by age, the "
+        },
+        {
+          "id": "ff_17",
+          "category": "coding_help",
+          "words": 116,
+          "n_lat": 120,
+          "collapsed": false,
+          "preview": "Here's a streaming JSON Lines parser that handles malformed lines gracefully:\n\n```python\nimport json\nimport logging\nfrom pathlib import Path\n\nlogging.basicConfig(level=logging.INFO, format=\"%(levelname)s: %(message)s\")\n\ndef parse_jsonl(filepath):\n    valid = 0"
+        },
+        {
+          "id": "ff_18",
+          "category": "history_tech",
+          "words": 142,
+          "n_lat": 120,
+          "collapsed": false,
+          "preview": "Out-of-order execution lets a CPU run independent instructions as soon as their operands are ready, hiding latencies and increasing throughput. Branch prediction guesses the direction of a conditional branch so the CPU can keep the pipeline full instead of sta"
+        },
+        {
+          "id": "ff_19",
+          "category": "planning",
+          "words": 142,
+          "n_lat": 120,
+          "collapsed": false,
+          "preview": "1. **Add the column as nullable with a default** (metadata-only in PG 11+): `ALTER TABLE ... ADD COLUMN new_col type DEFAULT default_value;` \u2014 no table rewrite, no long lock.\n2. **Backfill existing rows** in batches (e.g., `UPDATE ... WHERE id BETWEEN ...`) if"
+        },
+        {
+          "id": "ff_20",
+          "category": "reasoning",
+          "words": 122,
+          "n_lat": 120,
+          "collapsed": false,
+          "preview": "Let the first roll be \\(X\\). If you keep it, payout is \\(X\\). If you pay \\$1 to re-roll, you pay \\$1 and then get \\(Y\\), where \\(Y\\) is the second roll.\n\nFor a threshold \\(t\\), keep if \\(X \\ge t\\), otherwise re-roll.\n\nExpected payout if you keep:\n\\[\nE[X]=3.5.\n"
+        }
+      ]
+    }
+  }
+}

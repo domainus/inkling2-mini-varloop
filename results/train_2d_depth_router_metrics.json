@@ -1,0 +1,54 @@
+{
+  "n_problems": 90,
+  "n_samples": 7634,
+  "n_train": 6126,
+  "n_val": 1508,
+  "best_val_auroc": 0.855,
+  "val_calibration": {
+    "pass_1": {
+      "th_0.40": {
+        "exit_rate": 0.7931,
+        "precision": 0.893
+      },
+      "th_0.50": {
+        "exit_rate": 0.7599,
+        "precision": 0.9005
+      },
+      "th_0.60": {
+        "exit_rate": 0.7135,
+        "precision": 0.9164
+      },
+      "th_0.70": {
+        "exit_rate": 0.6804,
+        "precision": 0.924
+      },
+      "th_0.80": {
+        "exit_rate": 0.6499,
+        "precision": 0.9367
+      }
+    },
+    "pass_2": {
+      "th_0.40": {
+        "exit_rate": 0.9297,
+        "precision": 0.9187
+      },
+      "th_0.50": {
+        "exit_rate": 0.9138,
+        "precision": 0.9245
+      },
+      "th_0.60": {
+        "exit_rate": 0.9005,
+        "precision": 0.9293
+      },
+      "th_0.70": {
+        "exit_rate": 0.8873,
+        "precision": 0.9327
+      },
+      "th_0.80": {
+        "exit_rate": 0.866,
+        "precision": 0.9403
+      }
+    }
+  },
+  "checkpoint": "checkpoints/mlx_2d_depth_router.safetensors"
+}

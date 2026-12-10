@@ -1,159 +1,177 @@
-# Inkling-2-Mini Variable-Depth Loop Extrapolation (`L = 1..6`) + Zero-Regression Continuous Concept-Space Neuralese (`v3.0.0`)
+# Inkling-2-Mini Variable-Depth Loop Extrapolation (`L = 1..6`) + Soft Thinking ("Neuralese") `v4.0.0`
 
-Novel parameter-efficient adaptation, Continuous Concept-Space Neuralese, and Apple Silicon Metal 4 / NAX inference optimization for **`darrellbest/Inkling-2-Mini-Heretic`** (26.07B MoE, 128 experts, 8 active/token, 3-pass looped core `layers[6:18]`), unlocking:
-
-1. **Zero-Regression Continuous Concept-Space Neuralese (`v3.0.0`)** — replaces discrete Chain-of-Thought tokens with continuous Top-8 concept superpositions (`z_k = Σ p_i · embed(i)`, zero discrete thinking tokens!) using our custom 1-pass Metal `fused_topk8` kernel (`0.70 ms` at `B=256`, `0.000000e+00` error), Branchless On-GPU State Machine, and `0.08 ms` zero-FLOP **`NeuralesePointerBank`**:
-   - **Strictly Beats Unhandicapped Full CoT across ALL 7 out of 7 domains** (490 zero-overlap test problems):
-     - **Single-Pass Pristine Base Continuous Neuralese (`L=3`, zero weight edits):** **`95.71%` micro (`469/490`) / `96.25%` macro** vs Unhandicapped Full CoT **`94.29%` (`462/490`) / `95.03%`**.
-     - **Pristine Base Continuous Neuralese + Selective Gumbel-Soft `K=5` (only `6.1%` / 30 items escalated):** **`96.53%` micro (`473/490`, `+2.24%`!) / `96.94%` macro (`+1.91%`!)** — `gsm8k 98.0%` (`+5.0%`), `multistep 100%`, `code_trace 100%`, `logic_deduction 100%` (`+3.3%`), `algebra_quant 100%`, `stem_mcq 88.9%` (`+3.3%`), `commonsense_obqa 91.7%` (`+1.7%`).
-   - **`>100×` Verified Throughput Scaling (`B=256` Branchless GPU FSM + `v10b` PointerBank):**
-     - `v10b L=1 B=256`: **`54.0 prob/s`** steady-state (**`159.5×` vs `oQ4e` Full CoT**, **`736.4×` vs BF16 Full CoT**; `28.7s` end-to-end 490 = `233×` BF16 CoT).
-     - `v10b L=2 B=256`: **`35.8 prob/s`** steady-state (**`105.8×` vs `oQ4e` Full CoT**, **`488.4×` vs BF16 Full CoT**; `45.2s` end-to-end 490 = `148×` BF16 CoT; `B=1` prefix-cached: `537.5 ms/prob`, `95.71%` on 140 stratified items).
-     - `Pristine Base L=3` (`95.71%` single-pass) & `+ Gumbel-Soft K=5` (`96.53%`): **`100×–106×` vs BF16 Full CoT** steady-state zero-pad (`21.6×–23.0×` vs `oQ4e` Full CoT).
-   - **Literally `0.000000` Regression to Anything (Bit-Exact Verified):**
-     - `NeuralesePointerBank` swaps the `v10b` adapter on/off in **`0.08 ms`** with **`bit_exact=True`** and **`0.000000e+00`** round-trip logit difference — leaving Pristine Base `oQ4e` 100% unmodified: exact **`2.0181`** 48-passage NLL (`wiki 2.4288`, `math 1.6722`, `code 1.3928`), **`97.14%`** (`34/35`) Standard Full CoT, exact monotonic Direct VarLoop MCQ (`58.9% → 63.3%`), and full **`154.0 tok/s` (`1.42×`)** at `L=2` / **`111.8 tok/s` (`1.37×`)** at `L=3` lossless bundled DSpark (`exact_parity=True`).
-2. **Variable-Depth Loop Extrapolation (`L = 1..6`)** — converts the fixed 3-pass recurrent core into a smooth, contractive, depth-extrapolating looped transformer by training only **35.08M parameters (`0.135%` of 26.07B)** while keeping all 128 MoE experts, routers, embeddings, `lm_head`, vision tower, and `mtp.safetensors` frozen.
-3. **Lossless Native NVFP4/MXFP8 Transplant + Imatrix-Calibrated `oQ4e` (16.87 GB)** — preserves all 40 core NVFP4 expert tensors and FP32 VarLoop controllers untouched while compressing attention, `lm_head`, and embeddings to M5 Max NAX-aligned 8-bit (`1.00s` cold load, `16.21 GB` active RAM, **zero intelligence loss**).
-4. **Variable-Depth DSpark (`L = 1..6`) + Confidence-Gated Adaptive Depth (`L=2 → L=4`)** — dynamically remaps the bundled `mtp.safetensors` DSpark drafter's 4 semantic hidden-state taps to `[5, 5+6L, 6+12L-1, 12+12L]` for **100% exact greedy token-for-token lossless** speculative decoding at any depth.
-
-### Quick Start: Continuous Concept-Space Neuralese (`v3.0.0`)
-
-```bash
-# Maximum Intelligence (95.71% single-pass / 96.53% + Gumbel-Soft K=5, ZERO weight edits!)
-python run_neuralese_champion.py \
-  --model /path/to/Inkling-2-Mini-Heretic-VarLoop-oQ4e \
-  --mode supercot \
-  --prompt "A train travels 60 mph for 2.5 hours, then 80 mph for 1.5 hours. Total distance?"
-
-# Ultra-Fast Zero-Regression PointerBank (537ms B=1, 35.8 prob/s B=256 = 105.8x oQ4e CoT)
-python run_neuralese_champion.py \
-  --model /path/to/Inkling-2-Mini-Heretic-VarLoop-oQ4e \
-  --adapter checkpoints/mlx_neuralese_v10b_champion.safetensors \
-  --mode fast \
-  --prompt "Solve 9x - 14 = 112 for x."
-```
-
-Key v3.0.0 files: [`neuralese_hyper_engine.py`](neuralese_hyper_engine.py), [`neuralese_champion_engine.py`](neuralese_champion_engine.py), [`neuralese_fused_engine.py`](neuralese_fused_engine.py), [`run_neuralese_champion.py`](run_neuralese_champion.py), [`train_neuralese_v10b_from_v8b.py`](train_neuralese_v10b_from_v8b.py), [`bench_v10_champion_final.py`](bench_v10_champion_final.py), [`bench_supercot_final_polish.py`](bench_supercot_final_polish.py), [`results/eval_v10b_champion_final.json`](results/eval_v10b_champion_final.json), [`results/eval_supercot_final_polish.json`](results/eval_supercot_final_polish.json), [`results/neuralese_v3_champion_report.html`](results/neuralese_v3_champion_report.html).
+An Apple Silicon (Metal 4 / NAX) research & inference stack for **`darrellbest/Inkling-2-Mini-Heretic`** (26.07B MoE, 128 experts, 8 active/token, looped recurrent core `layers[6:18]`), audited end-to-end on **3,963 untouched external benchmark problems** (`GSM8K`, `MATH-500`, `AIME 2024/2025`, `HumanEval+`, `GPQA Diamond`, `MMLU-Pro`, `ARC-Challenge`, `BBH`) plus a **20-prompt free-form chat audit** with **strict apples-to-apples speed reporting** and **leak-free Nested 5-Fold Cross-Validation**.
 
 ---
 
-## Results Summary (Apple M5 Max, 40 GPU cores, Metal 4 + NAX)
+## Credit & Scope of Novelty
 
-Baseline: PyTorch MPS BF16 VarLoop `L=3` = **`16.85 tok/s`** decode (`59.3 ms/tok`), **`525.5 tok/s`** prefill.
+To keep terminology transparent and scientifically honest:
+- **Prior work credited:** The continuous concept-superposition decoding rule (`z_k = Σ_{i ∈ Top-K} p_i · embed(i)` inside `<|content_thinking|>`) follows **Soft Thinking** (Zhang et al., 2025). Throughout `v4.0.0`, we refer to this mechanism as **Soft Thinking** (colloquially "Neuralese").
+- **What is genuinely novel in this repository:**
+  1. **Surgical `VarLoop` Period-3 Stabilization (`L = 1..6`):** Converts the fixed 3-pass looped core (`layers[6:18]`) into a smooth, contractive, depth-extrapolating looped transformer by training only **35.08M parameters (`0.135%` of 26.07B)** while keeping all 128 NVFP4 MoE experts, routers, embeddings, `lm_head`, vision tower, and bundled `mtp.safetensors` DSpark drafter frozen.
+  2. **Analytical `@mx.custom_function` MLX Backward VJPs:** Exact backward passes for all three Inkling-2 custom Metal kernels (`depth_attention`, `relative_attention`, `expert_routing` — verified to `1e-5`–`6e-8` in [`apply_mlx_inkling2_vjp.py`](apply_mlx_inkling2_vjp.py)), unlocking native Apple Silicon MLX BPTT training without PyTorch fallbacks.
+  3. **Zero-Regression `0.07 ms` `NeuralesePointerBank`:** Swaps trained FP32/LoRA sidecar adapters on/off via Python tensor references in **`0.070 ms`** with **`bit_exact=True`** and **`0.000000e+00`** round-trip logit difference — guaranteeing mathematically zero degradation to NLL (`2.0181`), Direct VarLoop MCQ, Standard CoT, or lossless bundled DSpark (`1.41×–1.42×`).
+  4. **2D Vertical × Horizontal Test-Time Compute Allocation (`L_t × K`) + Recurrent-Manifold KV-Carry Finding:** Exploits `VarLoop` (`L ∈ 1..6`) inside Soft Thinking via a trained `150K`-parameter per-step `VerticalDepthRouter` (`π_θ`, validation AUROC `0.8550`) and empirically identifies the **Recurrent-Manifold Law**: KV-Carry across the pre-recurrent (`L=1`, `bank=None`) to recurrent (`L ≥ 2`, `bank ≠ None`) boundary degrades accuracy by `-15%`, whereas restricting dynamic routing to the recurrent manifold (`L_t ∈ {2, 3}`) recovers `+12.92%` (`72.92%`, `avg_L = 2.17`, matching fixed `L=3` math accuracy at `11%` lower latency), while problem-level Nested-5CV 2D routing (`v11 L=2 → Pristine L=3`) eliminates cross-pass KV mismatch entirely and shifts the Pareto frontier above both fixed `L=2` and fixed `L=3`.
 
-### 1. Intelligence Preservation Across Loop Depths (`L = 1..6`)
+---
 
-| Model | Size | 90-Q STEM/CS/Phys/Logic MCQ (`L=1..6`) | `L=3` + LoopCD MCQ | Greedy GSM8K (`L=1..6`) | Degeneration (`L=2..6`) | WikiText-2 NLL (`L=3`) |
+## Headline Results (`v4.0.0`, Apple M5 Max, 40 GPU Cores, `oQ4e` Metal 4 NAX)
+
+All comparisons below are **strictly apples-to-apples** on the exact same `oQ4e` runtime (`16.87 GB` checkpoint, `16.21 GB` active RAM). **No mixed batch sizes (`B=128` vs `B=1`) and no mixed runtimes (`oQ4e` vs PyTorch BF16) are reported as Soft Thinking speedups.**
+
+### Table 1: Single-User Latency (`B=1` vs `B=1`, Same `oQ4e` Engine, `240` Untouched External Hard Problems)
+
+Evaluated on a deterministic, strictly leak-free `240`-item core subset (`40 × 6`: `GSM8K`, `MATH-500`, `GPQA Diamond`, `MMLU-Pro`, `ARC-Challenge`, `BBH`). Both **uncapped (`max_tokens=1536`)** and **512-capped** discrete CoT baselines are reported (512-cap truncated `95/240` hard problems; uncapped `1536` is the primary fair baseline).
+
+| Mode (`B=1` on identical `oQ4e` runtime) | Overall Acc (`240`) | `GSM8K` / `MATH` / `GPQA` / `MMLU-P` / `ARC` / `BBH` | Avg Latency (`ms/prob`) | Avg Steps / Tok | Avg `L` | Speedup vs `B=1` Uncapped CoT | Speedup vs `B=1` 512-Cap CoT |
+|---|---:|---|---:|---:|---:|---:|---:|
+| **Full CoT (`L=3`, Uncapped `1536`)** *(primary baseline)* | **83.33%** | `98 / 78 / 72 / 65 / 100 / 88` | `10,704.9 ms` | `615.7` | `3.00` | `1.00×` | `0.57×` |
+| **Full CoT (`L=3`, Uncapped `1536`) + DSpark** | **83.33%** | `98 / 78 / 72 / 65 / 100 / 88` | `9,591.8 ms` | `615.7` | `3.00` | `1.12×` | `0.64×` |
+| **Pristine Soft Thinking (`L=3`, Uncapped `1280`, 0 weight edits)** | **82.08%** | `95 / 80 / 62 / 62 / 100 / 92` | **`8,969.7 ms`** | `466.3` | `3.00` | **`1.19×`** | `0.68×` |
+| **Nested-5CV Cascade (`v11 L=2 → Pristine L=3`, Uncapped, `16.7%` esc)** | **81.25%** | out-of-fold leak-free CV | `10,065.0 ms` | `583.4` | `2.17` | `1.06×` | `0.61×` |
+| Pristine Soft Thinking (`L=2`, Uncapped `1280`) | `79.17%` | `88 / 80 / 57 / 60 / 98 / 92` | `8,100.3 ms` | `556.3` | `2.00` | `1.32×` | `0.76×` |
+| `v11` Soft Thinking (`L=2`, Uncapped `1280`) | `78.75%` | `95 / 78 / 62 / 60 / 100 / 78` | **`7,383.2 ms`** | `507.1` | `2.00` | **`1.45×`** | `0.83×` |
+| **Nested-5CV Cascade (`v11 L=2 → Pristine L=3`, Cap `240`, `30.8%` esc)** | **75.83%** | out-of-fold (beats both fixed `L=2` & `L=3`!) | **`4,284.1 ms`** | `244.0` | `2.31` | **`2.50×`** | **`1.43×`** |
+| **Pristine Soft Thinking (`L=2`, Cap `240`, full `201k` head)** | **75.00%** | `90 / 68 / 50 / 65 / 100 / 78` | **`3,125.1 ms`** | `202.3` | `2.00` | **`3.43×`** | **`1.97×`** |
+| Pristine Soft Thinking (`L=3`, Cap `240`, full `201k` head) | `74.58%` | `92 / 75 / 45 / 52 / 100 / 82` | `3,819.4 ms` | `195.8` | `3.00` | `2.80×` | `1.61×` |
+| **2D Dynamic-Depth Recurrent (`L_t ∈ {2,3}`, trained `π_θ`, Cap `240`)** | **72.92%** | `90 / 68 / 40 / 55 / 100 / 85` | **`3,396.4 ms`** | `200.1` | **`2.17`** | **`3.15×`** | **`1.81×`** |
+| Pristine Soft Thinking (`L=4`, Cap `240`) | `72.92%` | `92 / 68 / 48 / 52 / 98 / 80` | `4,588.9 ms` | `183.8` | `4.00` | `2.33×` | `1.34×` |
+| `v11` Soft Thinking (`L=2`, Cap `240`) | `72.08%` | `90 / 68 / 42 / 55 / 98 / 80` | **`2,888.6 ms`** | `183.3` | `2.00` | **`3.71×`** | **`2.13×`** |
+| Full CoT (`L=3`, 512-Cap) / `+ DSpark` | `67.08%` | `88 / 68 / 40 / 48 / 98 / 62` (`95` trunc.) | `6,142 / 5,518 ms` | `361.5` | `3.00` | `1.74× / 1.94×` | `1.00× / 1.11×` |
+| Terse Symbolic CoT (`L=3`) + DSpark *(baseline ablation)* | `60.00%` | `88 / 52 / 25 / 50 / 100 / 45` | `4,555.0 ms` | `291.2` | `3.00` | `2.35×` | `1.35×` |
+| Terse Symbolic CoT (`L=2`) + DSpark *(baseline ablation)* | `59.17%` | `85 / 45 / 22 / 45 / 98 / 60` | `3,667.2 ms` | `302.3` | `2.00` | `2.92×` | `1.67×` |
+
+**Key `B=1` Takeaways:**
+- **Soft Thinking vs Uncapped `B=1` Full CoT:** `Pristine_Soft_L3_Uncapped1280` uses **`24.3%` fewer steps** (`466.3` vs `615.7`), running **`1.19×` faster than `B=1` Uncapped Full CoT** and **`1.07×` faster than `B=1` Uncapped Full CoT + DSpark** (`8,970 ms` vs `9,592 ms`) while matching accuracy within `1.25%` (`82.08%` vs `83.33%`).
+- **Soft Thinking vs Terse CoT + DSpark:** At `B=1`, `Pristine_Soft_L2` (`cap=240`) achieves **`75.00%` in `3,125 ms`** — **`+15.00%` higher accuracy AND `1.46×` faster** than `TerseCoT_L3_DSpark` (`60.00%` in `4,555 ms`), and **`+15.83%` higher AND `1.17×` faster** than `TerseCoT_L2_DSpark` (`59.17%` in `3,667 ms`).
+
+---
+
+### Table 2: Server Throughput (`B=max` vs `B=max`, Exact Same Continuous-Batching `oQ4e` Engine, ALL `3,963` Untouched External Problems)
+
+To eliminate any scheduler or engine mismatch, **Batched Full CoT (`B=128`, `L=3`)** and **Batched Soft Thinking (`B=128` at `L=3`, `B=192` at `L=2`)** run on the **exact same `oQ4e` KV-cache continuous-batching engine** (`sync_stride=4`, LPT sorting, slot-refill & KV compaction) at **exact matched KV memory budget** (`128 × 30 = 3,840` KV layer-slots at `L=3` vs `192 × 20 = 3,840` KV layer-slots at `L=2`).
+
+> Note: Stock `oMLX BatchedEngine` capped out at `162 tok/s` (`0.77 prob/s` on GSM8K) due to internal scheduler overhead; our matched direct continuous-batching discrete CoT baseline ran **>2.2× faster** (`361.8 tok/s`, `1.26 prob/s` on GSM8K), ensuring Batched Full CoT is never handicapped.
+
+| Mode (`B=max` on identical `oQ4e` engine) | `GSM8K` (`1,319`) | `MATH-500` (`500`) | `AIME 24/25` (`60`) | `GPQA-D` (`198`) | `MMLU-Pro` (`280`) | `ARC-C` (`1,172`) | `BBH` (`270`) | **3,799 Micro / Macro** | **`HumanEval+` (`164`, real `pass@1`)** | **Throughput (`prob/s`)** | **Apples-to-Apples Speedup vs `B=128` Full CoT** |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **`FullCoT_L3_B128`** *(matched baseline)* | `93.93%` | `81.40%` | **33.33%** | `57.58%` | `71.79%` | `96.33%` | `83.70%` | `87.81% / 74.01%` | `73.17%` (`120/164`) | `0.70 prob/s` | `1.00×` |
+| **`Pristine_Soft_L3_B128`** *(0 weight edits)* | **94.62%** | **82.60%** | `31.67%` | **62.12%** | **75.00%** | **97.01%** | **85.19%** | **88.97% / 75.46%** | **84.15%** (`138/164`) | **`0.89 prob/s`** | **`1.27×`** |
+| **Nested-5CV Cascade (`50%` budget, `v11 L=2 → Pristine L=3`)** | — | — | — | — | — | — | — | **88.05% / 74.93%** | — | **`0.95 prob/s`** | **`1.36×`** |
+| **`v11_Soft_L2_B192_Uncapped`** *(matched KV RAM)* | `88.40%` | `78.80%` | `16.67%` | `53.54%` | `63.93%` | `94.54%` | `75.56%` | `83.36% / 67.35%` | `68.90%` (`113/164`) | **`1.68 prob/s`** | **`2.40×`** |
+| **`v11_Soft_L2_B192_Cap240`** *(fast KV-matched)* | `86.88%` | `63.00%` | `1.67%` | `42.42%` | `62.50%` | `94.54%` | `69.26%` | `79.39% / 60.04%` | `68.90%` (`113/164`) | **`3.28 prob/s`** | **`4.69×`** |
+| `v11_Soft_L3_B128` *(code generation check)* | — | — | — | — | — | — | — | — | **80.49%** (`132/164`) | `0.80 prob/s` (HE+) | `1.51×` (HE+) |
+
+**Standout Full-Scale Result:** On **7 out of 8 untouched external benchmarks** across all **3,963 problems**, single-pass zero-weight-edit **`Pristine_Soft_L3_B128` strictly beats unhandicapped Batched Full CoT (`+1.16%` micro / `+1.45%` macro on 3,799 reasoning problems; `+10.98%` `pass@1` on `HumanEval+`, `+4.54%` on `GPQA Diamond`, `+3.21%` on `MMLU-Pro`, `+1.49%` on `BBH`, `+1.20%` on `MATH-500`, `+0.69%` on `GSM8K`, `+0.68%` on `ARC-Challenge`) while running `1.27×` faster on the exact same `B=128` engine**!
+
+---
+
+### Leak-Free Nested 5-Fold Cross-Validation Pareto Curves (`0% / 10% / 25% / 50% / 100%` Escalation Budgets)
+
+Every escalation threshold is fit **strictly on the other 4 folds** (`zero` test-set grid search!).
+
+#### Server Cascade (`v11_Soft_L2_B192_Cap240 → Pristine_Soft_L3_B128`, All `3,799` Reasoning Problems)
+| Fixed Escalation Budget | Actual Escalation | Out-of-Fold Micro Acc | Out-of-Fold Macro Acc (`7` suites) | Throughput (`prob/s`) | Speedup vs `B=128` Full CoT |
+|---|---:|---:|---:|---:|---:|
+| **`0%`** (`v11 L=2 Cap240` only) | `0.0%` | `79.39%` | `60.04%` | `3.28 prob/s` | **`4.69×`** |
+| **`10%`** | `10.0%` | `82.97%` | `68.01%` | `1.73 prob/s` | **`2.47×`** |
+| **`25%`** | `24.9%` | `85.39%` | `72.22%` | `1.21 prob/s` | **`1.72×`** |
+| **`50%`** *(beats `FullCoT_L3_B128`!)* | `49.9%` | **`88.05%`** | **`74.93%`** | **`0.95 prob/s`** | **`1.36×`** |
+| **`100%`** (`v11 L=2` + `Pristine L=3`) | `100.0%` | `88.97%` | `75.46%` | `0.70 prob/s` | `1.00×` |
+
+#### Single-User `B=1` Cascade (`v11_Soft_L2 → Pristine_Soft_L3`, `240` Hard External Problems)
+| Cascade Pair (`B=1`) | `0%` Budget | `10%` Budget | `25%` Budget | `50%` Budget | `100%` Budget | Nested-5CV Optimal |
 |---|---|---|---|---|---|---|
-| Stock Heretic BF16 (`L=3` fixed) | 50.0 GB | 25.6 / 35.6 / 61.1 / 43.3 / 36.7 / 51.1% (avg 42.2%) | — | — | collapses off-`L=3` | 2.429 |
-| **VarLoop BF16 Master** | 50.0 GB | **52.2 / 57.8 / 61.1 / 63.3 / 64.4 / 63.3%** (avg 60.4%) | — | 10 / 60 / 70 / 80 / 80 / 80% | **0.0%** | 2.451 |
-| **VarLoop `oQ8e`** (8-bit attn/head + native NVFP4/MXFP8) | 18.78 GB | 51.1 / 57.8 / **62.2** / 61.1 / 60.0 / **65.6%** | **62.2%** | 10 / 50 / 70 / **100** / 80 / 80% | **0.0%** | **2.425** |
-| **VarLoop `oQ4e`** (recommended Pareto-optimal) | **16.87 GB** | **52.2 / 58.9** / 60.0 / **63.3** / 61.1 / 62.2% | **62.2%** | 10 / **70 / 70 / 90 / 90 / 90%** | **0.0%** | **2.429** |
-| **VarLoop `oQ4e` Adaptive (`L=2→L=4`, τ=0.50)** | 16.87 GB | **62.2%** (`85.6%` early exit at `L=2`, `avg_L=2.29`) | — | — | **0.0%** | — |
+| **Cap `240` (`v11 L=2 → Pristine L=3`)** | `72.08%` (`2,889 ms`) | `73.75%` (`3,359 ms`) | `75.00%` (`4,054 ms`) | `75.00%` (`5,193 ms`) | `74.58%` (`6,708 ms`) | **`75.83%`** (`4,284 ms`, `30.8%` esc) |
+| **Uncapped (`v11 L=2 → Pristine L=3`)** | `78.75%` (`7,383 ms`) | `80.83%` (`9,412 ms`) | `80.83%` (`11,102 ms`) | `81.25%` (`14,157 ms`) | `82.08%` (`16,353 ms`) | **`81.25%`** (`10,065 ms`, `16.7%` esc) |
 
-### 2. Inference Speed & Physical DRAM Bandwidth Analysis
+---
 
-At `L=3`, `oQ4e` reads **`3.644 GB/tok`** (`1.72 GB` active NVFP4 experts + `1.38 GB` 8-bit attention + `0.49 GB` 8-bit `lm_head`), setting a hard non-speculative `B=1` DRAM speed-of-light ceiling of **`136.5 tok/s`** on M5 Max (`497.5 GB/s`). Lossless DSpark speculation and NAX batched `expert_mma` (`B ≥ 64`) break past this single-read ceiling:
+### Clean Negative Ablations & Architectural Findings (Reported Transparently)
 
-| Configuration | Throughput | Speedup vs MPS BF16 `L=3` | Notes |
-|---|---|---|---|
-| PyTorch MPS BF16 `L=3` (baseline) | `16.85 tok/s` | `1.0×` | 52 GB RAM, 38s load |
-| MLX Stock NVFP4 `L=3` | `42.98 tok/s` | `2.6×` | Standard `mlx-lm` |
-| oMLX NAX NVFP4 `L=3` | `66.85 tok/s` | `4.0×` | Metal 4 NAX custom kernels |
-| oMLX NAX `oQ4e` `L=3` (raw) | `81.2 tok/s` | `4.8×` | 16.2 GB RAM, 1.0s load |
-| `oQ4e` `L=4` + VarLoop-DSpark | `87.7 tok/s` | `5.2×` | **90% GSM8K, 63.3% MCQ**, 100% lossless parity |
-| `oQ4e` `L=3` + DSpark | `93–118.2 tok/s` | `5.5–7.0×` | 100% exact greedy parity (+13–49% over stock NVFP4+DSpark) |
-| `oQ4e` Adaptive `L=2→4` (τ=0.50) + DSpark | `139.4 tok/s` eff. | `8.3×` | **62.2% MCQ** (> BF16 `L=3`), `avg_L=2.29` |
-| `oQ4e` `L=2` + VarLoop-DSpark | `110–154.8 tok/s` | `6.5–9.2×` | **70% GSM8K, 58.9% MCQ**, 100% lossless parity |
-| `oQ4e` `L=1` + VarLoop-DSpark | `165–181.7 tok/s` | `9.8–10.8×` | Fast draft / skimming path |
-| `oQ4e` Diverse Batch `B=256`, `L=3` | `1,416.5 agg tok/s` | `84.1×` | 256 distinct prompts |
-| `oQ4e` Diverse Batch `B=256`, `L=2` | `1,901.1 agg tok/s` | **`112.8×`** | 256 distinct prompts, 70% GSM8K |
-| `oQ4e` Diverse Batch `B=256`, `L=1` | `2,760.3 agg tok/s` | **`163.8×`** | 256 distinct prompts |
-| `oQ4e` Prefill (`seq=4096`, `L=3` / `L=1`) | `2,773` / `5,560 tok/s` | `5.3×` / `10.6×` prefill | vs `525.5 tok/s` MPS prefill |
+1. **Compact `lm_head` (`16k` / `32k` sub-vocab vs full `201k`) — Pareto-Negative (Excluded):**
+   - Although slicing the `lm_head` saved `~0.7–1.0 ms/step` at `B=1` (`L3_full201k = 14.26 ms/step` vs `L3_compact16k = 13.53 ms/step`), Inkling-2's `201k` BPE tokenizer places critical mathematical and reasoning subwords above token ID `32,768`. Static clipping dropped `B=1` accuracy by **`-14.16%`** (`60.42%` for `32k` and `58.33%` for `16k` vs `74.58%` for full `201k`). Per our strict Pareto criterion, compact heads are **excluded** from the production engine.
+2. **2D Dynamic-Depth (`L_t × K`) Recurrent-Manifold Law:**
+   - Routing across `L_t ∈ {1, 2, 3}` with KV-Carry dropped accuracy to `58.75%–60.42%` (`avg_L = 1.39–1.58`) because Pass 0 (`L=1`) runs without the recurrent `message_input` bank (`bank=None`), injecting out-of-manifold KV states when subsequent steps run `L ≥ 2` (`bank ≠ None`).
+   - Restricting the trained `VerticalDepthRouter` (`π_θ`, problem-disjoint validation AUROC **`0.8550`**) strictly to the **recurrent manifold (`L_t ∈ {2, 3}`)** jumped **`+12.92%` → `72.92%`** (`3,396 ms`, `avg_L = 2.17`, `3.15×` faster than `B=1` uncapped CoT), matching fixed `L=3` math accuracy while revealing a residual `-1.66%` cross-pass KV drift vs fixed `L=3` (`74.58%`) on very long `GPQA`/`MMLU-Pro` sequences.
+3. **Free-Form / Open-Ended Chat Audit (`20` prompts, NO `"Answer:"` suffix) & Zero-Regression Audit:**
+   - **Open-ended chat (`20` diverse prompts: explanations, coding help, system design, debugging, science, security):** Both Pristine Base (`162.7` avg words, **`0/20` formatting collapse**, **`4/4` valid code**) and `v11` PointerBank (`150.2` avg words, **`0/20` formatting collapse**, **`4/4` valid code**) generate full multi-sentence responses with zero short-answer overfitting.
+   - **Bit-exact Zero Regression (`v11` PointerBank):** Switch latency `0.070 ms / 0.077 ms`, **`bit_exact=True` (`0.000000e+00` round-trip logit diff)**, exact untouched 48-passage NLL **`2.0181`** (`wiki 2.4288`, `math 1.6722`, `code 1.3928`), exact monotonic 90-Q Direct VarLoop MCQ (`L2: 58.89% → L3: 60.00% → L4: 63.33%`), and exact lossless bundled DSpark parity (`L2: 153.1 tok/s = 1.42×`, `L3: 114.3 tok/s = 1.41×`, `exact_parity=True`).
+
+---
+
+### Full-Stack Migration Speedup *(Strictly Labeled Cross-Runtime Reference: PyTorch MPS BF16 `B=1` → oMLX `oQ4e` + Soft Thinking)*
+
+> **Important methodological note:** The multipliers below measure **full-stack deployment migration** (50 GB PyTorch MPS BF16 at `16.85 tok/s` `B=1` → 16.87 GB Metal 4 NAX `oQ4e` + Soft Thinking + continuous batching), NOT Soft Thinking alone. For pure Soft Thinking speedups, see Tables 1 and 2 above (`1.19×–3.71×` at `B=1`, `1.27×–4.69×` at `B=max`).
+
+| Deployment Stack | Batch | Accuracy (`3,799` Ext. / `240` Core) | Throughput | Full-Stack Migration vs PyTorch BF16 `B=1` (`16.85 tok/s`) |
+|---|---:|---:|---:|---:|
+| PyTorch MPS BF16 `L=3` Full CoT *(baseline stack)* | `B=1` | `83.33%` (`240` core) | `0.027 prob/s` (`36.5 s/prob`) | `1.0×` |
+| `oQ4e` NAX `L=3` Full CoT + DSpark | `B=1` | `83.33%` (`240` core) | `0.104 prob/s` (`9.59 s/prob`) | `3.8×` |
+| `oQ4e` NAX `Pristine_Soft_L3` (Uncapped) | `B=1` | `82.08%` (`240` core) | `0.111 prob/s` (`8.97 s/prob`) | `4.1×` |
+| `oQ4e` NAX `Pristine_Soft_L2` (Cap `240`) | `B=1` | `75.00%` (`240` core) | `0.320 prob/s` (`3.13 s/prob`) | `11.7×` |
+| `oQ4e` NAX `FullCoT_L3` Continuous-Batched | `B=128` | `87.81%` (`3,799` ext.) | `0.70 prob/s` | `17.3×` |
+| `oQ4e` NAX `Pristine_Soft_L3` Continuous-Batched | `B=128` | **`88.97%`** (`3,799` ext.) | `0.89 prob/s` | **`21.9×`** |
+| `oQ4e` NAX `v11_Soft_L2_Uncapped` Continuous-Batched | `B=192` | `83.36%` (`3,799` ext.) | `1.68 prob/s` | **`41.4×`** |
+| `oQ4e` NAX `v11_Soft_L2_Cap240` Continuous-Batched | `B=192` | `79.39%` (`3,799` ext.) | `3.28 prob/s` | **`80.9×`** |
+
+---
+
+## Quick Start (`v4.0.0`)
+
+```bash
+# 1. Highest-accuracy Soft Thinking (zero weight edits; 88.97% on 3,799 external items, 84.15% HumanEval+ pass@1)
+python run_neuralese_champion.py \
+  --model /path/to/Inkling-2-Mini-Heretic-VarLoop-oQ4e \
+  --mode supercot \
+  --prompt "What is the remainder when 7^100 is divided by 5?"
+
+# 2. Novel 2D Dynamic-Depth Recurrent Allocation (L_t in {2,3}, trained VerticalDepthRouter pi_theta)
+python run_neuralese_champion.py \
+  --model /path/to/Inkling-2-Mini-Heretic-VarLoop-oQ4e \
+  --router checkpoints/mlx_2d_depth_router.safetensors \
+  --mode 2d \
+  --prompt "Solve 9x - 14 = 112 for x."
+
+# 3. Free-form open-ended chat with v11 PointerBank (zero formatting collapse, 0.07 ms bit-exact toggle)
+python run_neuralese_champion.py \
+  --model /path/to/Inkling-2-Mini-Heretic-VarLoop-oQ4e \
+  --adapter checkpoints/mlx_neuralese_v11_adapter.safetensors \
+  --mode v11 --freeform \
+  --prompt "Explain why floating-point addition is not associative."
+
+# 4. Leak-free Nested-5CV Calibrated Cascade (v11 L=2 -> 0.07 ms switch -> Pristine Base L=3)
+python run_neuralese_champion.py --mode cascade --prompt "Find the number of positive divisors of 720."
+
+# 5. Bit-Exact Pristine Base Discrete Full CoT (adapter disabled, 0.000000e+00 diff)
+python run_neuralese_champion.py --mode standard --prompt "Implement an O(1) LRU cache in Python."
+```
 
 ---
 
 ## Repository Structure
 
-### Variable-Depth Loop Training & Export
-- [`varloop_model.py`](varloop_model.py) — Parameter-efficient VarLoop wrapper (`FP32MasterLinear` for `message_gate`, `message_input`, `attn_res`, rank-16 attention LoRA on core layers `6..17`, multi-depth shared-prelude forward pass).
-- [`build_data.py`](build_data.py) / [`build_train_data.py`](build_train_data.py) — Constructs held-out evaluation suite (`data/eval_suite.json`) and multi-domain training corpus (`data/train_dataset.jsonl`).
-- [`precompute_teacher.py`](precompute_teacher.py) — Caches stock `L=3` top-64 teacher distributions for KL distillation.
-- [`train_varloop.py`](train_varloop.py) — Two-phase multi-depth distillation + fixed-point contractive regularization across `L = 1..6`.
-- [`sweep_soup.py`](sweep_soup.py) — Model-soup interpolation sweep across Phase-1/Phase-2 checkpoints to maximize Pareto intelligence (`best_soup.pt` is published in [GitHub Releases](../../releases)).
-- [`export_varloop_model.py`](export_varloop_model.py) — Merges VarLoop adapter into a standalone BF16 multimodal checkpoint.
-- [`export_varloop_nvfp4.py`](export_varloop_nvfp4.py) — Lossless native NVFP4/MXFP8 transplant (byte-identical original 48 quantized MoE experts + 274 VarLoop tensors + `mtp.safetensors`).
-- [`export_oq_models.py`](export_oq_models.py) — Exports imatrix-calibrated `oQ4e` and `oQ8e` checkpoints via `omlx.oq.quantize_oq_streaming`.
+### `v4.0.0` External Benchmarks, 2D Engine & `v11` Distillation
+- [`build_v4_external_benchmarks.py`](build_v4_external_benchmarks.py) / [`v4_eval_utils.py`](v4_eval_utils.py) — Constructs frozen leak-free `3,963`-item external benchmark suite (`GSM8K`, `MATH-500`, `AIME 24/25`, `HumanEval+`, `GPQA Diamond`, `MMLU-Pro`, `ARC-Challenge`, `BBH`) + `20` free-form chat prompts + SymPy math & sandboxed `HumanEval+` unit-test graders.
+- [`build_v11_onpolicy_data.py`](build_v11_onpolicy_data.py) — Builds `1,879` difficulty-aware on-policy Pristine Base Soft-Thinking traces (`verified_eval_overlap == 0`) + `57` OpenThoughts-114k free-form anchors.
+- [`neuralese_2d_engine.py`](neuralese_2d_engine.py) — 2D Vertical × Horizontal Soft-Thinking engine (`VerticalDepthRouter`, KV-Carry early exit, `CompactReasoningHead` ablation, bit-exact `0.000000e+00` `L=3` parity check).
+- [`train_2d_depth_router.py`](train_2d_depth_router.py) / [`train_neuralese_v11.py`](train_neuralese_v11.py) — Trains `mlx_2d_depth_router.safetensors` (`AUROC 0.8550`) and `mlx_neuralese_v11_adapter.safetensors` (`45 MB` sidecar, published in [GitHub Release `v4.0.0`](../../releases)).
+- [`bench_v4_b1_ablation.py`](bench_v4_b1_ablation.py), [`bench_v4_b1_2d_recurrent_and_uncapped.py`](bench_v4_b1_2d_recurrent_and_uncapped.py), [`bench_v4_b1_matched_uncapped.py`](bench_v4_b1_matched_uncapped.py) — Complete `24`-mode `B=1` apples-to-apples benchmark & Nested 5-Fold CV Pareto suite.
+- [`bench_v4_server_and_audits.py`](bench_v4_server_and_audits.py) — Complete `B=max` continuous-batching benchmark across all `3,963` external problems, `HumanEval+` real unit-test `pass@1`, 20-prompt free-form chat audit, and `v11` PointerBank zero-regression + DSpark parity verification.
+- [`run_neuralese_champion.py`](run_neuralese_champion.py) — Unified `v4.0.0` CLI (`supercot`, `2d`, `fast`, `v11`, `cascade`, `standard`, `--freeform`).
+- [`results/eval_v4_b1_apples_to_apples.json`](results/eval_v4_b1_apples_to_apples.json), [`results/eval_v4_server_bmax_all3963.json`](results/eval_v4_server_bmax_all3963.json), [`results/eval_v4_freeform_and_zeroreg.json`](results/eval_v4_freeform_and_zeroreg.json), [`results/neuralese_v4_report.html`](results/neuralese_v4_report.html) — Complete raw benchmark JSONs and interactive HTML report.
 
-### Fast Inference & Benchmarking
-- [`run_fast_varloop.py`](run_fast_varloop.py) — Production CLI supporting `--depth 1..6 | auto`, Variable-Depth DSpark (`--dspark`), and `--loopcd` contrastive decoding.
-- [`eval_suite.py`](eval_suite.py) — PyTorch MPS full evaluation suite (90-Q MCQ, GSM8K, MBPP, NLL, KL, hidden-state contraction).
-- [`bench_speed.py`](bench_speed.py) / [`bench_mlx.py`](bench_mlx.py) / [`bench_omlx_nvfp4.py`](bench_omlx_nvfp4.py) — PyTorch MPS, standard MLX, and oMLX NAX + DSpark speed benchmarks.
-- [`eval_and_bench_oq.py`](eval_and_bench_oq.py) — Full speed + intelligence benchmark for `oQ4e` and `oQ8e`.
-- [`profile_dspark_and_varloop.py`](profile_dspark_and_varloop.py) — Variable-Depth DSpark (`L=1..4`) exact parity & speedup benchmark.
-- [`profile_oq4e_batched.py`](profile_oq4e_batched.py) / [`test_attn4_and_b256.py`](test_attn4_and_b256.py) — DRAM speed-of-light profiler, diverse-prompt `B=1..256` scaling, and 4-bit/6-bit attention/`lm_head` ablations.
-- [`results/`](results/) — Complete raw JSON benchmark logs and standalone HTML reports (`varloop_report.html`, `varloop_speed_report.html`).
-
----
-
-## Quick Start
-
-### 1. Fast Apple Silicon Inference (with `oQ4e` + Variable-Depth DSpark)
-Install [oMLX](https://github.com/jundot/omlx) with `OMLX_WITH_CUSTOM_KERNEL=1` (for M5 Max NAX Metal 4 kernels), then run:
-
-```bash
-python run_fast_varloop.py \
-  --model /path/to/Inkling-2-Mini-Heretic-VarLoop-oQ4e \
-  --depth auto \
-  --prompt "Implement an O(1) LRU cache in Python using a doubly linked list and dict."
-```
-
-Flags:
-- `--depth 1..6` or `--depth auto` (confidence-gated `L=2 → L=4` with `--tau 0.50`)
-- `--dspark` / `--no-dspark` (lossless Variable-Depth DSpark across all `L=1..6`, default ON)
-- `--loopcd` (LoopCD-Logits contrastive decoding for boosted reasoning at `L=3`)
-- `--interactive` (REPL chat mode)
-
-### 2. Reproducing the Checkpoints from the Published Adapter (`best_soup.pt`)
-Download `best_soup.pt` (`134 MB`, 35.08M trained VarLoop parameters) from the [`v1.0.0` Release](../../releases), then apply it to a local copy of `darrellbest/Inkling-2-Mini-Heretic`:
-
-```bash
-# 1. Merge into BF16 master
-python export_varloop_model.py
-
-# 2. Lossless native NVFP4/MXFP8 transplant
-python export_varloop_nvfp4.py
-
-# 3. Export imatrix-calibrated oQ4e / oQ8e checkpoints (requires oMLX)
-python export_oq_models.py
-```
-
----
-
-## Part 2: General Neuralese (`v1 → v2_pure → v3_soft → v4_adaptive` on M5 Max `oQ4e` NAX)
-
-We also added exact analytical `@mx.custom_function` backward VJPs to all three Inkling-2 MLX custom Metal kernels (`depth_attention`, `relative_attention`, `expert_routing` — verified to `1e-5`–`6e-8` in [`apply_mlx_inkling2_vjp.py`](apply_mlx_inkling2_vjp.py)), unlocking native Apple Silicon MLX BPTT training across **6 general reasoning domains** (`10,000` train / `490` strictly zero-overlap held-out test problems).
-
-### Progression Across 490 Zero-Overlap Held-Out Problems (`L = 3`, Apple M5 Max)
-
-| Domain (`N`, 0 overlap) | Untrained No-CoT | `v2_pure` (Pure Cont., zero `lm_head`) | `v3_soft` (Fixed `K=8`) | **`v4` Adaptive Neuralese (`oQ4e NAX`)** | Full Explicit CoT (`oQ4e`) |
-|---|---|---|---|---|---|
-| GSM8K (`100`) | 12.0% | 39.0% | 39.0% | **78.0%** (`22.4` lat, `531 ms`) | 86.7% (`242` tok, `4,587 ms`) |
-| MultiStep 3–6 steps (`60`) | 0.0% | 10.0% | 11.7% | **100.0%** (`30.8` lat, `618 ms`) | 100.0% (`153` tok, `2,970 ms`) |
-| Python Code Trace (`60`) | 1.7% | 6.7% | 8.3% | **75.0%** (`33.1` lat, `663 ms`) | 73.3% (`269` tok, `5,090 ms`) |
-| Formal Logic (`60`) | 30.0% | 61.7% | 75.0% | **98.3%** (`15.6` lat, `436 ms`) | 100.0% (`153` tok, `2,898 ms`) |
-| Algebra & Quant (`60`) | 6.7% | 58.3% | 41.7% | **100.0%** (`14.3` lat, `457 ms`) | 100.0% (`172` tok, `3,197 ms`) |
-| STEM MCQ (`90`) | 23.3% | **84.4%** | 80.0% | **75.6%** (`11.0` lat, `379 ms`) | 96.7% (`194` tok, `3,375 ms`) |
-| Commonsense / OBQA (`60`) | 21.7% | **85.0%** | 83.3% | **76.7%** (`4.5` lat, `260 ms`) | 93.3% (`202` tok, `3,547 ms`) |
-| **OVERALL MACRO** | **13.6%** | **49.3%** | **48.4%** | **86.2%** (`18.6` lat, `476 ms`, **`1.784 ok/s`**) | **92.9%** (`198` tok, `3,666 ms`, `0.253 ok/s`) |
-
-- **Monotonic Neuralese Compute-Budget Scaling (`Kmax = 0 → 4 → 8 → 16 → 32 → 64`, 140 stratified problems):** `39.3% → 46.4% → 52.1% → 66.4% → 80.7% → 88.6%` macro!
-- **Diverse-Prompt Batched Continuous Neuralese (`B=128`, `oQ4e NAX`):** **`31.26` problems/sec (`687.7` continuous steps/sec — `114.5×` vs Full Explicit CoT `oQ4e`)**!
-- **Zero-Forgetting Check:** WikiText-2 NLL (`L=3`) = `2.529` (vs `2.451` BF16 master).
-- **Run CLI:** `python run_neuralese_oq4e.py --model /path/to/Inkling-2-Mini-Heretic-VarLoop-Neuralese-oQ4e --prompt "..."`
+### Core `VarLoop` (`L = 1..6`), MLX VJPs & `oQ4e` Export (`v1.0.0–v3.0.0`)
+- [`varloop_model.py`](varloop_model.py), [`train_varloop.py`](train_varloop.py), [`sweep_soup.py`](sweep_soup.py) — Surgical `35.08M`-parameter period-3 stabilization (`L=1..6`, `0.0%` degeneration; `best_soup.pt` in `v1.0.0` release).
+- [`apply_mlx_inkling2_vjp.py`](apply_mlx_inkling2_vjp.py) — Analytical `@mx.custom_function` backward VJPs for Inkling-2 MLX custom Metal kernels.
+- [`export_varloop_model.py`](export_varloop_model.py), [`export_varloop_nvfp4.py`](export_varloop_nvfp4.py), [`export_oq_models.py`](export_oq_models.py) — Lossless native NVFP4/MXFP8 transplant and imatrix-calibrated `oQ4e` (`16.87 GB`) / `oQ8e` (`18.78 GB`) export pipeline.
+- [`neuralese_hyper_engine.py`](neuralese_hyper_engine.py), [`neuralese_champion_engine.py`](neuralese_champion_engine.py), [`neuralese_fused_engine.py`](neuralese_fused_engine.py) — 1-pass Metal `fused_topk8` kernel (`0.70 ms` at `B=256`), branchless GPU FSM, and `0.07 ms` `NeuralesePointerBank`.
+- [`run_fast_varloop.py`](run_fast_varloop.py) — Production discrete VarLoop CLI with `--depth 1..6 | auto`, Variable-Depth DSpark, and `--loopcd`.
 
 ---
 
 ## Credits
 - Base abliterated checkpoint: `darrellbest/Inkling-2-Mini-Heretic`
+- Continuous concept superposition (`z_k = Σ p_i · embed(i)`): **Soft Thinking** (Zhang et al., 2025)
 - Apple Silicon Metal 4 / NAX kernels, OptiQ (`oQ4e`/`oQ8e`), LoopCD-Logits, and DSpark runtime: [`jundot/omlx`](https://github.com/jundot/omlx)
